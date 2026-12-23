@@ -27,6 +27,20 @@ export function count(event) {
   fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(() => {});
 }
 
+/** Sends the stars and the message. The answer is ok, limit (enough for today) or failed. */
+export async function send(form) {
+  const body = new URLSearchParams(form);
+  body.set('src', source());
+  body.set('c', country());
+  body.set('lang', document.documentElement.lang);
+  try {
+    const word = await (await fetch(`${COUNTER}&feedback=1`, { method: 'POST', body })).text();
+    return word === 'ok' || word === 'limit' ? word : 'failed';
+  } catch {
+    return 'failed';
+  }
+}
+
 /** For the owner: five quick taps on the name and this browser is no longer counted. Five more undo it. */
 export function ownerSwitch(name, say) {
   let taps = 0;

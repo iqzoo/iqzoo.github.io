@@ -17,7 +17,7 @@ document.documentElement.dataset.device = device;
 
 const measure = { now: () => {} };
 speak($('language'), () => measure.now());
-measure.now = showScene($('room'), $('stage'), $('name'), $('stores'));
+measure.now = showScene($('room'), $('sparks'), $('stage'), $('name'), $('stores'));
 count('visit');
 
 /** The golden line that opens around everything that is touched in the game. */
