@@ -6,6 +6,7 @@ The website of IQ Zoo. Plain HTML, CSS and JavaScript without a build step: what
 - Words in all languages and the languages of each country: `js/words.js`.
 - Texts of the pages: English is in the `.html` files (every element with `data-s`), the other languages are in `js/text/`, in the same order. A change in one
   needs the same change in all of them.
+- `imprint.html` is in German for everybody (the owner's wish), only the links below it are translated.
 - `feedback.html` sends stars and a message to the counting service, which stores them and tells the owner.
 - The scene (`js/scene.js`) uses the numbers of the app's home screen; `img/cup.webp` was drawn by the app's own code.
 - `js/count.js` sends visits and taps to the counting service, whose code is in the app's repository.
