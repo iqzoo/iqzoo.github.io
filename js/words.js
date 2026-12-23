@@ -59,7 +59,14 @@ function language() {
   return (local ? browser.find((l) => local.includes(l)) || local[0] : browser.find((l) => WORDS[l])) || 'en';
 }
 
-export const t = (key) => WORDS[document.documentElement.lang]?.[KEYS.indexOf(key)] ?? WORDS.en[KEYS.indexOf(key)];
+/** The small line of the store buttons in English. Other languages say "Download" there. */
+const STORE_LINES = { apple: 'Download on the', google: 'Get it on' };
+
+export function t(key) {
+  const lang = document.documentElement.lang;
+  if (STORE_LINES[key]) return lang === 'en' ? STORE_LINES[key] : t('download');
+  return WORDS[document.documentElement.lang]?.[KEYS.indexOf(key)] ?? WORDS.en[KEYS.indexOf(key)];
+}
 
 function write(lang) {
   document.documentElement.lang = lang;

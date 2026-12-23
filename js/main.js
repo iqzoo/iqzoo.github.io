@@ -2,7 +2,11 @@ import { count, ownerSwitch } from './count.js';
 import { showScene } from './scene.js';
 import { speak } from './words.js';
 
-/** Addresses in the stores. While one is empty, its button says that the app is coming soon. */
+/**
+ * Addresses in the stores. While one is empty, its button says that the app is coming soon.
+ * The official badges ("Download on the App Store", "Get it on Google Play") are only allowed once the app is in the store.
+ * Until then the buttons have the usual look without Apple's or Google's artwork. Replace them with the official files at launch.
+ */
 const STORES = { app_ios: '', app_android: '' };
 
 const $ = (id) => document.getElementById(id);
@@ -25,6 +29,14 @@ function lightUp(el) {
 }
 
 const soon = $('soon');
+/** Old in-app browsers have no real dialogs: there it is shown as an ordinary layer. */
+function show(on) {
+  document.body.classList.toggle('asking', on);
+  if (!soon.showModal) soon.toggleAttribute('open', on);
+  else if (on) soon.showModal();
+  else soon.close();
+}
+soon.addEventListener('close', () => document.body.classList.remove('asking'));
 for (const el of document.querySelectorAll('[data-ev]')) {
   const event = el.dataset.ev;
   const store = event in STORES;
@@ -34,11 +46,11 @@ for (const el of document.querySelectorAll('[data-ev]')) {
     lightUp(el);
     if (!store || STORES[event]) return;
     e.preventDefault();
-    setTimeout(() => soon.showModal(), 260);
+    setTimeout(() => show(true), 260);
   });
 }
 soon.addEventListener('click', (e) => {
-  if (!e.target.closest('a')) soon.close();
+  if (!e.target.closest('a')) show(false);
 });
 
 ownerSwitch($('name'), (text) => {

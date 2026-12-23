@@ -178,14 +178,15 @@ export function showScene(room, stage, title, button) {
   let place;
 
   function measure() {
-    const width = innerWidth;
-    const height = innerHeight;
+    // The whole page, which is a little taller than the window on very low screens.
+    const width = document.body.clientWidth;
+    const height = document.body.offsetHeight;
     const sharp = Math.min(3, devicePixelRatio || 1);
     const scale = Math.min(width / 1080, height / 1800);
     const x = -(width / scale - 1080) / 2;
     const view = { x, y: 0, width: width / scale, height: height / scale };
-    const top = title.getBoundingClientRect().bottom / scale;
-    const foot = button.getBoundingClientRect().top / scale;
+    const top = (title.getBoundingClientRect().bottom + scrollY) / scale;
+    const foot = (button.getBoundingClientRect().top + scrollY) / scale;
     // The light on the table needs a little room above the button.
     const table = foot - Math.min(190, (foot - top) * 0.2);
     place = { sharp, scale, view, table, size: Math.max(0.5, Math.min(2.35, (table - top - 20) / 385)) };
