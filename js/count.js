@@ -1,0 +1,43 @@
+import { country } from './zones.js';
+
+/** Counts visits and taps without cookies. The server turns the IP address into a one-way code that is only valid for one day. */
+const COUNTER = 'https://oinntzmbuwhmqnyorhhy.supabase.co/functions/v1/site?forceFunctionRegion=eu-central-1';
+const ME = 'iqzoo_owner';
+
+const isMe = () => {
+  try { return localStorage.getItem(ME) === '1'; } catch { return false; }
+};
+
+/** Which app did the visitor come from? Read from the name of the in-app browser, which also works through Linktree. */
+function source() {
+  const ua = navigator.userAgent || '';
+  const from = document.referrer || '';
+  if (/Instagram/i.test(ua)) return 'ig';
+  if (/musical_ly|Bytedance|TikTok/i.test(ua)) return 'tt';
+  if (/FBAN|FBAV|FB_IAB/i.test(ua)) return 'fb';
+  if (/youtube/i.test(from)) return 'yt';
+  if (/linktr\.ee/i.test(from)) return 'linktree';
+  return 'other';
+}
+
+export function count(event) {
+  if (isMe()) return;
+  const url = `${COUNTER}&e=${event}&src=${source()}&c=${country()}`;
+  try { if (navigator.sendBeacon?.(url)) return; } catch {}
+  fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(() => {});
+}
+
+/** For the owner: five quick taps on the name and this browser is no longer counted. Five more undo it. */
+export function ownerSwitch(name, say) {
+  let taps = 0;
+  let timer;
+  name.addEventListener('click', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { taps = 0; }, 1500);
+    if (++taps < 5) return;
+    taps = 0;
+    const on = !isMe();
+    try { on ? localStorage.setItem(ME, '1') : localStorage.removeItem(ME); } catch {}
+    say(on ? 'This device is no longer counted.' : 'This device is counted again.');
+  });
+}

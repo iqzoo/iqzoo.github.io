@@ -1,0 +1,86 @@
+@font-face { font-family: Marcellus; src: url(fonts/marcellus.woff2) format('woff2'); font-display: swap; }
+:root {
+  color-scheme: dark;
+  --warm: #ffe9c4; --gold: #ffd48a; --cool: #dfe9fb; --quiet: #b3c6e8;
+  --shade: 0 0 12px rgba(1, 5, 18, .9);
+}
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Marcellus, Optima, Candara, 'Noto Sans', serif; color: var(--cool); background: #020517; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 6px; border-radius: 8px; }
+
+/* The front page is one screen, like the home screen of the game. */
+.home { height: 100vh; height: 100dvh; min-height: 500px; display: flex; flex-direction: column; text-align: center; overflow-x: hidden;
+  background: linear-gradient(#030a20, #071336 55%, #020517); }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+main { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+  padding-top: calc(env(safe-area-inset-top) + clamp(22px, 7vh, 76px)); }
+h1 { font-size: clamp(46px, min(14vw, 9.6vh), 92px); line-height: 1.1; font-weight: 400; letter-spacing: .22em; margin-right: -.22em; direction: ltr;
+  cursor: default; user-select: none; -webkit-user-select: none; color: #fff;
+  background: linear-gradient(#fff 25%, #9ec2ff 80%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 22px rgba(64, 115, 255, .45)); }
+
+/* A button is a word in light; the main one has a golden line around it, which breathes. */
+#stores { display: flex; justify-content: center; align-items: center; gap: clamp(30px, 5vw, 72px); }
+.store { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 270px; height: 104px;
+  text-shadow: var(--shade); transition: transform .15s, opacity .15s; }
+.store b { font-weight: 400; font-size: 32px; line-height: 1.2; letter-spacing: .09em; margin-right: -.09em; color: var(--warm); white-space: nowrap; }
+.store span { font-size: 14px; line-height: 1.5; letter-spacing: .18em; margin-right: -.18em; text-transform: uppercase; color: #f0c896; direction: ltr; }
+.store::before, .store::after, .light { content: ''; position: absolute; inset: 0; border: 1.2px solid var(--gold); border-radius: 50%; pointer-events: none; }
+.store::before { animation: breathe 4.2s ease-in-out infinite alternate; }
+.store::after { inset: -6px -11px; animation: widen 4.2s ease-in-out infinite alternate; }
+.store:hover { transform: scale(1.03); }
+.store:active { transform: scale(.97); opacity: .75; }
+[lang=ar] *, [lang=he] *, [lang=hi] *, [lang=th] * { letter-spacing: 0; }
+[lang=ar] h1, [lang=he] h1, [lang=hi] h1, [lang=th] h1 { letter-spacing: .22em; }
+.light { inset: 0; animation: open .75s ease-out forwards; }
+@keyframes breathe { from { opacity: .62 } to { opacity: .92 } }
+@keyframes widen { from { opacity: .3 } to { opacity: .1; transform: scale(1.035) } }
+@keyframes open { from { opacity: .95 } to { opacity: 0; inset: -14px -22px } }
+
+/* On a phone its own store is the button and the other one a small word below. */
+[data-device=ios] #stores, [data-device=android] #stores { flex-direction: column; gap: 14px; }
+[data-device=android] #stores { flex-direction: column-reverse; }
+[data-device=ios] .android, [data-device=android] .ios { width: auto; height: 32px; padding: 0 20px; }
+[data-device=ios] .android b, [data-device=android] .ios b,
+[data-device=ios] .android::before, [data-device=ios] .android::after,
+[data-device=android] .ios::before, [data-device=android] .ios::after { display: none; }
+[data-device=ios] .android span, [data-device=android] .ios span { color: var(--quiet); }
+@media (max-width: 640px) { [data-device=computer] #stores { flex-direction: column; gap: 26px } [data-device=computer] .store { height: 84px } }
+
+footer { position: relative; padding: clamp(12px, 3vh, 34px) 16px calc(env(safe-area-inset-bottom) + 12px); }
+.social { display: flex; justify-content: center; gap: 14px; direction: ltr; }
+.social a { position: relative; width: 48px; height: 48px; display: grid; place-items: center; color: var(--cool); transition: color .2s; }
+.social svg { width: 23px; height: 23px; fill: currentColor; filter: drop-shadow(0 0 8px rgba(1, 5, 18, .9)); }
+.social a:hover { color: var(--gold); }
+.social .light { inset: 4px; }
+.legal { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 22px; margin-top: 4px; font-size: 13.5px; color: rgba(185, 203, 234, .8); }
+.legal a, .legal select { padding: 8px 0; }
+.legal a:hover, .legal select:hover { color: var(--gold); }
+select { font: inherit; color: inherit; background: none; border: 0; appearance: none; -webkit-appearance: none; text-align: center; text-align-last: center; cursor: pointer; }
+option { color: #dfe9fb; background: #071336; }
+
+dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 24px; color: var(--cool); text-align: center; background: rgba(2, 5, 23, .84); }
+.home:has(dialog[open]) > :is(main, footer) { visibility: hidden; }
+dialog[open] { display: flex; flex-direction: column; justify-content: center; align-items: center; animation: appear .35s; }
+dialog::backdrop { background: none; }
+dialog h2 { font-weight: 400; font-size: clamp(34px, 9vw, 52px); letter-spacing: .06em; color: var(--warm); text-shadow: 0 0 34px rgba(255, 178, 46, .45); }
+dialog p { margin: 34px 0 6px; font-size: 18px; color: var(--quiet); }
+dialog .social svg { width: 29px; height: 29px; }
+dialog .social a { width: 58px; height: 58px; }
+dialog button { font: inherit; font-size: 18px; color: var(--quiet); background: none; border: 0; margin-top: 44px; padding: 12px 24px; cursor: pointer; }
+@keyframes appear { from { opacity: 0 } }
+
+#note { position: fixed; left: 0; right: 0; top: 46%; text-align: center; font-size: 18px; color: var(--warm); text-shadow: var(--shade); }
+[hidden] { display: none; }
+
+/* Imprint and privacy. */
+.page { background: linear-gradient(105deg, rgba(38, 71, 150, .34), rgba(12, 35, 102, .12) 50%, transparent) fixed, #050d28; }
+.page main { display: block; max-width: 680px; margin: 0 auto; padding: 28px 24px 80px; line-height: 1.6; }
+.page .back { display: inline-block; font-size: 24px; letter-spacing: .2em; padding: 8px 0; }
+.page h1 { font-size: 38px; letter-spacing: .05em; margin: 40px 0 8px; background: none; -webkit-text-fill-color: currentColor; filter: none; cursor: auto; user-select: text; -webkit-user-select: text; }
+.page h2 { font-size: 20px; font-weight: 400; letter-spacing: .05em; color: var(--gold); margin: 34px 0 6px; }
+.page p { color: #c3d2ec; }
+.page p a { border-bottom: 1px solid rgba(255, 212, 138, .5); }
+.page section + section { margin-top: 72px; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01s !important; transition: none !important } }
