@@ -4,7 +4,13 @@ import { country } from './zones.js';
 const COUNTER = 'https://oinntzmbuwhmqnyorhhy.supabase.co/functions/v1/site?forceFunctionRegion=eu-central-1';
 const ME = 'iqzoo_owner';
 
+/** The owner opens iqzoo.github.io/?me, and this browser is no longer counted, not even for this visit. */
+if (new URLSearchParams(location.search).has('me')) {
+  try { localStorage.setItem(ME, '1'); } catch {}
+}
+
 const isMe = () => {
+  if (new URLSearchParams(location.search).has('me')) return true;
   try { return localStorage.getItem(ME) === '1'; } catch { return false; }
 };
 
