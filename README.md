@@ -9,5 +9,7 @@ The website of IQ Zoo. Plain HTML, CSS and JavaScript without a build step: what
 - `imprint.html` is in German for everybody (the owner's wish), only the links below it are translated.
 - `feedback.html` sends stars and a message to the counting service, which stores them and tells the owner.
 - The scene (`js/scene.js`) uses the numbers of the app's home screen; `img/cup.webp` was drawn by the app's own code.
+- `stats.html` shows the owner's numbers to somebody with a temporary link (`#code`). The server (function `share`, code in the app's repository) checks the link and
+  closes it 10 minutes after the first tap. It is not counted, not linked from other pages, and holds no numbers itself.
 - `js/count.js` sends visits and taps to the counting service, whose code is in the app's repository.
 - This repository is public: no keys, no private addresses, no alert topics.

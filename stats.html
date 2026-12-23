@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://oinntzmbuwhmqnyorhhy.supabase.co; base-uri 'none'; form-action 'none'">
+<title>IQ Zoo statistics</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="IQ Zoo statistics">
+<meta property="og:description" content="Open for 10 minutes.">
+<meta property="og:image" content="https://iqzoo.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="stats.css">
+<script src="js/d3.min.js" defer></script>
+<script type="module" src="js/stats.js"></script>
+</head>
+<body>
+<main id="door" class="iz">
+  <div class="iz-card">
+    <h1>IQ Zoo statistics</h1>
+    <p class="iz-m" id="say" role="status">One moment …</p>
+    <button type="button" class="iz-btn" id="open" hidden>Show the numbers</button>
+    <p class="iz-s" id="hint" hidden>The link closes 10 minutes after you tap.</p>
+  </div>
+  <p class="iz-s"><a href="./">Website</a> · <a href="imprint.html">Impressum</a> · <a href="privacy.html">Privacy</a></p>
+</main>
+<div class="iz" id="numbers" hidden>
+  <header class="iz-top">
+    <div>
+      <h1 id="title">IQ Zoo statistics</h1>
+      <p class="iz-m" id="lead" hidden><b data-draw="topnet">—</b> brought the most views: <span data-draw="topviews">—</span> of <span data-draw="allviews">—</span>.</p>
+      <p class="iz-s">Fetched <span data-draw="fetched">—</span>. Metricool’s daily totals go up to <span data-draw="until">—</span>, so they can be behind what you see in the apps.</p>
+      <p class="iz-s" id="cmp-period">Green and red: change against the <span data-draw="days">—</span> days before. Counting began on 17 Dec, for the website on 20 Dec.</p>
+    </div>
+    <div class="iz-ctl">
+      <label class="iz-s">Period<br><select class="dash-select" id="period" autocomplete="off" aria-label="Period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label>
+      <p class="iz-btn iz-clock">Closes in <span id="left"></span></p>
+    </div>
+  </header>
+
+  <section class="iz-row" aria-label="Key figures">
+    <div class="iz-card" id="k-followers"><span class="iz-m">Followers</span><span class="iz-big" data-draw="followers">—</span><span class="iz-d" data-draw="d:followers"></span><span class="iz-s">all four platforms</span></div>
+    <div class="iz-card" id="k-views"><span class="iz-m">Social views</span><span class="iz-big" data-draw="views">—</span><span class="iz-d" data-draw="d:views"></span><span class="iz-s">all four platforms</span></div>
+    <div class="iz-card" id="k-visits"><span class="iz-m">Website visits</span><span class="iz-big" data-draw="visits">—</span><span class="iz-d" data-draw="d:visits"></span><span class="iz-s">each device once a day</span></div>
+    <div class="iz-card" id="k-taps"><span class="iz-m">App button taps</span><span class="iz-big" data-draw="taps">—</span><span class="iz-d" data-draw="d:taps"></span><span class="iz-s">download buttons on the website</span></div>
+    <div class="iz-card" id="k-accounts"><span class="iz-m">App accounts</span><span class="iz-big" data-draw="accounts">—</span><span class="iz-d" data-draw="d:accounts"></span><span class="iz-s">signed up in the app</span></div>
+  </section>
+
+  <section class="iz-sec" id="social">
+    <h2>Social media</h2>
+    <div class="iz-two iz-net">
+      <article class="iz-card" id="instagram"><h3>Instagram</h3><div class="iz-facts" data-draw="facts-Instagram"></div><p class="iz-s">Views per day</p><div class="iz-chart" data-draw="chart-Instagram"></div></article>
+      <article class="iz-card" id="facebook"><h3>Facebook</h3><div class="iz-facts" data-draw="facts-Facebook"></div><p class="iz-s">Views per day</p><div class="iz-chart" data-draw="chart-Facebook"></div></article>
+      <article class="iz-card" id="tiktok"><h3>TikTok</h3><div class="iz-facts" data-draw="facts-TikTok"></div><p class="iz-s">Views per day</p><div class="iz-chart" data-draw="chart-TikTok"></div></article>
+      <article class="iz-card" id="youtube"><h3>YouTube</h3><div class="iz-facts" data-draw="facts-YouTube"></div><p class="iz-s">Views per day</p><div class="iz-chart" data-draw="chart-YouTube"></div></article>
+    </div>
+    <p class="iz-s">Each chart has its own scale. A day without a bar has no views or has not been reported yet; YouTube reports a few days late.</p>
+  </section>
+
+  <section class="iz-sec" id="website">
+    <h2>Website</h2>
+    <div class="iz-two" id="web-body">
+      <article class="iz-card" id="web-visits"><h3>Visits per day</h3><div class="iz-chart" data-draw="chart-visits"></div></article>
+      <article class="iz-card" id="web-taps"><h3>App button taps per day</h3><div class="iz-chart" data-draw="chart-taps"></div></article>
+      <article class="iz-card" id="web-from"><h3>Where visitors come from</h3><table><thead><tr><th>From</th><th>Opened the site</th><th>Tapped download</th></tr></thead><tbody data-draw="from"></tbody></table><p class="iz-s">The % under the taps is their share of the visits. A device counts once a day for the visit and once for each button.</p></article>
+    </div>
+  </section>
+
+  <section class="iz-sec" id="app">
+    <h2>App</h2>
+    <p class="iz-card iz-m" id="app-empty" hidden>Nobody has played yet. This part fills itself once the app is in the stores.</p>
+    <div class="iz-two" id="app-body">
+      <article class="iz-card" id="app-players"><h3>Players per day</h3><div class="iz-chart" data-draw="chart-players"></div></article>
+      <article class="iz-card" id="app-new"><h3>New accounts per day</h3><div class="iz-chart" data-draw="chart-app"></div></article>
+      <article class="iz-card" id="app-facts"><h3>Players</h3><p>New players in this period: <b data-draw="new_players">—</b> <span class="iz-d iz-i" data-draw="d:new_players"></span></p><p>Matches 1 vs 1: <b data-draw="matches">—</b> <span class="iz-d iz-i" data-draw="d:matches"></span></p><p>Games with friends: <b data-draw="friend_games">—</b> <span class="iz-d iz-i" data-draw="d:friend_games"></span></p><p>Average campaign level: <b data-draw="level">—</b></p><p>Accounts active in the last 7 days: <b data-draw="active">—</b> <span class="iz-d iz-i" data-draw="d:active"></span></p><p>Accounts deleted in this period: <b data-draw="deleted">—</b> <span class="iz-d iz-i" data-draw="d:deleted"></span></p></article>
+    </div>
+  </section>
+
+  <details id="videos">
+    <summary id="videos-title"><h2>Videos</h2></summary>
+    <div class="iz-card">
+      <div class="iz-vtop">
+        <label class="iz-s">Sort by<br><select class="dash-select" id="sort" autocomplete="off" aria-label="Sort videos by"><option value="date">Newest</option><option value="total">Most views</option><option value="facebook">Facebook views</option><option value="instagram">Instagram views</option><option value="tiktok">TikTok views</option></select></label>
+        <span class="iz-s">Tap a video for each app’s views.</span>
+      </div>
+      <div id="videos-list" data-draw="videos"></div>
+      <p class="iz-s" id="videos-empty" hidden>No videos in this period.</p>
+    </div>
+  </details>
+  <p class="iz-s"><a href="./">Website</a> · <a href="imprint.html">Impressum</a> · <a href="privacy.html">Privacy</a></p>
+</div>
+</body>
+</html>
