@@ -3,7 +3,7 @@ import { begin } from './stats-page.js';
 import { code, t, translate } from './lang.js';
 
 /**
- * The page behind a temporary link: stats.html#code, or #de-code in German. The server decides whether the link still works and starts its ten minutes
+ * The page behind a temporary link: stats.html#code, #de-code in German or #fr-code in French. The server decides whether the link still works and starts its ten minutes
  * only when somebody taps the button. Without a working link nothing is sent, so there are no numbers in these files.
  * The page never says that the link closes (Sam, 24 December 2026). These visits are not counted (no count.js).
  */
