@@ -4,12 +4,12 @@ import './stats-page.js';
 /**
  * The page behind a temporary link: stats.html#code. The server decides whether the link still works and starts its ten minutes
  * only when somebody taps the button. Without a working link nothing is sent, so there are no numbers in these files.
- * These visits are not counted (no count.js).
+ * The page never says that the link closes (Sam, 24 December 2026). These visits are not counted (no count.js).
  */
 const SERVER = 'https://oinntzmbuwhmqnyorhhy.supabase.co/functions/v1/share?forceFunctionRegion=eu-central-1';
 const SAY = {
   new: 'You are invited to see our numbers.',
-  closed: 'This link is closed. Just ask for a new one.',
+  closed: 'Ask for a new link to see the newest numbers.',
   failed: 'That didn’t work. Check your internet and try again.',
 };
 const $ = (id) => document.getElementById(id);
@@ -20,15 +20,10 @@ let closing = false;
 
 /** When the time is over, the page is loaded again: the numbers are gone from it, and the server says that the link is closed. */
 function tick() {
-  if (closing) return;
-  const left = Math.ceil((end - Date.now()) / 1000);
-  if (left <= 0) {
-    closing = true;
-    $('numbers').replaceChildren();
-    location.reload();
-    return;
-  }
-  $('left').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+  if (closing || Date.now() < end) return;
+  closing = true;
+  $('numbers').replaceChildren();
+  location.reload();
 }
 
 function show({ numbers, seconds }) {
@@ -60,7 +55,6 @@ async function ask(open) {
   $('say').textContent = SAY[state];
   $('open').textContent = state === 'failed' ? 'Try again' : 'Show the numbers';
   $('open').hidden = state === 'closed';
-  $('hint').hidden = state !== 'new';
 }
 
 $('open').addEventListener('click', () => ask(state === 'new'));
