@@ -1,3 +1,4 @@
+import './safe.js';
 import { country } from './zones.js';
 
 /** Counts visits and taps without cookies. The server turns the IP address into a one-way code that is only valid for one day. */

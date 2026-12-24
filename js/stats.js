@@ -1,3 +1,4 @@
+import './safe.js';
 import { start } from './dash.js';
 import './stats-page.js';
 import { code, t, translate } from './lang.js';
