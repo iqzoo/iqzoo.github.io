@@ -43,7 +43,7 @@ export default {
     'Hosting',
     'De pagina\'s staan op GitHub Pages (GitHub, Inc., VS). GitHub verwerkt je IP-adres om ze te tonen en bewaart het voor de veiligheid. Zie de privacyverklaring van GitHub: {0}',
     'Bezoeken tellen',
-    'We tellen bezoeken en tikken op de downloadknoppen en sociale links, samen met de app waar je vandaan komt en je land, dat uit de tijdzone van je apparaat volgt. Zodat niemand op één dag dubbel telt, worden je IP-adres en browsertype met een willekeurige sleutel omgezet in een code. De sleutel wordt elke dag vervangen. Het IP-adres zelf bewaren we niet.',
+    'We tellen bezoeken en tikken op de downloadknoppen en sociale links, samen met de app waar je vandaan komt en je land, dat uit de tijdzone van je apparaat volgt. Zodat niemand op één dag dubbel telt, worden je IP-adres en browsertype met een willekeurige sleutel omgezet in een code. De sleutel wordt elke dag vervangen. Het IP-adres zelf bewaren we niet. Met dezelfde dagcode noteren we ook welke pagina\'s worden geopend en of contactgegevens of het taalmenu worden gebruikt. Als de pagina "Colofon" wordt geopend, bewaren we het land en wat er die dag verder is geopend of aangetikt, om te begrijpen wie deze gegevens zoekt. De code wordt de volgende dag verwijderd.',
     'Feedback',
     'Als je feedback stuurt, bewaren we je sterren, je bericht, je land, je taal en de app waar je vandaan komt, zolang we dat nodig hebben om het spel te verbeteren. Hetzelfde soort dagcode houdt spam tegen.',
     'Diensten die we gebruiken',

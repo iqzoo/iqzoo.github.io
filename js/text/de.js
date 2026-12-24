@@ -43,7 +43,7 @@ export default {
     'Hosting',
     'Die Seiten liegen bei GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet die IP-Adresse, um sie auszuliefern, und speichert sie aus Sicherheitsgründen. Mehr in der Datenschutzerklärung von GitHub: {0}',
     'Zählung von Besuchen',
-    'Wir zählen Besuche und das Antippen der Download-Knöpfe und Social-Media-Links, zusammen mit der App, aus der du kommst, und deinem Land, das aus der Zeitzone deines Geräts abgeleitet wird. Damit niemand an einem Tag doppelt zählt, werden IP-Adresse und Browsertyp mit einem zufälligen Schlüssel in einen Code umgewandelt. Der Schlüssel wird täglich ersetzt. Die IP-Adresse selbst speichern wir nicht.',
+    'Wir zählen Besuche und das Antippen der Download-Knöpfe und Social-Media-Links, zusammen mit der App, aus der du kommst, und deinem Land, das aus der Zeitzone deines Geräts abgeleitet wird. Damit niemand an einem Tag doppelt zählt, werden IP-Adresse und Browsertyp mit einem zufälligen Schlüssel in einen Code umgewandelt. Der Schlüssel wird täglich ersetzt. Die IP-Adresse selbst speichern wir nicht. Mit demselben Tagescode merken wir uns auch, welche Seiten geöffnet und ob Kontaktdaten oder das Sprachmenü benutzt werden. Wird das Impressum geöffnet, speichern wir das Land und was an diesem Tag sonst noch geöffnet oder angetippt wurde, um zu verstehen, wer diese Angaben sucht. Der Code wird am nächsten Tag daraus entfernt.',
     'Feedback',
     'Wenn du Feedback schickst, speichern wir deine Sterne, deine Nachricht, dein Land, deine Sprache und die App, aus der du kommst, solange wir es zur Verbesserung des Spiels brauchen. Die gleiche Art von Tagescode verhindert Spam.',
     'Dienste, die wir nutzen',

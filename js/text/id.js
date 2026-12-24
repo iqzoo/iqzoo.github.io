@@ -43,7 +43,7 @@ export default {
     'Hosting',
     'Halaman ini berada di GitHub Pages (GitHub, Inc., AS). GitHub memproses alamat IP kamu untuk menampilkannya dan menyimpannya demi keamanan. Lihat pernyataan privasi GitHub: {0}',
     'Penghitungan kunjungan',
-    'Kami menghitung kunjungan dan ketukan pada tombol unduh dan tautan sosial, bersama aplikasi asalmu dan negaramu, yang diambil dari zona waktu perangkat. Supaya tidak ada yang dihitung dua kali dalam sehari, alamat IP dan jenis browser diubah menjadi kode dengan kunci acak. Kunci diganti setiap hari. Alamat IP itu sendiri tidak kami simpan.',
+    'Kami menghitung kunjungan dan ketukan pada tombol unduh dan tautan sosial, bersama aplikasi asalmu dan negaramu, yang diambil dari zona waktu perangkat. Supaya tidak ada yang dihitung dua kali dalam sehari, alamat IP dan jenis browser diubah menjadi kode dengan kunci acak. Kunci diganti setiap hari. Alamat IP itu sendiri tidak kami simpan. Dengan kode harian yang sama kami juga mencatat halaman mana yang dibuka dan apakah data kontak atau menu bahasa dipakai. Jika halaman "Penerbit" dibuka, kami menyimpan negara dan apa saja yang juga dibuka atau diketuk pada hari itu, untuk memahami siapa yang mencari informasi ini. Kodenya dihapus dari sana keesokan harinya.',
     'Masukan',
     'Jika kamu mengirim masukan, kami menyimpan bintang, pesan, negara, bahasa, dan aplikasi asalmu selama diperlukan untuk memperbaiki game. Kode harian serupa mencegah spam.',
     'Layanan yang kami pakai',

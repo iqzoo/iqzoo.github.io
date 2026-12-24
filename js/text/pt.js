@@ -43,7 +43,7 @@ export default {
     'Hospedagem',
     'As páginas ficam no GitHub Pages (GitHub, Inc., EUA). O GitHub processa seu endereço IP para mostrá-las e o guarda por segurança. Veja a declaração de privacidade do GitHub: {0}',
     'Contagem de visitas',
-    'Contamos as visitas e os toques nos botões de download e nos links das redes sociais, junto com o app de onde você veio e o seu país, obtido do fuso horário do aparelho. Para que ninguém conte duas vezes no mesmo dia, seu endereço IP e o tipo de navegador são transformados em um código com uma chave aleatória. A chave é trocada todos os dias. Não guardamos o endereço IP.',
+    'Contamos as visitas e os toques nos botões de download e nos links das redes sociais, junto com o app de onde você veio e o seu país, obtido do fuso horário do aparelho. Para que ninguém conte duas vezes no mesmo dia, seu endereço IP e o tipo de navegador são transformados em um código com uma chave aleatória. A chave é trocada todos os dias. Não guardamos o endereço IP. Com o mesmo código diário, também anotamos quais páginas são abertas e se os dados de contato ou o menu de idiomas são usados. Se a página "Aviso legal" for aberta, guardamos o país e tudo o que também foi aberto ou tocado naquele dia, para entender quem procura essas informações. O código é removido no dia seguinte.',
     'Opiniões',
     'Se você enviar uma opinião, guardamos suas estrelas, sua mensagem, seu país, seu idioma e o app de onde você veio, enquanto precisarmos disso para melhorar o jogo. O mesmo tipo de código diário evita spam.',
     'Serviços que usamos',

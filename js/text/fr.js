@@ -43,7 +43,7 @@ export default {
     'Hébergement',
     'Les pages sont hébergées sur GitHub Pages (GitHub, Inc., États-Unis). GitHub traite votre adresse IP pour les afficher et la conserve pour des raisons de sécurité. Voir la déclaration de confidentialité de GitHub : {0}',
     'Comptage des visites',
-    'Nous comptons les visites et les appuis sur les boutons de téléchargement et les liens sociaux, avec l\'app d\'où vous venez et votre pays, déduit du fuseau horaire de votre appareil. Pour que personne ne compte deux fois le même jour, votre adresse IP et votre type de navigateur sont transformés en un code à l\'aide d\'une clé aléatoire. La clé est remplacée chaque jour. Nous ne conservons pas l\'adresse IP elle-même.',
+    'Nous comptons les visites et les appuis sur les boutons de téléchargement et les liens sociaux, avec l\'app d\'où vous venez et votre pays, déduit du fuseau horaire de votre appareil. Pour que personne ne compte deux fois le même jour, votre adresse IP et votre type de navigateur sont transformés en un code à l\'aide d\'une clé aléatoire. La clé est remplacée chaque jour. Nous ne conservons pas l\'adresse IP elle-même. Avec le même code du jour, nous notons aussi quelles pages sont ouvertes et si les coordonnées ou le menu des langues sont utilisés. Si la page « Mentions légales » est ouverte, nous enregistrons le pays et tout ce qui a aussi été ouvert ou touché ce jour-là, pour comprendre qui cherche ces informations. Le code en est retiré le lendemain.',
     'Avis',
     'Si vous envoyez un avis, nous conservons vos étoiles, votre message, votre pays, votre langue et l\'app d\'où vous venez, aussi longtemps que nécessaire pour améliorer le jeu. Le même genre de code quotidien empêche le spam.',
     'Services utilisés',

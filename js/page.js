@@ -25,6 +25,14 @@ async function translate() {
   document.documentElement.classList.remove('early');
 }
 
-speak(document.getElementById('language'), translate);
+speak(document.getElementById('language'), () => {
+  count('language');
+  translate();
+});
 translate();
+/** The pages count themselves, so that the owner sees what visitors of the Impressum did besides. */
+const opened = location.pathname.match(/(imprint|help|feedback|privacy)(\.html)?$/);
+if (opened) count(opened[1]);
+for (const el of document.querySelectorAll('[href^="mailto:"]')) el.addEventListener('click', () => count('email'));
+for (const el of document.querySelectorAll('[href^="tel:"]')) el.addEventListener('click', () => count('phone'));
 for (const el of document.querySelectorAll('[data-ev]')) el.addEventListener('click', () => count(el.dataset.ev));

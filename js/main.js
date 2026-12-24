@@ -16,7 +16,10 @@ const device = /Android/i.test(ua) ? 'android'
 document.documentElement.dataset.device = device;
 
 const measure = { now: () => {} };
-speak($('language'), () => measure.now());
+speak($('language'), () => {
+  count('language');
+  measure.now();
+});
 measure.now = showScene($('room'), $('sparks'), $('stage'), $('name'), $('stores'));
 count('visit');
 

@@ -43,7 +43,7 @@ export default {
     'Hosting',
     'Stránky běží na GitHub Pages (GitHub, Inc., USA). GitHub zpracovává tvoji IP adresu, aby je zobrazil, a ukládá ji kvůli bezpečnosti. Více v zásadách ochrany soukromí GitHubu: {0}',
     'Počítání návštěv',
-    'Počítáme návštěvy a klepnutí na tlačítka ke stažení a odkazy na sociální sítě spolu s aplikací, ze které přicházíš, a zemí určenou podle časového pásma zařízení. Aby se nikdo za den nepočítal dvakrát, mění se IP adresa a typ prohlížeče pomocí náhodného klíče na kód. Klíč se každý den vymění. Samotnou IP adresu neukládáme.',
+    'Počítáme návštěvy a klepnutí na tlačítka ke stažení a odkazy na sociální sítě spolu s aplikací, ze které přicházíš, a zemí určenou podle časového pásma zařízení. Aby se nikdo za den nepočítal dvakrát, mění se IP adresa a typ prohlížeče pomocí náhodného klíče na kód. Klíč se každý den vymění. Samotnou IP adresu neukládáme. Se stejným denním kódem si poznamenáme i to, které stránky byly otevřeny a zda byly použity kontaktní údaje nebo nabídka jazyků. Když někdo otevře stránku „Právní informace“, uložíme zemi a vše, co bylo ten den ještě otevřeno nebo na co se klepnulo, abychom věděli, kdo tyto údaje hledá. Kód z nich další den odstraníme.',
     'Názory',
     'Když pošleš svůj názor, uložíme hvězdičky, zprávu, zemi, jazyk a aplikaci, ze které přicházíš, dokud to potřebujeme ke zlepšování hry. Stejný druh denního kódu brání spamu.',
     'Služby, které používáme',

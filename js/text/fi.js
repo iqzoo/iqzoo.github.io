@@ -43,7 +43,7 @@ export default {
     'Ylläpito',
     'Sivut ovat GitHub Pagesissa (GitHub, Inc., USA). GitHub käsittelee IP-osoitettasi näyttääkseen sivut ja säilyttää sen turvallisuussyistä. Lisää GitHubin tietosuojaselosteessa: {0}',
     'Käyntien laskenta',
-    'Laskemme käynnit sekä latauspainikkeiden ja somelinkkien napautukset yhdessä sen sovelluksen kanssa, josta tulit, ja maasi kanssa, joka päätellään laitteen aikavyöhykkeestä. Jotta ketään ei lasketa samana päivänä kahdesti, IP-osoite ja selaintyyppi muutetaan koodiksi satunnaisella avaimella. Avain vaihtuu joka päivä. Itse IP-osoitetta emme säilytä.',
+    'Laskemme käynnit sekä latauspainikkeiden ja somelinkkien napautukset yhdessä sen sovelluksen kanssa, josta tulit, ja maasi kanssa, joka päätellään laitteen aikavyöhykkeestä. Jotta ketään ei lasketa samana päivänä kahdesti, IP-osoite ja selaintyyppi muutetaan koodiksi satunnaisella avaimella. Avain vaihtuu joka päivä. Itse IP-osoitetta emme säilytä. Samalla päiväkoodilla merkitsemme myös, mitkä sivut avataan ja käytetäänkö yhteystietoja tai kielivalikkoa. Kun sivu ”Julkaisija” avataan, tallennamme maan ja kaiken muun, mitä sinä päivänä avattiin tai napautettiin, jotta ymmärrämme, kuka näitä tietoja etsii. Koodi poistetaan niistä seuraavana päivänä.',
     'Palaute',
     'Jos lähetät palautetta, säilytämme tähdet, viestin, maasi, kielesi ja sovelluksen, josta tulit, niin kauan kuin tarvitsemme niitä pelin parantamiseen. Samanlainen päiväkoodi estää roskapostin.',
     'Käyttämämme palvelut',

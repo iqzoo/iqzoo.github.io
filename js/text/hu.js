@@ -43,7 +43,7 @@ export default {
     'Tárhely',
     'Az oldalak a GitHub Pages szolgáltatásán futnak (GitHub, Inc., USA). A GitHub az IP-címedet az oldalak megjelenítéséhez kezeli, és biztonsági okból tárolja. Bővebben a GitHub adatvédelmi nyilatkozatában: {0}',
     'Látogatások számlálása',
-    'Számoljuk a látogatásokat, valamint a letöltőgombokra és a közösségi linkekre koppintásokat, az appal együtt, ahonnan jössz, és az országoddal, amelyet az eszközöd időzónája mutat. Hogy senki ne számítson kétszer egy nap, az IP-címet és a böngésző típusát egy véletlen kulccsal kóddá alakítjuk. A kulcs naponta cserélődik. Magát az IP-címet nem tároljuk.',
+    'Számoljuk a látogatásokat, valamint a letöltőgombokra és a közösségi linkekre koppintásokat, az appal együtt, ahonnan jössz, és az országoddal, amelyet az eszközöd időzónája mutat. Hogy senki ne számítson kétszer egy nap, az IP-címet és a böngésző típusát egy véletlen kulccsal kóddá alakítjuk. A kulcs naponta cserélődik. Magát az IP-címet nem tároljuk. Ugyanezzel a napi kóddal azt is feljegyezzük, mely oldalakat nyitották meg, és használták-e az elérhetőségeket vagy a nyelvi menüt. Ha megnyitják a(z) „Impresszum” oldalt, elmentjük az országot és mindazt, amit aznap még megnyitottak vagy megérintettek, hogy tudjuk, ki keresi ezeket az adatokat. A kódot másnap töröljük belőle.',
     'Vélemények',
     'Ha véleményt küldesz, tároljuk a csillagokat, az üzenetet, az országodat, a nyelvedet és az appot, ahonnan jössz, amíg a játék javításához szükséges. Ugyanilyen napi kód védi az oldalt a spamtől.',
     'Használt szolgáltatások',

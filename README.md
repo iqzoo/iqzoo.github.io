@@ -12,4 +12,5 @@ The website of IQ Zoo, on GitHub Pages. `CNAME` holds its address; iqzoo.github.
 - `stats.html` shows the owner's numbers to somebody with a temporary link (`#code`). The server (function `share`, code in the app's repository) checks the link and
   closes it 10 minutes after the first tap. It is not counted, not linked from other pages, and holds no numbers itself. `#de-code` shows it in German (`js/lang.js`).
 - `js/count.js` sends visits and taps to the counting service, whose code is in the app's repository.
+- Pages count their openings too (`js/page.js`). They only show what visitors of the Impressum did besides (table `site.imprint_visits`), and are not in the public numbers.
 - This repository is public: no keys, no private addresses, no alert topics.

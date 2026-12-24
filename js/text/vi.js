@@ -43,7 +43,7 @@ export default {
     'Lưu trữ trang',
     'Các trang nằm trên GitHub Pages (GitHub, Inc., Hoa Kỳ). GitHub xử lý địa chỉ IP của bạn để hiển thị trang và lưu lại vì lý do bảo mật. Xem tuyên bố quyền riêng tư của GitHub: {0}',
     'Đếm lượt truy cập',
-    'Chúng tôi đếm lượt truy cập và lượt chạm vào nút tải xuống, liên kết mạng xã hội, cùng ứng dụng bạn đến từ đó và quốc gia, lấy từ múi giờ của thiết bị. Để không ai bị đếm hai lần trong ngày, địa chỉ IP và loại trình duyệt được chuyển thành mã bằng một khóa ngẫu nhiên. Khóa được thay mỗi ngày. Chúng tôi không lưu địa chỉ IP.',
+    'Chúng tôi đếm lượt truy cập và lượt chạm vào nút tải xuống, liên kết mạng xã hội, cùng ứng dụng bạn đến từ đó và quốc gia, lấy từ múi giờ của thiết bị. Để không ai bị đếm hai lần trong ngày, địa chỉ IP và loại trình duyệt được chuyển thành mã bằng một khóa ngẫu nhiên. Khóa được thay mỗi ngày. Chúng tôi không lưu địa chỉ IP. Với cùng mã trong ngày, chúng tôi cũng ghi lại những trang nào được mở và thông tin liên hệ hay menu ngôn ngữ có được dùng không. Nếu trang "Nhà phát hành" được mở, chúng tôi lưu quốc gia và những gì khác đã được mở hoặc chạm vào trong ngày đó, để hiểu ai cần thông tin này. Mã được xóa khỏi đó vào ngày hôm sau.',
     'Góp ý',
     'Nếu bạn gửi góp ý, chúng tôi lưu số sao, lời nhắn, quốc gia, ngôn ngữ và ứng dụng bạn đến từ đó, chừng nào còn cần để cải thiện trò chơi. Một mã theo ngày tương tự giúp chặn thư rác.',
     'Dịch vụ chúng tôi dùng',

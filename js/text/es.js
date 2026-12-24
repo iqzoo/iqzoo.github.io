@@ -43,7 +43,7 @@ export default {
     'Alojamiento',
     'Las páginas están alojadas en GitHub Pages (GitHub, Inc., EE. UU.). GitHub trata tu dirección IP para mostrarlas y la guarda por seguridad. Más información en la declaración de privacidad de GitHub: {0}',
     'Recuento de visitas',
-    'Contamos las visitas y los toques en los botones de descarga y en los enlaces a redes sociales, junto con la app desde la que llegas y tu país, que se deduce de la zona horaria de tu dispositivo. Para que nadie cuente dos veces el mismo día, tu dirección IP y tu tipo de navegador se convierten en un código con una clave aleatoria. La clave se sustituye cada día. No guardamos la dirección IP.',
+    'Contamos las visitas y los toques en los botones de descarga y en los enlaces a redes sociales, junto con la app desde la que llegas y tu país, que se deduce de la zona horaria de tu dispositivo. Para que nadie cuente dos veces el mismo día, tu dirección IP y tu tipo de navegador se convierten en un código con una clave aleatoria. La clave se sustituye cada día. No guardamos la dirección IP. Con el mismo código diario anotamos también qué páginas se abren y si se usan los datos de contacto o el menú de idiomas. Si se abre la página «Aviso legal», guardamos el país y todo lo demás que se abrió o tocó ese día, para entender quién busca estos datos. El código se elimina de ahí al día siguiente.',
     'Opiniones',
     'Si envías tu opinión, guardamos tus estrellas, tu mensaje, tu país, tu idioma y la app desde la que llegas mientras lo necesitemos para mejorar el juego. El mismo tipo de código diario evita el spam.',
     'Servicios que usamos',
