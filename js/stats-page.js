@@ -1,5 +1,4 @@
 import { dash } from './dash.js';
-import { TAX_YEARS, austrianTax } from './tax.js';
 import { clock, euro, german, nice, percent, plain, short, t, whole } from './lang.js';
 /* global d3 */
 /** The owner's statistics page (app.js of "IQ Zoo statistics"), without the comparison with the last refresh. A change there belongs here too. */
@@ -60,8 +59,8 @@ const PARTS = {
     const later = app.filter((r) => r.day >= to), cur = app.filter((r) => r.day >= from && r.day < to);
     return {accounts: (now.accounts || 0) - sum(later, 'new_accounts') + sum(later, 'deleted_accounts'), deleted: sum(cur, 'deleted_accounts'), new_players: sum(cur, 'new_players'), matches: sum(cur, 'matches'), friend_games: sum(cur, 'friend_games'), feedback: sum(cur, 'feedback'), active: to === '9999' ? now.active_7d || 0 : null};
   }, (sum) => ({...sum(dayAgo(1), dayAgo(0)), accounts: sum('', dayAgo(0)).accounts - sum('', dayAgo(1)).accounts}))],
-  money: ['sales', (sales = []) => perPeriod((from, to) => moneyOf(sales.filter((r) => r.day < to)),
-    (sum) => { const now = sum('', dayAgo(0)), old = sum('', dayAgo(1)); return Object.fromEntries(Object.keys(now).map((k) => [k, now[k] - old[k]])); })],
+  // Worked out before the link is made, so no sales or costs come with it.
+  money: ['earned', (earned = {before: {}}) => Object.fromEntries([...PERIODS.map((n) => [n, {now: earned.now || {}, before: earned.before[n] || {}}]), ['day', earned.day || {}]])],
   videos: ['videos_all', (videos) => {
     const now = {};
     for (const v of videos) for (const k of ['facebook', 'instagram', 'tiktok', 'total']) if (v[k] !== null) now[`${v.name}.${k}`] = v[k];
@@ -82,26 +81,7 @@ for (const [part, [source, fn]] of Object.entries(PARTS)) {
   });
 }
 
-// Netto adds up the calendar years, because SVS and income tax go by the profit of a whole year.
-// The accident insurance is a fixed yearly cost like the chamber fee, so it is not taken off here; the page says so.
-const STORE_FEE = 0.15;
-const moneyOf = (sales) => {
-  const years = {}, out = {umsatz: 0, netto: 0, nofee: 0, taxes: 0};
-  for (const r of sales) {
-    const y = years[r.day.slice(0, 4)] ||= {paid: 0, payout: 0};
-    y.paid += r.paid || 0; y.payout += r.net || 0;
-  }
-  for (const [year, y] of Object.entries(years)) {
-    // The payout has no customer VAT in it any more, so dividing by 85% gives the sum without the store fee.
-    const after = (payout) => { const t = austrianTax(payout, Number(year), y.paid); return payout - t.tax - (t.svs - (TAX_YEARS[year] || TAX_YEARS[2027]).accident); };
-    out.umsatz += y.paid; out.netto += after(y.payout); out.nofee += after(y.payout / (1 - STORE_FEE)); out.taxes += y.payout - after(y.payout);
-  }
-  return out;
-};
-dash.calc('money', {
-  inputs: ['sales'],
-  fn: (sales = []) => [{...moneyOf(sales), missing: sales.filter((r) => r.paid === null || r.net === null).length}],
-});
+dash.calc('money', {inputs: ['earned'], fn: (earned = {}) => [earned.now || {}]});
 
 dash.calc('by_platform', {
   inputs: ['social'], 
@@ -412,8 +392,7 @@ dash.onData(() => {
   show('#cmp-day', daily);
   show('#v-day', daily);
   show('#lead', dash.data('totals').data[0].views > 0);
-  // A link made before 24 December 2026 holds no sales.
-  show('#money', dash.data('sales').data);
+  show('#money', dash.data('earned').data);
   show('#money-missing', dash.data('money').data[0].missing > 0);
   show('#videos-empty', !dash.data('videos').data.length);
   const app = dash.data('app_total').data[0];
