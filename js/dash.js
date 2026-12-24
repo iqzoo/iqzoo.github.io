@@ -2,7 +2,7 @@
  * The few parts of the statistics page's runtime that it needs here: sources with rows, calculations that follow from them,
  * and drawings for the elements with `data-draw`. Everything is drawn again when a choice or the width changes.
  */
-const params = { days: 30, sort: 'date' };
+const params = { days: 30, compare: 'period', sort: 'date' };
 const calcs = new Map();
 const draws = new Map();
 const after = [];

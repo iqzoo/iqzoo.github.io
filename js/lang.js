@@ -30,6 +30,11 @@ const DE = {
   'Last 7 days': 'Letzte 7 Tage',
   'Last 30 days': 'Letzte 30 Tage',
   'Last 90 days': 'Letzte 90 Tage',
+  'Show change': 'Veränderung',
+  'Period before': 'Zeitraum davor',
+  'Last full day': 'Letzter ganzer Tag',
+  'Green and red: what the last full day added. That is yesterday for website, game and money, and the newest day Metricool has for social media.':
+    'Grün und Rot: was am letzten ganzen Tag dazukam. Das ist gestern für Website, Spiel und Geld, und der neueste Tag von Metricool für soziale Medien.',
   // Money
   Money: 'Geld',
   '€ made after tax (netto)': 'Verdient nach Steuern (netto)',
@@ -73,7 +78,11 @@ const DE = {
   'Tapped download': 'Download geklickt',
   'The % under the taps is their share of the visits. A device counts once a day for the visit and once for each button.':
     'Die % unter den Klicks sind ihr Anteil an den Besuchen. Ein Gerät zählt einmal am Tag für den Besuch und einmal für jeden Knopf.',
-  // App
+  // Game
+  Game: 'Spiel',
+  'Players, accounts, matches and feedback': 'Spieler, Konten, Partien und Feedback',
+  Open: 'Öffnen',
+  Close: 'Schließen',
   'Nobody has played yet. This part fills itself once the app is in the stores.': 'Noch hat niemand gespielt. Dieser Teil füllt sich, sobald die App in den Stores ist.',
   'Players per day': 'Spieler pro Tag',
   'New accounts per day': 'Neue Konten pro Tag',
@@ -81,14 +90,16 @@ const DE = {
   players: 'Spieler',
   Players: 'Spieler',
   'New players in this period:': 'Neue Spieler in diesem Zeitraum:',
-  'Matches 1 vs 1:': 'Spiele 1 gegen 1:',
-  'Games with friends:': 'Spiele mit Freunden:',
+  'Matches 1 vs 1:': 'Partien 1 gegen 1:',
+  'Games with friends:': 'Partien mit Freunden:',
   'Feedback from app and website:': 'Feedback aus App und Website:',
   'Average stars:': 'Sterne im Durchschnitt:',
   'Average campaign level:': 'Level im Durchschnitt:',
   'Accounts active in the last 7 days:': 'Aktive Konten in den letzten 7 Tagen:',
   'Accounts deleted in this period:': 'Gelöschte Konten in diesem Zeitraum:',
   // Videos
+  'Views of every video': 'Aufrufe von jedem Video',
+  'Green and red: views added since about this time yesterday, for all apps together.': 'Grün und Rot: Aufrufe, die seit etwa gestern um diese Zeit dazukamen, für alle Apps zusammen.',
   'Sort by': 'Sortieren nach',
   'Sort videos by': 'Videos sortieren nach',
   Newest: 'Neueste',

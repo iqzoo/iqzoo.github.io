@@ -34,9 +34,11 @@
       <p class="iz-m" id="lead" hidden><b data-draw="topnet">—</b> brought the most views: <span data-draw="topviews">—</span> of <span data-draw="allviews">—</span>.</p>
       <p class="iz-s">Fetched <span data-draw="fetched">—</span>. Metricool’s daily totals go up to <span data-draw="until">—</span>, so they can be behind what you see in the apps.</p>
       <p class="iz-s" id="cmp-period">Green and red: change against the <span data-draw="days">—</span> days before. Counting began on 17 Dec, for the website on 20 Dec.</p>
+      <p class="iz-s" id="cmp-day" hidden>Green and red: what the last full day added. That is yesterday for website, game and money, and the newest day Metricool has for social media.</p>
     </div>
     <div class="iz-ctl">
       <label class="iz-s">Period<br><select class="dash-select" id="period" autocomplete="off" aria-label="Period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label>
+      <label class="iz-s">Show change<br><select class="dash-select" id="compare" autocomplete="off" aria-label="Show change"><option value="period">Period before</option><option value="day">Last full day</option></select></label>
     </div>
   </header>
 
@@ -56,7 +58,6 @@
     <div class="iz-card" id="k-views"><span class="iz-m">Social views</span><span class="iz-big" data-draw="views">—</span><span class="iz-d" data-draw="d:views"></span><span class="iz-s">all four platforms</span></div>
     <div class="iz-card" id="k-visits"><span class="iz-m">Website visits</span><span class="iz-big" data-draw="visits">—</span><span class="iz-d" data-draw="d:visits"></span><span class="iz-s">each device once a day</span></div>
     <div class="iz-card" id="k-taps"><span class="iz-m">App button taps</span><span class="iz-big" data-draw="taps">—</span><span class="iz-d" data-draw="d:taps"></span><span class="iz-s">download buttons on the website</span></div>
-    <div class="iz-card" id="k-accounts"><span class="iz-m">App accounts</span><span class="iz-big" data-draw="accounts">—</span><span class="iz-d" data-draw="d:accounts"></span><span class="iz-s">signed up in the app</span></div>
   </section>
 
   <section class="iz-sec" id="social">
@@ -79,26 +80,30 @@
     </div>
   </section>
 
-  <section class="iz-sec" id="app">
-    <h2>App</h2>
+  <details class="iz-fold" id="app">
+    <summary id="app-title"><span><h2>Game</h2><span class="iz-s">Players, accounts, matches and feedback</span></span><span class="iz-pill"><span class="iz-open">Open</span><span class="iz-hide">Close</span></span></summary>
+    <div class="iz-in2">
+    <div class="iz-card" id="k-accounts"><span class="iz-m">App accounts</span><span class="iz-big" data-draw="accounts">—</span><span class="iz-d" data-draw="d:accounts"></span><span class="iz-s">signed up in the app</span></div>
     <p class="iz-card iz-m" id="app-empty" hidden>Nobody has played yet. This part fills itself once the app is in the stores.</p>
     <div class="iz-two" id="app-body">
       <article class="iz-card" id="app-players"><h3>Players per day</h3><div class="iz-chart" data-draw="chart-players"></div></article>
       <article class="iz-card" id="app-new"><h3>New accounts per day</h3><div class="iz-chart" data-draw="chart-app"></div></article>
       <article class="iz-card" id="app-facts"><h3>Players</h3><p>New players in this period: <b data-draw="new_players">—</b> <span class="iz-d iz-i" data-draw="d:new_players"></span></p><p>Matches 1 vs 1: <b data-draw="matches">—</b> <span class="iz-d iz-i" data-draw="d:matches"></span></p><p>Games with friends: <b data-draw="friend_games">—</b> <span class="iz-d iz-i" data-draw="d:friend_games"></span></p><p>Feedback from app and website: <b data-draw="feedback">—</b> <span class="iz-d iz-i" data-draw="d:feedback"></span></p><p>Average stars: <b data-draw="stars">—</b></p><p>Average campaign level: <b data-draw="level">—</b></p><p>Accounts active in the last 7 days: <b data-draw="active">—</b> <span class="iz-d iz-i" data-draw="d:active"></span></p><p>Accounts deleted in this period: <b data-draw="deleted">—</b> <span class="iz-d iz-i" data-draw="d:deleted"></span></p></article>
     </div>
-  </section>
+    </div>
+  </details>
 
-  <details id="videos">
-    <summary id="videos-title"><h2>Videos</h2></summary>
-    <div class="iz-card">
+  <details class="iz-fold" id="videos">
+    <summary id="videos-title"><span><h2>Videos</h2><span class="iz-s">Views of every video</span></span><span class="iz-pill"><span class="iz-open">Open</span><span class="iz-hide">Close</span></span></summary>
+    <div class="iz-in2"><div class="iz-card">
       <div class="iz-vtop">
         <label class="iz-s">Sort by<br><select class="dash-select" id="sort" autocomplete="off" aria-label="Sort videos by"><option value="date">Newest</option><option value="total">Most views</option><option value="facebook">Facebook views</option><option value="instagram">Instagram views</option><option value="tiktok">TikTok views</option></select></label>
         <span class="iz-s">Tap a video for each app’s views.</span>
       </div>
       <div id="videos-list" data-draw="videos"></div>
       <p class="iz-s" id="videos-empty" hidden>No videos in this period.</p>
-    </div>
+      <p class="iz-s" id="v-day" hidden>Green and red: views added since about this time yesterday, for all apps together.</p>
+    </div></div>
   </details>
   <p class="iz-s"><a href="./">Website</a> · <a href="imprint.html">Impressum</a> · <a href="privacy.html">Privacy</a></p>
 </div>

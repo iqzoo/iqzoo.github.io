@@ -9,11 +9,12 @@ const dayAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return
 const firstDay = () => { const d = new Date(); d.setDate(d.getDate() - (Number(dash.params().days) || 30) + 1); return iso(d); };
 
 // ---- Changes. Each part gives, for every period, its numbers now and those of the period before, by key.
+// Under "day" it gives what the last full day added.
 const PERIODS = [7, 30, 90];
-const perPeriod = (fn) => Object.fromEntries(PERIODS.map((n) => {
+const perPeriod = (fn, day = (sum) => sum(dayAgo(1), dayAgo(0))) => Object.fromEntries([...PERIODS.map((n) => {
   const start = dayAgo(n - 1);
   return [n, {now: fn(start, '9999'), before: fn(dayAgo(2 * n - 1), start)}];
-}));
+}), ['day', day(fn)]]);
 const FROM = {ig: 'Instagram', fb: 'Facebook', tt: 'TikTok', yt: 'YouTube', linktree: 'Linktree', other: 'Other'};
 const PARTS = {
   social: ['social', (social) => perPeriod((from, to) => {
@@ -23,6 +24,17 @@ const PARTS = {
       const at = known.filter((r) => r.day < to).at(-1) || known[0], cur = all.filter((r) => r.day >= from && r.day < to);
       const add = (k) => cur.reduce((s, r) => s + (r[k] || 0), 0);
       out[net + '.followers'] = at ? at.followers : 0; out[net + '.views'] = add('views'); out[net + '.posts'] = add('posts');
+      out.followers += out[net + '.followers']; out.views += out[net + '.views'];
+    }
+    return out;
+  }, (sum) => {
+    const out = {followers: 0, views: 0};
+    for (const net of NETS) {
+      const all = social.filter((r) => r.network === net), known = all.filter((r) => r.followers !== null);
+      // Metricool reports each platform with its own delay, so take the newest day it has.
+      const day = all.filter((r) => r.views !== null && r.day <= dayAgo(1)).at(-1) || {};
+      out[net + '.followers'] = known.length > 1 ? known.at(-1).followers - known.at(-2).followers : 0;
+      out[net + '.views'] = day.views || 0; out[net + '.posts'] = day.posts || 0;
       out.followers += out[net + '.followers']; out.views += out[net + '.views'];
     }
     return out;
@@ -46,14 +58,24 @@ const PARTS = {
     const now = app.at(-1) || {}, sum = (rows, k) => rows.reduce((s, r) => s + r[k], 0);
     const later = app.filter((r) => r.day >= to), cur = app.filter((r) => r.day >= from && r.day < to);
     return {accounts: (now.accounts || 0) - sum(later, 'new_accounts') + sum(later, 'deleted_accounts'), deleted: sum(cur, 'deleted_accounts'), new_players: sum(cur, 'new_players'), matches: sum(cur, 'matches'), friend_games: sum(cur, 'friend_games'), feedback: sum(cur, 'feedback'), active: to === '9999' ? now.active_7d || 0 : null};
-  })],
-  money: ['sales', (sales = []) => perPeriod((from, to) => moneyOf(sales.filter((r) => r.day < to).reduce((s, r) => s + (r.paid || 0), 0)))],
+  }, (sum) => ({...sum(dayAgo(1), dayAgo(0)), accounts: sum('', dayAgo(0)).accounts - sum('', dayAgo(1)).accounts}))],
+  money: ['sales', (sales = []) => perPeriod((from, to) => moneyOf(sales.filter((r) => r.day < to).reduce((s, r) => s + (r.paid || 0), 0)),
+    (sum) => moneyOf(sum('', dayAgo(0)).umsatz - sum('', dayAgo(1)).umsatz))],
+  videos: ['videos_all', (videos) => {
+    const now = {};
+    for (const v of videos) for (const k of ['facebook', 'instagram', 'tiktok', 'total']) if (v[k] !== null) now[`${v.name}.${k}`] = v[k];
+    // Only the total of a day ago is known. A video younger than that got all its views since.
+    const day = Object.fromEntries(videos.map((v) => [v.name + '.total', v.day_ago != null ? v.total - v.day_ago : Date.now() - Date.parse(v.posted_at) < 36 * 3600000 ? v.total : null]));
+    return Object.fromEntries([...PERIODS.map((n) => [n, {now, before: null}]), ['day', day]]);
+  }],
 };
 for (const [part, [source, fn]] of Object.entries(PARTS)) {
   dash.calc('change_' + part, {
     inputs: [source],
     fn: (rows) => {
-      const {now, before} = fn(rows)[dash.params().days];
+      const all = fn(rows), {now, before} = all[dash.params().days];
+      if (dash.params().compare === 'day') return Object.keys(now).map((key) => ({key, change: key in all.day ? all.day[key] : part === 'videos' ? null : 0}));
+      if (!before) return [];
       return Object.keys(now).map((key) => ({key, change: now[key] === null || before[key] === null ? null : now[key] - (before[key] || 0)}));
     },
   });
@@ -139,7 +161,7 @@ dash.calc('videos_all', {
   inputs: ['names', 'fb_videos', 'ig_videos', 'tt_videos'],
   fn: (names, facebook, instagram, tiktok) => {
     const MIN = 60000, DAY = 24 * 60 * MIN, renamed = Date.parse('2026-12-22T00:00:00Z');
-    const list = names.map((n) => ({name: n.name, id: n.id, about: n.about, at: Date.parse(n.posted), tt: n.tiktok_posted ? Date.parse(n.tiktok_posted) : null, caption: '', facebook: null, instagram: null, tiktok: null}));
+    const list = names.map((n) => ({name: n.name, id: n.id, about: n.about, at: Date.parse(n.posted), tt: n.tiktok_posted ? Date.parse(n.tiktok_posted) : null, day_ago: n.day_ago, caption: '', facebook: null, instagram: null, tiktok: null}));
     const stamp = (at) => new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jerusalem', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false}).format(at).replace(',', '');
     const nearest = (rows, at, time) => rows.sort((a, b) => Math.abs(time(a) - at) - Math.abs(time(b) - at))[0];
     // The first line and the "Follow" line differ per app, so captions fit when their numbers and coloured circles are equal and most words are too.
@@ -151,7 +173,7 @@ dash.calc('videos_all', {
       return both >= 5 && both / Math.min(x.size, y.size) >= 0.7;
     };
     const add = (p, key) => {
-      const at = Date.parse(p.posted), v = {name: 'New ' + stamp(at), id: 'new', about: '', at, tt: key === 'tiktok' ? at : null, caption: p.caption, facebook: null, instagram: null, tiktok: null};
+      const at = Date.parse(p.posted), v = {name: 'New ' + stamp(at), id: 'new', about: '', at, tt: key === 'tiktok' ? at : null, day_ago: null, caption: p.caption, facebook: null, instagram: null, tiktok: null};
       list.push(v);
       return v;
     };
@@ -181,7 +203,7 @@ dash.calc('videos_all', {
       Object.assign(v, {at: meta.at, facebook: meta.facebook, instagram: meta.instagram, name: (v.id === 'new' ? 'New' : v.id) + ' ' + stamp(meta.at)});
       list.splice(list.indexOf(meta), 1);
     }
-    return list.map((v) => ({name: v.name, about: v.about, facebook: v.facebook, instagram: v.instagram, tiktok: v.tiktok, posted: new Date(v.at).toISOString().slice(0, 10), posted_at: new Date(v.at).toISOString(), total: (v.facebook || 0) + (v.instagram || 0) + (v.tiktok || 0)}))
+    return list.map((v) => ({name: v.name, about: v.about, facebook: v.facebook, instagram: v.instagram, tiktok: v.tiktok, day_ago: v.day_ago, posted: new Date(v.at).toISOString().slice(0, 10), posted_at: new Date(v.at).toISOString(), total: (v.facebook || 0) + (v.instagram || 0) + (v.tiktok || 0)}))
       .sort((a, b) => b.total - a.total);
   },
 });
@@ -279,11 +301,12 @@ function bars(name, src, col, unit, keep = () => true) {
     const from = d3.min([new Date(d3.min(rows, (r) => r.day) + 'T00:00:00Z'), d3.utcDay.offset(today, -6)]);
     const days = d3.utcDay.range(from, d3.utcDay.offset(today, 1)).map((d) => d.toISOString().slice(0, 10));
     const value = new Map(rows.map((r) => [r.day, r[col]]));
-    const w = el.clientWidth || 300, h = 130, top = 18, bottom = 20;
+    // In a closed section a chart has no width yet, so take the one of the website charts.
+    const w = el.clientWidth || (document.querySelector('#website .iz-chart') || el).clientWidth || 300, h = 130, top = 18, bottom = 20;
     const x = d3.scaleBand(days, [0, w]).padding(0.2);
     const max = d3.max(rows, (r) => r[col]);
     const y = d3.scaleLinear([0, max || 1], [h - bottom, top]);
-    const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img')
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('width', w).attr('height', h).attr('role', 'img')
       .attr('aria-label', `${t(unit)} ${t('per day, highest')} ${short(max)}`);
     svg.append('line').attr('x2', w).attr('y1', h - bottom).attr('y2', h - bottom).style('stroke', 'var(--cds-chart-axis)');
     const bw = Math.min(x.bandwidth(), 28), bx = (d) => x(d) + (x.bandwidth() - bw) / 2;
@@ -295,7 +318,7 @@ function bars(name, src, col, unit, keep = () => true) {
     const peak = shown.find((d) => value.get(d) === max);
     if (peak) {
       const label = svg.append('text').attr('y', y(max) - 5).text(short(max));
-      const tw = label.node().getComputedTextLength();
+      const tw = label.node().getComputedTextLength() || 7 * short(max).length;
       label.attr('x', Math.max(0, Math.min(w - tw, bx(peak) + bw / 2 - tw / 2)));
     }
     svg.append('text').attr('x', 0).attr('y', h - 5).text(nice(days[0]));
@@ -358,7 +381,7 @@ dash.draw('videos', (el) => {
     box.append(
       make('summary', '',
         make('span', '', make('b', '', german ? r.name.replace(/^New /, 'Neu ') : r.name), make('span', 'iz-s iz-block', r.about)),
-        make('span', 'iz-vr', number(r, main), make('span', 'iz-s', ' ' + label)),
+        make('span', 'iz-vr', number(r, main), make('span', 'iz-s', ' ' + label), changeEl('videos', `${r.name}.${main}`)),
         bar, key),
       make('div', 'iz-vmore', ...APPS.map(([k, name]) => make('div', '', make('span', 'iz-s iz-block', name), number(r, k)))));
     return box;
@@ -366,9 +389,14 @@ dash.draw('videos', (el) => {
 });
 
 document.querySelector('#sort').addEventListener('change', (e) => dash.setParams({sort: e.target.value}));
+document.querySelector('#compare').addEventListener('change', (e) => dash.setParams({compare: e.target.value}));
 document.querySelector('#period').addEventListener('change', (e) => dash.setParams({days: Number(e.target.value)}));
 dash.onData(() => {
   const show = (sel, on) => { document.querySelector(sel).hidden = !on; };
+  const daily = dash.params().compare === 'day';
+  show('#cmp-period', !daily);
+  show('#cmp-day', daily);
+  show('#v-day', daily);
   show('#lead', dash.data('totals').data[0].views > 0);
   // A link made before 24 December 2026 holds no sales.
   show('#money', dash.data('sales').data);
