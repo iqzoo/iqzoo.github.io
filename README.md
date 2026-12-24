@@ -1,6 +1,6 @@
-# iqzoo.github.io
+# playiqzoo.com
 
-The website of IQ Zoo. Plain HTML, CSS and JavaScript without a build step: what is on `main` is online.
+The website of IQ Zoo, on GitHub Pages. `CNAME` holds its address; iqzoo.github.io leads there. Plain HTML, CSS and JavaScript without a build step: what is on `main` is online.
 
 - Store links: `STORES` in `js/main.js`. While one is empty, its button says "Coming soon".
 - Words in all languages and the languages of each country: `js/words.js`.
