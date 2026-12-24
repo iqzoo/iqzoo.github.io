@@ -38,7 +38,8 @@ const DE = {
   // Money
   Money: 'Geld',
   '€ made after tax (netto)': 'Verdient nach Steuern (netto)',
-  '54.6% of Umsatz, after 15% store fee and tax, all time': '54,6 % vom Umsatz, nach 15 % Store-Gebühr und Steuern, insgesamt',
+  'All time, after store fee, social insurance (SVS) and progressive income tax. Your own costs and fixed yearly fees (about €270 in 2027) are not taken off.': 'Insgesamt, nach Store-Gebühr, Sozialversicherung (SVS) und progressiver Einkommensteuer. Eigene Kosten und feste jährliche Gebühren (2027 etwa 270 €) sind nicht abgezogen.',
+  'SVS and income tax, already off': 'SVS und Einkommensteuer, schon abgezogen',
   'Theoretical netto without store fee': 'Theoretisches Netto ohne Store-Gebühr',
   'sales have no euro amount yet and are not counted.': 'Verkäufe haben noch keinen Eurobetrag und sind nicht mitgezählt.',
   // Key figures
