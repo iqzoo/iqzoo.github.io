@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     'Kdo je odpovědný',
-    '[name removed], Sandwirtgasse 19/5, 1060 Vídeň, Rakousko (viz {0}). Kontakt: {1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Vídeň, Rakousko (viz {0}). Kontakt: {1}',
     'Tento web',
     'Představuje hru IQ Zoo, která je plánovaná jako aplikace. Nemá účty, cookies, reklamy ani sledování jinými firmami.',
     'Hosting',

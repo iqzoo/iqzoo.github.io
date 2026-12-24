@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     'Administrator danych',
-    '[name removed], Sandwirtgasse 19/5, 1060 Wiedeń, Austria (zobacz: {0}). Kontakt: {1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Wiedeń, Austria (zobacz: {0}). Kontakt: {1}',
     'Ta strona',
     'Przedstawia grę IQ Zoo, planowaną jako aplikacja. Nie ma kont, plików cookie, reklam ani śledzenia przez inne firmy.',
     'Hosting',

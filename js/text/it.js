@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     'Titolare del trattamento',
-    '[name removed], Sandwirtgasse 19/5, 1060 Vienna, Austria (vedi {0}). Contatto: {1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Vienna, Austria (vedi {0}). Contatto: {1}',
     'Questo sito',
     'Presenta il gioco IQ Zoo, previsto come app. Non ha account, cookie, pubblicità né tracciamento da parte di altre aziende.',
     'Hosting',

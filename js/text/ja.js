@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     '管理者',
-    '[name removed], Sandwirtgasse 19/5, 1060 ウィーン、オーストリア（{0}を参照）。連絡先：{1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 ウィーン、オーストリア（{0}を参照）。連絡先：{1}',
     'このサイトについて',
     'アプリとして準備中のゲームIQ Zooを紹介しています。アカウント、Cookie、広告、他社による追跡はありません。',
     'ホスティング',

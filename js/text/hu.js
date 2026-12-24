@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     'Adatkezelő',
-    '[name removed], Sandwirtgasse 19/5, 1060 Bécs, Ausztria (lásd: {0}). Kapcsolat: {1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Bécs, Ausztria (lásd: {0}). Kapcsolat: {1}',
     'Ez a weboldal',
     'Az IQ Zoo játékot mutatja be, amely appként készül. Nincsenek fiókok, sütik, hirdetések, és más cégek sem követnek.',
     'Tárhely',

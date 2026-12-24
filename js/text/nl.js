@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     'Verantwoordelijk',
-    '[name removed], Sandwirtgasse 19/5, 1060 Wenen, Oostenrijk (zie {0}). Contact: {1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Wenen, Oostenrijk (zie {0}). Contact: {1}',
     'Deze website',
     'Hij toont het spel IQ Zoo, dat als app gepland is. Er zijn geen accounts, geen cookies, geen advertenties en geen tracking door andere bedrijven.',
     'Hosting',

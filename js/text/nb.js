@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     'Ansvarlig',
-    '[name removed], Sandwirtgasse 19/5, 1060 Wien, Østerrike (se {0}). Kontakt: {1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Wien, Østerrike (se {0}). Kontakt: {1}',
     'Dette nettstedet',
     'Det viser spillet IQ Zoo, som er planlagt som app. Det har ingen kontoer, ingen informasjonskapsler, ingen reklame og ingen sporing fra andre selskaper.',
     'Drift',

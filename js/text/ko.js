@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     '책임자',
-    '[name removed], Sandwirtgasse 19/5, 1060 빈, 오스트리아 ({0} 참고). 연락처: {1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 빈, 오스트리아 ({0} 참고). 연락처: {1}',
     '이 웹사이트',
     '앱으로 준비 중인 게임 IQ Zoo를 소개해요. 계정, 쿠키, 광고, 다른 회사의 추적이 없어요.',
     '호스팅',

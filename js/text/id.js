@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     'Penanggung jawab',
-    '[name removed], Sandwirtgasse 19/5, 1060 Wina, Austria (lihat {0}). Kontak: {1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Wina, Austria (lihat {0}). Kontak: {1}',
     'Situs ini',
     'Situs ini menampilkan game IQ Zoo yang direncanakan sebagai aplikasi. Tidak ada akun, cookie, iklan, atau pelacakan oleh perusahaan lain.',
     'Hosting',

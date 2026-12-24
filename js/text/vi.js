@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     'Người chịu trách nhiệm',
-    '[name removed], Sandwirtgasse 19/5, 1060 Vienna, Áo (xem {0}). Liên hệ: {1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Vienna, Áo (xem {0}). Liên hệ: {1}',
     'Trang web này',
     'Trang giới thiệu trò chơi IQ Zoo, dự kiến là một ứng dụng. Không có tài khoản, cookie, quảng cáo hay theo dõi của công ty khác.',
     'Lưu trữ trang',

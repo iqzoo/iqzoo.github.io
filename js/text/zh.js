@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     '负责人',
-    '[name removed], Sandwirtgasse 19/5, 1060 维也纳，奥地利（见{0}）。联系方式：{1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 维也纳，奥地利（见{0}）。联系方式：{1}',
     '本网站',
     '本网站介绍计划以应用形式推出的游戏IQ Zoo。没有账号、Cookie、广告，也没有其他公司的跟踪。',
     '网站托管',

@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     'Sorumlu',
-    '[name removed], Sandwirtgasse 19/5, 1060 Viyana, Avusturya (bkz. {0}). İletişim: {1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Viyana, Avusturya (bkz. {0}). İletişim: {1}',
     'Bu web sitesi',
     'Uygulama olarak planlanan IQ Zoo oyununu tanıtır. Hesap, çerez, reklam ve başka şirketlerin takibi yoktur.',
     'Barındırma',

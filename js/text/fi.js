@@ -37,7 +37,7 @@ export default {
   ],
   privacy: [
     'Rekisterinpitäjä',
-    '[name removed], Sandwirtgasse 19/5, 1060 Wien, Itävalta (katso {0}). Yhteys: {1}',
+    'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Wien, Itävalta (katso {0}). Yhteys: {1}',
     'Tämä sivusto',
     'Se esittelee IQ Zoo -pelin, joka on suunniteltu sovellukseksi. Sillä ei ole tilejä, evästeitä, mainoksia eikä muiden yritysten seurantaa.',
     'Ylläpito',
