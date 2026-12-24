@@ -75,6 +75,11 @@ select, button { font: inherit; }
 [hidden]{display:none!important}
 .iz-i{display:inline}
 .iz-net{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.iz-net1{display:grid;gap:var(--cds-gap-sm)}
+.iz-huge{font-size:clamp(44px,9vw,60px)}
+.iz-minor{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-xl);border-top:1px solid var(--color-border-line);padding-top:var(--cds-pad-md);margin-top:var(--cds-gap-sm)}
+.iz-minor b{display:block;font-weight:400;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.iz-minor .iz-d{font-size:var(--cds-font-size-caption)}
 .iz-top>.iz-ctl{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:end;flex:0 0 auto!important;max-width:100%}
 .iz-ctl .dash-select{min-height:44px;font-size:16px}
 .iz-btn{min-height:44px;padding:0 20px;font:500 16px var(--font-anthropic-sans);border:0;border-radius:var(--cds-radius);background:var(--color-fg);color:var(--color-bg);cursor:pointer}

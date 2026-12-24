@@ -1,6 +1,6 @@
 import { dash } from './dash.js';
 /* global d3 */
-/** The owner's statistics page (app.js of "IQ Zoo statistics"), without income, feedback and refreshing. A change there belongs here too. */
+/** The owner's statistics page (app.js of "IQ Zoo statistics"), without the comparison with the last refresh. A change there belongs here too. */
 const NETS = ['Instagram', 'Facebook', 'TikTok', 'YouTube'];
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 // First day of the chosen period, counting today as its last day.
@@ -44,8 +44,9 @@ const PARTS = {
   app: ['app', (app) => perPeriod((from, to) => {
     const now = app.at(-1) || {}, sum = (rows, k) => rows.reduce((s, r) => s + r[k], 0);
     const later = app.filter((r) => r.day >= to), cur = app.filter((r) => r.day >= from && r.day < to);
-    return {accounts: (now.accounts || 0) - sum(later, 'new_accounts') + sum(later, 'deleted_accounts'), deleted: sum(cur, 'deleted_accounts'), new_players: sum(cur, 'new_players'), matches: sum(cur, 'matches'), friend_games: sum(cur, 'friend_games'), active: to === '9999' ? now.active_7d || 0 : null};
+    return {accounts: (now.accounts || 0) - sum(later, 'new_accounts') + sum(later, 'deleted_accounts'), deleted: sum(cur, 'deleted_accounts'), new_players: sum(cur, 'new_players'), matches: sum(cur, 'matches'), friend_games: sum(cur, 'friend_games'), feedback: sum(cur, 'feedback'), active: to === '9999' ? now.active_7d || 0 : null};
   })],
+  money: ['sales', (sales = []) => perPeriod((from, to) => moneyOf(sales.filter((r) => r.day < to).reduce((s, r) => s + (r.paid || 0), 0)))],
 };
 for (const [part, [source, fn]] of Object.entries(PARTS)) {
   dash.calc('change_' + part, {
@@ -56,6 +57,14 @@ for (const [part, [source, fn]] of Object.entries(PARTS)) {
     },
   });
 }
+
+// Umsatz is everything customers paid: 45% is left after store fees and tax, and the stores take 30%.
+const KEEP = 0.45, STORE_FEE = 0.3;
+const moneyOf = (umsatz) => ({umsatz, netto: umsatz * KEEP, nofee: umsatz * KEEP / (1 - STORE_FEE)});
+dash.calc('money', {
+  inputs: ['sales'],
+  fn: (sales = []) => [{...moneyOf(sales.reduce((s, r) => s + (r.paid || 0), 0)), missing: sales.filter((r) => r.paid === null).length}],
+});
 
 dash.calc('by_platform', {
   inputs: ['social'], 
@@ -121,7 +130,7 @@ dash.calc('app_total', {
     const start = firstDay(), cur = app.filter((r) => r.day >= start), now = app.at(-1) || {}, add = (k) => cur.reduce((s, r) => s + r[k], 0);
     return [{read_at: now.read_at ?? null, accounts: now.accounts ?? 0, avg_level: now.avg_level ?? null, active_7d: now.active_7d ?? 0,
       new_accounts: add('new_accounts'), deleted: add('deleted_accounts'), players: add('players'), new_players: add('new_players'),
-      matches: add('matches'), friend_games: add('friend_games')}];
+      matches: add('matches'), friend_games: add('friend_games'), feedback: add('feedback'), stars: now.stars ?? null}];
   },
 });
 dash.calc('videos_all', {
@@ -158,11 +167,13 @@ dash.calc('videos', {
 });
 
 const short = (n) => Math.abs(n) >= 1e4 ? d3.format('.3~s')(n).replace('k', 'K') : d3.format(',')(n);
+const euro = (n) => '€' + d3.format(Math.abs(n) >= 1000 ? ',.0f' : ',.2f')(n);
+const isMoney = (key) => ['umsatz', 'netto', 'nofee'].includes(key);
 const changeOf = (part, key) => { const s = dash.data('change_' + part); const r = s.status === 'ok' ? s.data.find((x) => x.key === key) : null; return r ? r.change : null; };
 // Fills one change: green with a plus, red with a minus. More deleted accounts is the bad direction.
 const showChange = (el, part, key) => {
   const v = changeOf(part, key);
-  el.textContent = v === null ? '' : (v < 0 ? '−' : '+') + short(Math.abs(v));
+  el.textContent = v === null ? '' : (v < 0 ? '−' : '+') + (isMoney(key) ? euro : short)(Math.abs(v));
   el.classList.toggle('is-less', v !== null && (key === 'deleted' ? v > 0 : v < 0));
 };
 const percent = (n) => n > 0 && n < 0.01 ? '<1%' : n > 0.99 && n < 1 ? '>99%' : d3.format('.0%')(n);
@@ -193,7 +204,9 @@ figure('views', 'totals', 'views', short);
 figure('visits', 'web_total', 'visits', short);
 figure('taps', 'web_total', 'taps', short);
 figure('accounts', 'app_total', 'accounts', short);
-for (const [part, keys] of Object.entries({social: ['followers', 'views'], web: ['visits', 'taps'], app: ['accounts', 'active', 'deleted', 'new_players', 'matches', 'friend_games']}))
+for (const c of ['netto', 'umsatz', 'nofee']) figure(c, 'money', c, euro);
+figure('missing', 'money', 'missing', short);
+for (const [part, keys] of Object.entries({money: ['netto', 'umsatz', 'nofee'], social: ['followers', 'views'], web: ['visits', 'taps'], app: ['accounts', 'active', 'deleted', 'new_players', 'matches', 'friend_games', 'feedback']}))
   for (const key of keys) dash.draw('d:' + key, (el) => showChange(el, part, key));
 dash.draw('days', (el) => { el.textContent = String(dash.params().days || 30); });
 figure('fetched', 'app_total', 'read_at', String);
@@ -201,7 +214,8 @@ figure('until', 'totals', 'until', nice);
 figure('level', 'app_total', 'avg_level', String);
 figure('active', 'app_total', 'active_7d', short);
 figure('deleted', 'app_total', 'deleted', short);
-for (const c of ['new_players', 'matches', 'friend_games']) figure(c, 'app_total', c, short);
+for (const c of ['new_players', 'matches', 'friend_games', 'feedback']) figure(c, 'app_total', c, short);
+figure('stars', 'app_total', 'stars', String);
 
 for (const net of NETS) {
   dash.draw('facts-' + net, (el) => {
@@ -334,9 +348,12 @@ document.querySelector('#period').addEventListener('change', (e) => dash.setPara
 dash.onData(() => {
   const show = (sel, on) => { document.querySelector(sel).hidden = !on; };
   show('#lead', dash.data('totals').data[0].views > 0);
+  // A link made before 24 December 2026 holds no sales.
+  show('#money', dash.data('sales').data);
+  show('#money-missing', dash.data('money').data[0].missing > 0);
   show('#videos-empty', !dash.data('videos').data.length);
   const app = dash.data('app_total').data[0];
-  const empty = ['accounts', 'deleted', 'players', 'matches', 'friend_games'].every((k) => !app[k]);
+  const empty = ['accounts', 'deleted', 'players', 'matches', 'friend_games', 'feedback'].every((k) => !app[k]);
   show('#app-empty', empty);
   show('#app-body', !empty);
 });
