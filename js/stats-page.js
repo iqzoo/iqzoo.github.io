@@ -133,29 +133,54 @@ dash.calc('app_total', {
       matches: add('matches'), friend_games: add('friend_games'), feedback: add('feedback'), stars: now.stars ?? null}];
   },
 });
+// Joins the same video on Facebook, Instagram and TikTok, also when TikTok was posted at another time. The time shown is the one of Facebook and Instagram.
 dash.calc('videos_all', {
-  inputs: ['names', 'fb_videos', 'ig_videos', 'tt_videos'], 
+  inputs: ['names', 'fb_videos', 'ig_videos', 'tt_videos'],
   fn: (names, facebook, instagram, tiktok) => {
-    const list = names.map((n) => ({name: n.name, about: n.about, at: Date.parse(n.posted), facebook: null, instagram: null, tiktok: null}));
-    const renamed = Date.parse('2026-12-22T00:00:00Z');
-    const put = (posts, key) => {
-      // Facebook and Instagram go out together, TikTok by hand a little earlier or later.
-      const near = (key === 'tiktok' ? 45 : 10) * 60000;
-      for (const p of posts) {
-        const at = Date.parse(p.posted);
-        let v = list.filter((x) => Math.abs(x.at - at) <= near).sort((a, b) => Math.abs(a.at - at) - Math.abs(b.at - at))[0];
-        // One older video went on TikTok the evening before the other apps.
-        if (!v && key === 'tiktok' && at < renamed) v = list.filter((x) => x.at > at && x.at - at < 8 * 3600000).sort((a, b) => a.at - b.at)[0];
-        if (!v && at >= renamed) {
-          const s = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jerusalem', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false}).format(at).replace(',', '');
-          v = {name: 'New ' + s, about: '', at, facebook: null, instagram: null, tiktok: null};
-          list.push(v);
-        }
-        if (v) v[key] = (v[key] || 0) + p.views;
-      }
+    const MIN = 60000, DAY = 24 * 60 * MIN, renamed = Date.parse('2026-12-22T00:00:00Z');
+    const list = names.map((n) => ({name: n.name, id: n.id, about: n.about, at: Date.parse(n.posted), tt: n.tiktok_posted ? Date.parse(n.tiktok_posted) : null, caption: '', facebook: null, instagram: null, tiktok: null}));
+    const stamp = (at) => new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jerusalem', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false}).format(at).replace(',', '');
+    const nearest = (rows, at, time) => rows.sort((a, b) => Math.abs(time(a) - at) - Math.abs(time(b) - at))[0];
+    // The first line and the "Follow" line differ per app, so captions fit when their numbers and coloured circles are equal and most words are too.
+    const marks = (t) => [...new Set(t.match(/\d+|[🔴🟠🟡🟢🔵🟣🟤⚫⚪]/gu) || [])].sort().join(' ');
+    const words = (t) => new Set(t.toLowerCase().replace(/#\S+/g, ' ').match(/\p{L}{3,}/gu) || []);
+    const alike = (a, b) => {
+      if (!a || !b || marks(a) !== marks(b)) return false;
+      const x = words(a), y = words(b), both = [...x].filter((w) => y.has(w)).length;
+      return both >= 5 && both / Math.min(x.size, y.size) >= 0.7;
     };
-    put(facebook, 'facebook'); put(instagram, 'instagram'); put(tiktok, 'tiktok');
-    return list.map(({at, ...v}) => ({...v, posted: new Date(at).toISOString().slice(0, 10), posted_at: new Date(at).toISOString(), total: (v.facebook || 0) + (v.instagram || 0) + (v.tiktok || 0)}))
+    const add = (p, key) => {
+      const at = Date.parse(p.posted), v = {name: 'New ' + stamp(at), id: 'new', about: '', at, tt: key === 'tiktok' ? at : null, caption: p.caption, facebook: null, instagram: null, tiktok: null};
+      list.push(v);
+      return v;
+    };
+    // Facebook and Instagram go out together.
+    for (const [key, posts] of [['facebook', facebook], ['instagram', instagram]]) for (const p of posts) {
+      const at = Date.parse(p.posted);
+      const v = nearest(list.filter((x) => Math.abs(x.at - at) <= 10 * MIN), at, (x) => x.at) || (at >= renamed ? add(p, key) : null);
+      if (v) { v[key] = (v[key] || 0) + p.views; v.caption = v.caption || p.caption; }
+    }
+    // TikTok can go out hours earlier or later: first the time noted in the sheet, then the caption, then the time.
+    const left = [];
+    for (const p of tiktok) {
+      const at = Date.parse(p.posted), v = nearest(list.filter((x) => x.tt !== null && Math.abs(x.tt - at) <= 10 * MIN), at, (x) => x.tt);
+      if (v) { v.tiktok = (v.tiktok || 0) + p.views; v.ttCaption = p.caption; } else left.push(p);
+    }
+    for (const p of left) {
+      const at = Date.parse(p.posted), free = list.filter((x) => x.tiktok === null && x.tt === null);
+      let v = nearest(free.filter((x) => Math.abs(x.at - at) <= DAY && alike(x.caption, p.caption)), at, (x) => x.at);
+      if (!v) v = nearest(free.filter((x) => Math.abs(x.at - at) <= 45 * MIN && (!x.caption || !p.caption || marks(x.caption) === marks(p.caption))), at, (x) => x.at);
+      if (!v && at >= renamed) v = add(p, 'tiktok');
+      if (v) { v.tiktok = p.views; v.ttCaption = p.caption; }
+    }
+    // The sheet may know a video from TikTok only; once Facebook or Instagram has it, that time counts.
+    for (const v of list.filter((x) => x.tiktok !== null && x.facebook === null && x.instagram === null && x.at >= renamed)) {
+      const meta = nearest(list.filter((x) => x.id === 'new' && x.tiktok === null && (x.facebook !== null || x.instagram !== null) && Math.abs(x.at - v.at) <= DAY && alike(x.caption, v.ttCaption)), v.at, (x) => x.at);
+      if (!meta) continue;
+      Object.assign(v, {at: meta.at, facebook: meta.facebook, instagram: meta.instagram, name: (v.id === 'new' ? 'New' : v.id) + ' ' + stamp(meta.at)});
+      list.splice(list.indexOf(meta), 1);
+    }
+    return list.map((v) => ({name: v.name, about: v.about, facebook: v.facebook, instagram: v.instagram, tiktok: v.tiktok, posted: new Date(v.at).toISOString().slice(0, 10), posted_at: new Date(v.at).toISOString(), total: (v.facebook || 0) + (v.instagram || 0) + (v.tiktok || 0)}))
       .sort((a, b) => b.total - a.total);
   },
 });
