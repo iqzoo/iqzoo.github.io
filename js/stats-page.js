@@ -1,12 +1,14 @@
-import { dash } from './dash.js';
+import { dash, start } from './dash.js';
 import { clock, euro, german, nice, percent, plain, short, t, whole } from './lang.js';
 /* global d3 */
 /** The owner's statistics page (app.js of "IQ Zoo statistics"), without the comparison with the last refresh. A change there belongs here too. */
 const NETS = ['Instagram', 'Facebook', 'TikTok', 'YouTube'];
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 // First day of the chosen period, counting today as its last day.
-const dayAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); };
-const firstDay = () => { const d = new Date(); d.setDate(d.getDate() - (Number(dash.params().days) || 30) + 1); return iso(d); };
+/** The numbers stay as they were when the link was made, also when it is opened days later. Older links don't say when that was. */
+const now = () => new Date(dash.data('made').data || Date.now());
+const dayAgo = (n) => { const d = now(); d.setDate(d.getDate() - n); return iso(d); };
+const firstDay = () => { const d = now(); d.setDate(d.getDate() - (Number(dash.params().days) || 30) + 1); return iso(d); };
 
 // ---- Changes. Each part gives, for every period, its numbers now and those of the period before, by key.
 // Under "day" it gives what the last full day added.
@@ -65,7 +67,7 @@ const PARTS = {
     const now = {};
     for (const v of videos) for (const k of ['facebook', 'instagram', 'tiktok', 'total']) if (v[k] !== null) now[`${v.name}.${k}`] = v[k];
     // Only the total of a day ago is known. A video younger than that got all its views since.
-    const day = Object.fromEntries(videos.map((v) => [v.name + '.total', v.day_ago != null ? v.total - v.day_ago : Date.now() - Date.parse(v.posted_at) < 36 * 3600000 ? v.total : null]));
+    const day = Object.fromEntries(videos.map((v) => [v.name + '.total', v.day_ago != null ? v.total - v.day_ago : now() - Date.parse(v.posted_at) < 36 * 3600000 ? v.total : null]));
     return Object.fromEntries([...PERIODS.map((n) => [n, {now, before: null}]), ['day', day]]);
   }],
 };
@@ -208,6 +210,78 @@ dash.calc('videos', {
   }),
 });
 
+// ---- Average and guess for tomorrow.
+const SERIES = ['Instagram', 'Facebook', 'TikTok', 'YouTube', 'Visits', 'Taps', 'Players', 'Accounts'];
+dash.calc('per_day', {
+  inputs: ['social', 'website', 'app'],
+  fn: (social, website, app) => {
+    const out = [], today = dayAgo(0), utc = now().toISOString().slice(0, 10);
+    for (const net of NETS) {
+      const rows = social.filter((r) => r.network === net && r.views !== null && r.day < today).sort((a, b) => a.day < b.day ? -1 : 1);
+      rows.forEach((r) => out.push({series: net, day: r.day, value: r.views}));
+    }
+    const first = website.reduce((a, r) => r.day < a ? r.day : a, utc);
+    for (let d = new Date(first + 'T00:00:00Z'); d.toISOString().slice(0, 10) < utc; d = new Date(+d + 86400000)) {
+      const day = d.toISOString().slice(0, 10), rows = website.filter((r) => r.day === day), sum = (events) => rows.filter((r) => events.includes(r.event)).reduce((s, r) => s + r.count, 0);
+      out.push({series: 'Visits', day, value: sum(['visit'])}, {series: 'Taps', day, value: sum(['app_ios', 'app_android'])});
+    }
+    for (const r of app) if (r.day < today) out.push({series: 'Players', day: r.day, value: r.players}, {series: 'Accounts', day: r.day, value: r.new_accounts});
+    return out;
+  },
+});
+// The guess: the average of the last 7 known days, where a day counts half as much as the one two days later.
+const guessOf = (values) => {
+  const last = values.slice(-7).reverse(), weight = (n) => 0.5 ** (n / 2);
+  if (last.length < 3) return null;
+  return Math.round(last.reduce((s, v, n) => s + v * weight(n), 0) / last.reduce((s, v, n) => s + weight(n), 0));
+};
+const guessesNow = (days) => Object.fromEntries(SERIES.map((k) => {
+  const values = days.filter((r) => r.series === k).sort((a, b) => a.day < b.day ? -1 : 1).map((r) => r.value);
+  return [k, values.some((v) => v > 0) ? guessOf(values) : null];
+}));
+dash.calc('guess_sum', {
+  inputs: ['per_day'], fn: (days) => {
+    const next = guessesNow(days);
+    return SERIES.map((series) => {
+      const cur = days.filter((r) => r.series === series && r.day >= firstDay());
+      return {series, average: cur.length ? cur.reduce((s, r) => s + r.value, 0) / cur.length : null, tomorrow: next[series]};
+    });
+  },
+});
+
+// ---- Worth knowing.
+dash.calc('best_time', {
+  inputs: ['videos_all'],
+  fn: (videos) => {
+    const clock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jerusalem', hour: '2-digit', hourCycle: 'h23'}), hour = (v) => Number(clock.format(new Date(v.posted_at)));
+    const old = videos.filter((v) => now() - new Date(v.posted_at) > 2 * 86400000 && v.total !== null);
+    return [['Before 12:00', 0, 12], ['12:00 to 17:00', 12, 17], ['After 17:00', 17, 24]].map(([time, from, to]) => {
+      const x = old.filter((v) => hour(v) >= from && hour(v) < to).map((v) => v.total).sort((a, b) => a - b), m = x.length / 2;
+      return {time, typical: x.length ? (x[Math.floor(m)] + x[Math.ceil(m) - 1]) / 2 : null, videos: x.length};
+    });
+  },
+});
+dash.calc('hits', {
+  inputs: ['videos_all', 'by_platform'],
+  fn: (videos, platforms) => {
+    const all = videos.reduce((s, v) => s + v.total, 0), top = videos.map((v) => v.total).sort((a, b) => b - a).slice(0, 3).reduce((s, n) => s + n, 0);
+    const up = videos.filter((v) => v.day_ago !== null && v.day_ago !== undefined && v.total > v.day_ago).map((v) => ({name: v.name, rise: v.total - v.day_ago})).sort((a, b) => b.rise - a.rise)[0];
+    const best = platforms.filter((p) => p.views >= 1000 && p.followers_change > 0).map((p) => ({network: p.network, rate: p.followers_change / p.views * 10000})).sort((a, b) => b.rate - a.rate)[0];
+    return [{top3: all ? top / all : null, riser: up ? up.name : null, rise: up ? up.rise : null, network: best ? best.network : null, followers_rate: best ? best.rate : null}];
+  },
+});
+dash.calc('pull', {
+  inputs: ['social', 'website'],
+  fn: (social, website) => {
+    const first = website.reduce((a, r) => r.day < a ? r.day : a, '9999'), today = dayAgo(0), code = {Instagram: 'ig', Facebook: 'fb', TikTok: 'tt', YouTube: 'yt'};
+    return NETS.map((network) => {
+      const known = social.filter((r) => r.network === network && r.views !== null && r.day >= first && r.day < today), days = new Set(known.map((r) => r.day)), views = known.reduce((s, r) => s + r.views, 0);
+      const rate = (events) => views < 1000 ? null : website.filter((r) => r.from === code[network] && days.has(r.day) && events.includes(r.event)).reduce((s, r) => s + r.count, 0) / views * 10000;
+      return {network, views, visits_rate: rate(['visit']), taps_rate: rate(['app_ios', 'app_android'])};
+    });
+  },
+});
+
 const isMoney = (key) => ['umsatz', 'netto'].includes(key);
 const changeOf = (part, key) => { const s = dash.data('change_' + part); const r = s.status === 'ok' ? s.data.find((x) => x.key === key) : null; return r ? r.change : null; };
 // Fills one change: green with a plus, red with a minus. More deleted accounts is the bad direction.
@@ -275,14 +349,14 @@ for (const net of NETS) {
     add('published', 'posts', short(r.posts));
     if (r.views_until) add('views up to', 'views_until', nice(r.views_until));
   });
-  bars('chart-' + net, 'social', 'views', 'views', (r) => r.network === net);
+  bars('chart-' + net, 'social', 'views', 'views', net, (r) => r.network === net);
 }
-bars('chart-visits', 'web_days', 'visits', 'visits');
-bars('chart-taps', 'web_days', 'taps', 'taps');
-bars('chart-app', 'app', 'new_accounts', 'new accounts');
-bars('chart-players', 'app', 'players', 'players');
+bars('chart-visits', 'web_days', 'visits', 'visits', 'Visits');
+bars('chart-taps', 'web_days', 'taps', 'taps', 'Taps');
+bars('chart-app', 'app', 'new_accounts', 'new accounts', 'Accounts');
+bars('chart-players', 'app', 'players', 'players', 'Players');
 
-function bars(name, src, col, unit, keep = () => true) {
+function bars(name, src, col, unit, series, keep = () => true) {
   dash.draw(name, (el) => {
     el.replaceChildren();
     const s = dash.data(src);
@@ -291,24 +365,28 @@ function bars(name, src, col, unit, keep = () => true) {
     const rows = s.data.filter((r) => keep(r) && r.day >= start && r[col] !== null);
     if (!rows.length) { el.textContent = t('No data in this period yet.'); return; }
     // Begin at the first day with data, but always show at least a week up to today.
-    const today = new Date(iso(new Date()) + 'T00:00:00Z');
+    const today = new Date(iso(now()) + 'T00:00:00Z');
+    // The last place is tomorrow, for the guess.
+    const next = dayAgo(-1), sum = dash.data('guess_sum').data.find((r) => r.series === series);
     const from = d3.min([new Date(d3.min(rows, (r) => r.day) + 'T00:00:00Z'), d3.utcDay.offset(today, -6)]);
-    const days = d3.utcDay.range(from, d3.utcDay.offset(today, 1)).map((d) => d.toISOString().slice(0, 10));
+    const days = d3.utcDay.range(from, d3.utcDay.offset(today, 2)).map((d) => d.toISOString().slice(0, 10));
     const value = new Map(rows.map((r) => [r.day, r[col]]));
-    // In a closed section a chart has no width yet, so take the one of the website charts.
-    const w = el.clientWidth || (document.querySelector('#website .iz-chart') || el).clientWidth || 300, h = 130, top = 18, bottom = 20;
+    const w = el.clientWidth || 300, h = 130, top = 18, bottom = 20;
     const x = d3.scaleBand(days, [0, w]).padding(0.2);
     const max = d3.max(rows, (r) => r[col]);
-    const y = d3.scaleLinear([0, max || 1], [h - bottom, top]);
+    const y = d3.scaleLinear([0, Math.max(max, sum.tomorrow) || 1], [h - bottom, top]);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('width', w).attr('height', h).attr('role', 'img')
       .attr('aria-label', `${t(unit)} ${t('per day, highest')} ${short(max)}`);
     svg.append('line').attr('x2', w).attr('y1', h - bottom).attr('y2', h - bottom).style('stroke', 'var(--cds-chart-axis)');
     const bw = Math.min(x.bandwidth(), 28), bx = (d) => x(d) + (x.bandwidth() - bw) / 2;
     const shown = days.filter((d) => value.get(d) > 0);
-    const bar = svg.append('g').selectAll('path').data(shown).join('path').style('fill', dash.colors[0]).attr('d', (d) => {
-      const at = Math.min(y(value.get(d)), h - bottom - 1), b = h - bottom, r = Math.min(4, bw / 2, b - at), l = bx(d);
+    const shape = (of) => (d) => {
+      const at = Math.min(y(of(d)), h - bottom - 1), b = h - bottom, r = Math.min(4, bw / 2, b - at), l = bx(d);
       return `M${l},${b}V${at + r}Q${l},${at} ${l + r},${at}H${l + bw - r}Q${l + bw},${at} ${l + bw},${at + r}V${b}Z`;
-    });
+    };
+    if (sum.tomorrow > 0) svg.append('path').attr('class', 'iz-guess').attr('d', shape(() => sum.tomorrow)(next));
+    const bar = svg.append('g').selectAll('path').data(shown).join('path').style('fill', dash.colors[0]).attr('d', shape((d) => value.get(d)));
+    if (sum.average > 0) svg.append('line').attr('class', 'iz-avg').attr('x2', w).attr('y1', y(sum.average)).attr('y2', y(sum.average));
     const peak = shown.find((d) => value.get(d) === max);
     if (peak) {
       const label = svg.append('text').attr('y', y(max) - 5).text(short(max));
@@ -321,13 +399,41 @@ function bars(name, src, col, unit, keep = () => true) {
     svg.on('pointermove pointerdown', (ev) => {
       const px = d3.pointer(ev)[0], d = days[Math.max(0, Math.min(days.length - 1, Math.floor(px / (w / days.length))))];
       const v = value.get(d);
-      tip.text(`${nice(d)}: ${v === undefined ? t('no number') : whole(v) + ' ' + t(unit)}`).style('visibility', 'visible');
+      const text = d === next && sum.tomorrow !== null ? `${t('guess')} ${whole(sum.tomorrow)} ${t(unit)}` : v === undefined ? t('no number') : `${whole(v)} ${t(unit)}`;
+      tip.text(`${nice(d)}: ${text}`).style('visibility', 'visible');
       const tw = tip.node().offsetWidth;
       tip.style('left', Math.max(0, Math.min(w - tw, x(d) + x.bandwidth() / 2 - tw / 2)) + 'px');
       bar.style('opacity', (b) => b === d ? 1 : 0.5);
     }).on('pointerleave', () => { tip.style('visibility', 'hidden'); bar.style('opacity', 1); });
   });
 }
+
+const per10k = (n) => n === null ? '—' : n > 0 && n < 10 ? plain(n.toFixed(1)) : whole(Math.round(n));
+for (const k of SERIES) {
+  const put = (name, col, fmt) => dash.draw(name + ':' + k, (el) => {
+    const s = dash.data('guess_sum'), v = s.status === 'ok' ? s.data.find((r) => r.series === k)[col] : null;
+    el.textContent = v === null ? '—' : fmt(v);
+  });
+  put('avg', 'average', (n) => n < 10 ? plain(Math.round(n * 10) / 10) : short(Math.round(n)));
+  put('next', 'tomorrow', short);
+}
+const orDash = (fmt) => (n) => n === null ? '—' : fmt(n);
+figure('top3', 'hits', 'top3', orDash(percent));
+figure('riser', 'hits', 'riser', orDash((name) => german ? name.replace(/^New /, 'Neu ') : name));
+figure('rise', 'hits', 'rise', orDash((n) => '+' + short(n)));
+figure('best_net', 'hits', 'network', orDash(String));
+figure('best_rate', 'hits', 'followers_rate', per10k);
+const rowsOf = (name, key, cols) => dash.draw(name, (el) => {
+  const s = dash.data(name);
+  el.replaceChildren(...(s.status === 'ok' ? s.data : []).map((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r[key];
+    tr.append(...cols.map(([k, fmt]) => { const td = document.createElement('td'); td.textContent = fmt(r[k]); return td; }));
+    return tr;
+  }));
+});
+rowsOf('best_time', 'time', [['time', t], ['typical', orDash((n) => short(Math.round(n)))], ['videos', String]]);
+rowsOf('pull', 'network', [['network', String], ['visits_rate', per10k], ['taps_rate', per10k]]);
 
 dash.draw('from', (el) => {
   const s = dash.data('web_from');
@@ -392,11 +498,39 @@ dash.onData(() => {
   show('#cmp-day', daily);
   show('#v-day', daily);
   show('#lead', dash.data('totals').data[0].views > 0);
-  show('#money', dash.data('earned').data);
   show('#money-missing', dash.data('money').data[0].missing > 0);
+  show('#time-thin', dash.data('best_time').data.some((r) => r.videos < 5));
   show('#videos-empty', !dash.data('videos').data.length);
   const app = dash.data('app_total').data[0];
   const empty = ['accounts', 'deleted', 'players', 'matches', 'friend_games', 'feedback'].every((k) => !app[k]);
   show('#app-empty', empty);
   show('#app-body', !empty);
 });
+
+// Tabs: only the open one is shown. A chart is drawn as wide as its place, so everything is drawn again when a tab opens.
+const tabs = [...document.querySelectorAll('.iz [role=tab]')];
+const open = (tab) => {
+  for (const el of tabs) {
+    const on = el === tab;
+    el.setAttribute('aria-selected', String(on));
+    el.tabIndex = on ? 0 : -1;
+    document.getElementById(el.getAttribute('aria-controls')).hidden = !on;
+  }
+};
+for (const tab of tabs) {
+  const go = (to) => { open(to); dash.setParams({}); };
+  tab.addEventListener('click', () => go(tab));
+  tab.addEventListener('keydown', (e) => {
+    const step = {ArrowRight: 1, ArrowLeft: -1}[e.key], shown = tabs.filter((el) => !el.hidden);
+    if (!step) return;
+    const to = shown[(shown.indexOf(tab) + step + shown.length) % shown.length];
+    to.focus();
+    go(to);
+  });
+}
+/** Shows the numbers of a link. One without money has no money tab. */
+export function begin(numbers) {
+  document.getElementById('tab-money').hidden = !numbers.earned;
+  open(tabs.find((el) => !el.hidden));
+  start(numbers);
+}
