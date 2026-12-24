@@ -37,10 +37,9 @@ const DE = {
     'Grün und Rot: was am letzten ganzen Tag dazukam. Das ist gestern für Website, Spiel und Geld, und der neueste Tag von Metricool für soziale Medien.',
   // Money
   Money: 'Geld',
-  '€ made after tax (netto)': 'Verdient nach Steuern (netto)',
-  'All time, after store fee, social insurance (SVS) and progressive income tax. Your own costs and fixed yearly fees (about €270 in 2027) are not taken off.': 'Insgesamt, nach Store-Gebühr, Sozialversicherung (SVS) und progressiver Einkommensteuer. Eigene Kosten und feste jährliche Gebühren (2027 etwa 270 €) sind nicht abgezogen.',
+  '€ made after tax and expenses (netto)': 'Verdient nach Steuern und Ausgaben (netto)',
+  'All time: what the stores pay out, minus expenses, social insurance (SVS) and income tax. Fixed yearly fees (about €270 in 2027) are not taken off.': 'Insgesamt: was die Stores auszahlen, minus Ausgaben, Sozialversicherung (SVS) und Einkommensteuer. Feste jährliche Gebühren (2027 etwa 270 €) sind nicht abgezogen.',
   'SVS and income tax, already off': 'SVS und Einkommensteuer, schon abgezogen',
-  'Theoretical netto without store fee': 'Theoretisches Netto ohne Store-Gebühr',
   'sales have no euro amount yet and are not counted.': 'Verkäufe haben noch keinen Eurobetrag und sind nicht mitgezählt.',
   // Key figures
   'Key figures': 'Wichtigste Zahlen',

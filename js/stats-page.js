@@ -208,7 +208,7 @@ dash.calc('videos', {
   }),
 });
 
-const isMoney = (key) => ['umsatz', 'netto', 'nofee'].includes(key);
+const isMoney = (key) => ['umsatz', 'netto'].includes(key);
 const changeOf = (part, key) => { const s = dash.data('change_' + part); const r = s.status === 'ok' ? s.data.find((x) => x.key === key) : null; return r ? r.change : null; };
 // Fills one change: green with a plus, red with a minus. More deleted accounts is the bad direction.
 const showChange = (el, part, key) => {
@@ -242,9 +242,9 @@ figure('views', 'totals', 'views', short);
 figure('visits', 'web_total', 'visits', short);
 figure('taps', 'web_total', 'taps', short);
 figure('accounts', 'app_total', 'accounts', short);
-for (const c of ['netto', 'umsatz', 'taxes', 'nofee']) figure(c, 'money', c, euro);
+for (const c of ['netto', 'umsatz', 'taxes']) figure(c, 'money', c, euro);
 figure('missing', 'money', 'missing', short);
-for (const [part, keys] of Object.entries({money: ['netto', 'umsatz', 'nofee'], social: ['followers', 'views'], web: ['visits', 'taps'], app: ['accounts', 'active', 'deleted', 'new_players', 'matches', 'friend_games', 'feedback']}))
+for (const [part, keys] of Object.entries({money: ['netto', 'umsatz'], social: ['followers', 'views'], web: ['visits', 'taps'], app: ['accounts', 'active', 'deleted', 'new_players', 'matches', 'friend_games', 'feedback']}))
   for (const key of keys) dash.draw('d:' + key, (el) => showChange(el, part, key));
 dash.draw('days', (el) => { el.textContent = String(dash.params().days || 30); });
 figure('fetched', 'app_total', 'read_at', clock);
