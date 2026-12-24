@@ -1,8 +1,9 @@
 import { start } from './dash.js';
 import './stats-page.js';
+import { code, t, translate } from './lang.js';
 
 /**
- * The page behind a temporary link: stats.html#code. The server decides whether the link still works and starts its ten minutes
+ * The page behind a temporary link: stats.html#code, or #de-code in German. The server decides whether the link still works and starts its ten minutes
  * only when somebody taps the button. Without a working link nothing is sent, so there are no numbers in these files.
  * The page never says that the link closes (Sam, 24 December 2026). These visits are not counted (no count.js).
  */
@@ -13,7 +14,6 @@ const SAY = {
   failed: 'That didn’t work. Check your internet and try again.',
 };
 const $ = (id) => document.getElementById(id);
-const code = location.hash.slice(1);
 let state;
 let end;
 let closing = false;
@@ -52,11 +52,12 @@ async function ask(open) {
   $('open').disabled = false;
   if (answer.state === 'open') return show(answer);
   state = answer.state in SAY ? answer.state : 'failed';
-  $('say').textContent = SAY[state];
-  $('open').textContent = state === 'failed' ? 'Try again' : 'Show the numbers';
+  $('say').textContent = t(SAY[state]);
+  $('open').textContent = t(state === 'failed' ? 'Try again' : 'Show the numbers');
   $('open').hidden = state === 'closed';
 }
 
+translate();
 $('open').addEventListener('click', () => ask(state === 'new'));
 addEventListener('hashchange', () => location.reload());
 ask(false);

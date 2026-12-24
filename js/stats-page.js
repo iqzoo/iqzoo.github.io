@@ -1,4 +1,5 @@
 import { dash } from './dash.js';
+import { clock, euro, german, nice, percent, plain, short, t, whole } from './lang.js';
 /* global d3 */
 /** The owner's statistics page (app.js of "IQ Zoo statistics"), without the comparison with the last refresh. A change there belongs here too. */
 const NETS = ['Instagram', 'Facebook', 'TikTok', 'YouTube'];
@@ -191,8 +192,6 @@ dash.calc('videos', {
   }),
 });
 
-const short = (n) => Math.abs(n) >= 1e4 ? d3.format('.3~s')(n).replace('k', 'K') : d3.format(',')(n);
-const euro = (n) => '€' + d3.format(Math.abs(n) >= 1000 ? ',.0f' : ',.2f')(n);
 const isMoney = (key) => ['umsatz', 'netto', 'nofee'].includes(key);
 const changeOf = (part, key) => { const s = dash.data('change_' + part); const r = s.status === 'ok' ? s.data.find((x) => x.key === key) : null; return r ? r.change : null; };
 // Fills one change: green with a plus, red with a minus. More deleted accounts is the bad direction.
@@ -201,7 +200,6 @@ const showChange = (el, part, key) => {
   el.textContent = v === null ? '' : (v < 0 ? '−' : '+') + (isMoney(key) ? euro : short)(Math.abs(v));
   el.classList.toggle('is-less', v !== null && (key === 'deleted' ? v > 0 : v < 0));
 };
-const percent = (n) => n > 0 && n < 0.01 ? '<1%' : n > 0.99 && n < 1 ? '>99%' : d3.format('.0%')(n);
 // A small share under a number of a table.
 const shareEl = (src, key, row, col, cls = 'iz-pc') => {
   const el = document.createElement('span');
@@ -216,7 +214,6 @@ const changeEl = (part, key) => {
   showChange(el, part, key);
   return el;
 };
-const nice = (day) => d3.utcFormat('%-d %b')(new Date(day + 'T00:00:00Z'));
 const figure = (name, src, col, fmt) => dash.draw(name, (el) => {
   const s = dash.data(src), v = s.status === 'ok' && s.data[0] ? s.data[0][col] : null;
   el.textContent = v === null || v === undefined ? '—' : fmt(v);
@@ -234,13 +231,13 @@ figure('missing', 'money', 'missing', short);
 for (const [part, keys] of Object.entries({money: ['netto', 'umsatz', 'nofee'], social: ['followers', 'views'], web: ['visits', 'taps'], app: ['accounts', 'active', 'deleted', 'new_players', 'matches', 'friend_games', 'feedback']}))
   for (const key of keys) dash.draw('d:' + key, (el) => showChange(el, part, key));
 dash.draw('days', (el) => { el.textContent = String(dash.params().days || 30); });
-figure('fetched', 'app_total', 'read_at', String);
+figure('fetched', 'app_total', 'read_at', clock);
 figure('until', 'totals', 'until', nice);
-figure('level', 'app_total', 'avg_level', String);
+figure('level', 'app_total', 'avg_level', plain);
 figure('active', 'app_total', 'active_7d', short);
 figure('deleted', 'app_total', 'deleted', short);
 for (const c of ['new_players', 'matches', 'friend_games', 'feedback']) figure(c, 'app_total', c, short);
-figure('stars', 'app_total', 'stars', String);
+figure('stars', 'app_total', 'stars', plain);
 
 for (const net of NETS) {
   dash.draw('facts-' + net, (el) => {
@@ -250,7 +247,7 @@ for (const net of NETS) {
     if (!r) { el.textContent = '—'; return; }
     const add = (label, col, text) => {
       const d = document.createElement('div'), b = document.createElement('b'), l = document.createElement('span');
-      b.textContent = text; l.textContent = label; l.className = 'iz-s';
+      b.textContent = text; l.textContent = t(label); l.className = 'iz-s';
      
       d.append(b);
       if (col !== 'views_until') d.append(changeEl('social', `${net}.${col}`));
@@ -273,10 +270,10 @@ function bars(name, src, col, unit, keep = () => true) {
   dash.draw(name, (el) => {
     el.replaceChildren();
     const s = dash.data(src);
-    if (s.status !== 'ok') { el.textContent = s.status === 'error' ? 'These numbers didn’t load.' : '—'; return; }
+    if (s.status !== 'ok') { el.textContent = s.status === 'error' ? t('These numbers didn’t load.') : '—'; return; }
     const start = firstDay();
     const rows = s.data.filter((r) => keep(r) && r.day >= start && r[col] !== null);
-    if (!rows.length) { el.textContent = 'No data in this period yet.'; return; }
+    if (!rows.length) { el.textContent = t('No data in this period yet.'); return; }
     // Begin at the first day with data, but always show at least a week up to today.
     const today = new Date(iso(new Date()) + 'T00:00:00Z');
     const from = d3.min([new Date(d3.min(rows, (r) => r.day) + 'T00:00:00Z'), d3.utcDay.offset(today, -6)]);
@@ -287,19 +284,19 @@ function bars(name, src, col, unit, keep = () => true) {
     const max = d3.max(rows, (r) => r[col]);
     const y = d3.scaleLinear([0, max || 1], [h - bottom, top]);
     const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img')
-      .attr('aria-label', `${unit} per day, highest ${short(max)}`);
+      .attr('aria-label', `${t(unit)} ${t('per day, highest')} ${short(max)}`);
     svg.append('line').attr('x2', w).attr('y1', h - bottom).attr('y2', h - bottom).style('stroke', 'var(--cds-chart-axis)');
     const bw = Math.min(x.bandwidth(), 28), bx = (d) => x(d) + (x.bandwidth() - bw) / 2;
     const shown = days.filter((d) => value.get(d) > 0);
     const bar = svg.append('g').selectAll('path').data(shown).join('path').style('fill', dash.colors[0]).attr('d', (d) => {
-      const t = Math.min(y(value.get(d)), h - bottom - 1), b = h - bottom, r = Math.min(4, bw / 2, b - t), l = bx(d);
-      return `M${l},${b}V${t + r}Q${l},${t} ${l + r},${t}H${l + bw - r}Q${l + bw},${t} ${l + bw},${t + r}V${b}Z`;
+      const at = Math.min(y(value.get(d)), h - bottom - 1), b = h - bottom, r = Math.min(4, bw / 2, b - at), l = bx(d);
+      return `M${l},${b}V${at + r}Q${l},${at} ${l + r},${at}H${l + bw - r}Q${l + bw},${at} ${l + bw},${at + r}V${b}Z`;
     });
     const peak = shown.find((d) => value.get(d) === max);
     if (peak) {
-      const t = svg.append('text').attr('y', y(max) - 5).text(short(max));
-      const tw = t.node().getComputedTextLength();
-      t.attr('x', Math.max(0, Math.min(w - tw, bx(peak) + bw / 2 - tw / 2)));
+      const label = svg.append('text').attr('y', y(max) - 5).text(short(max));
+      const tw = label.node().getComputedTextLength();
+      label.attr('x', Math.max(0, Math.min(w - tw, bx(peak) + bw / 2 - tw / 2)));
     }
     svg.append('text').attr('x', 0).attr('y', h - 5).text(nice(days[0]));
     svg.append('text').attr('x', w).attr('y', h - 5).attr('text-anchor', 'end').text(nice(days.at(-1)));
@@ -307,7 +304,7 @@ function bars(name, src, col, unit, keep = () => true) {
     svg.on('pointermove pointerdown', (ev) => {
       const px = d3.pointer(ev)[0], d = days[Math.max(0, Math.min(days.length - 1, Math.floor(px / (w / days.length))))];
       const v = value.get(d);
-      tip.text(`${nice(d)}: ${v === undefined ? 'no number' : d3.format(',')(v) + ' ' + unit}`).style('visibility', 'visible');
+      tip.text(`${nice(d)}: ${v === undefined ? t('no number') : whole(v) + ' ' + t(unit)}`).style('visibility', 'visible');
       const tw = tip.node().offsetWidth;
       tip.style('left', Math.max(0, Math.min(w - tw, x(d) + x.bandwidth() / 2 - tw / 2)) + 'px');
       bar.style('opacity', (b) => b === d ? 1 : 0.5);
@@ -320,7 +317,7 @@ dash.draw('from', (el) => {
   el.replaceChildren(...(s.status === 'ok' ? s.data : []).map((r) => {
     const tr = document.createElement('tr'), first = document.createElement('td');
     tr.dataset.key = r.from;
-    first.append(r.from);
+    first.append(t(r.from));
     if (r.taps) {
       const split = document.createElement('small');
       split.append('iPhone ', shareEl('web_from', 'from', r, 'iphone_share', 'iz-in'), ' · Android ', shareEl('web_from', 'from', r, 'android_share', 'iz-in'));
@@ -342,7 +339,7 @@ const opened = new Set();
 dash.draw('videos', (el) => {
   const s = dash.data('videos'), sort = dash.params().sort || 'date';
   // The big number is what the list is sorted by, else all views.
-  const main = APPS.some(([k]) => k === sort) ? sort : 'total', label = main === 'total' ? 'views' : `${APPS.find(([k]) => k === main)[1]} views`;
+  const main = APPS.some(([k]) => k === sort) ? sort : 'total', label = t(main === 'total' ? 'views' : `${APPS.find(([k]) => k === main)[1]} views`);
   const by = {date: (r) => Date.parse(r.posted_at)}[sort] || ((r) => r[sort] ?? -1);
   const make = (tag, cls, ...kids) => { const x = document.createElement(tag); if (cls) x.className = cls; x.append(...kids); return x; };
   const number = (r, k) => { const b = make('b', '', r[k] === null ? '—' : short(r[k])); return b; };
@@ -360,7 +357,7 @@ dash.draw('videos', (el) => {
     box.addEventListener('toggle', () => { if (box.open) opened.add(r.name); else opened.delete(r.name); });
     box.append(
       make('summary', '',
-        make('span', '', make('b', '', r.name), make('span', 'iz-s iz-block', r.about)),
+        make('span', '', make('b', '', german ? r.name.replace(/^New /, 'Neu ') : r.name), make('span', 'iz-s iz-block', r.about)),
         make('span', 'iz-vr', number(r, main), make('span', 'iz-s', ' ' + label)),
         bar, key),
       make('div', 'iz-vmore', ...APPS.map(([k, name]) => make('div', '', make('span', 'iz-s iz-block', name), number(r, k)))));
