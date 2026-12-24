@@ -27,12 +27,27 @@ function source() {
   return 'other';
 }
 
-export function count(event) {
+export function count(event, seconds) {
   if (isMe()) return;
-  const url = `${COUNTER}&e=${event}&src=${source()}&c=${country()}`;
+  const url = `${COUNTER}&e=${event}&src=${source()}&c=${country()}${seconds ? `&s=${seconds}` : ''}`;
   try { if (navigator.sendBeacon?.(url)) return; } catch {}
   fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(() => {});
 }
+
+/** How long this page is really seen. Sent whenever it goes out of sight, because the end of a visit cannot be noticed otherwise. */
+let since = document.visibilityState === 'visible' ? performance.now() : null;
+function look(visible) {
+  if (visible) {
+    since ??= performance.now();
+    return;
+  }
+  const seconds = since === null ? 0 : Math.round((performance.now() - since) / 1000);
+  since = null;
+  if (seconds) count('time', seconds);
+}
+document.addEventListener('visibilitychange', () => look(document.visibilityState === 'visible'));
+addEventListener('pagehide', () => look(false));
+addEventListener('pageshow', () => look(document.visibilityState === 'visible'));
 
 /** Sends the stars and the message. The answer is ok, limit (enough for today) or failed. */
 export async function send(form) {
