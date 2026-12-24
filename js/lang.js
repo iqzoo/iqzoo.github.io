@@ -1,11 +1,13 @@
+import { FR } from './lang-fr.js';
 /* global d3 */
 /**
- * The language of the page behind a temporary link. The owner chooses it with the link: stats#code is English, stats#de-code is German.
- * The English texts are the keys. A new text on the page needs a line here.
+ * The language of the page behind a temporary link. The owner chooses it with the link: stats#code is English, stats#de-code German, stats#fr-code French.
+ * The English texts are the keys. A new text on the page needs a line here and in lang-fr.js.
  */
-const [, prefix, rest] = location.hash.slice(1).match(/^(de-)?(.*)$/);
+const [, prefix, rest] = location.hash.slice(1).match(/^(?:(de|fr)-)?(.*)$/);
 export const code = rest;
-export const german = Boolean(prefix);
+const german = prefix === 'de';
+const french = prefix === 'fr';
 
 const DE = {
   // Before the numbers
@@ -138,41 +140,46 @@ const DE = {
   'No videos in this period.': 'Keine Videos in diesem Zeitraum.',
 };
 
-export const t = (text) => (german && DE[text]) || text;
+const TEXTS = { de: DE, fr: FR }[prefix];
+export const t = (text) => TEXTS?.[text] || text;
 
 /** Puts the texts of the HTML file into the language of the link. */
 export function translate() {
-  if (!german) return;
-  document.documentElement.lang = 'de';
+  if (!TEXTS) return;
+  document.documentElement.lang = prefix;
   document.title = t(document.title);
   const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (texts.nextNode()) {
     const node = texts.currentNode;
     const text = node.data.trim();
-    if (text in DE) node.data = node.data.replace(text, () => DE[text]);
+    if (text in TEXTS) node.data = node.data.replace(text, () => TEXTS[text]);
   }
   for (const el of document.querySelectorAll('[aria-label]')) el.ariaLabel = t(el.ariaLabel);
 }
 
 /** Numbers and days as they are written in the language. */
-const de = german && d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', '\u00a0€'] });
-const format = (spec) => (german ? de.format(spec) : d3.format(spec));
+const local = TEXTS && d3.formatLocale({ decimal: ',', thousands: german ? '.' : '\u202f', grouping: [3], currency: ['', '\u00a0€'] });
+const format = (spec) => (TEXTS ? local.format(spec) : d3.format(spec));
 export const whole = format(',');
-export const plain = (n) => String(n).replace('.', german ? ',' : '.');
+export const plain = (n) => String(n).replace('.', TEXTS ? ',' : '.');
 export const short = (n) => {
   if (Math.abs(n) < 1e4) return whole(n);
-  if (!german) return d3.format('.3~s')(n).replace('k', 'K');
-  return Math.abs(n) < 1e6 ? whole(n) : `${de.format('.3~r')(n / 1e6)}\u00a0Mio.`;
+  if (!TEXTS) return d3.format('.3~s')(n).replace('k', 'K');
+  return Math.abs(n) < 1e6 ? whole(n) : `${local.format('.3~r')(n / 1e6)}\u00a0${german ? 'Mio.' : 'M'}`;
 };
 export const euro = (n) => format(Math.abs(n) >= 1000 ? '$,.0f' : '$,.2f')(n).replace('$', '€');
 export const percent = (n) => {
   const text = n > 0 && n < 0.01 ? '<1%' : n > 0.99 && n < 1 ? '>99%' : d3.format('.0%')(n);
-  return german ? text.replace('%', '\u00a0%') : text;
+  return TEXTS ? text.replace('%', '\u00a0%') : text;
 };
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const MONTHS = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'];
 export const nice = (day) => {
   const date = new Date(`${day}T00:00:00Z`);
+  if (french) return `${date.getUTCDate() === 1 ? '1er' : date.getUTCDate()} ${MOIS[date.getUTCMonth()]}`;
   return german ? `${date.getUTCDate()}. ${MONTHS[date.getUTCMonth()]}` : d3.utcFormat('%-d %b')(date);
 };
 /** "24/12 08:40", as the database writes it. */
 export const clock = (text) => (german ? text.replace(/^(\d\d)\/(\d\d)/, '$1.$2.') : text);
+/** A video without a number yet is called "New 24/12 20:00". */
+export const video = (name) => (TEXTS ? name.replace(/^New /, german ? 'Neu ' : 'Nouvelle ') : name);

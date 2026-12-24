@@ -1,5 +1,5 @@
 import { dash, start } from './dash.js';
-import { clock, euro, german, nice, percent, plain, short, t, whole } from './lang.js';
+import { clock, euro, nice, percent, plain, short, t, video, whole } from './lang.js';
 /* global d3 */
 /** The owner's statistics page (app.js of "IQ Zoo statistics"), without the comparison with the last refresh. A change there belongs here too. */
 const NETS = ['Instagram', 'Facebook', 'TikTok', 'YouTube'];
@@ -419,7 +419,7 @@ for (const k of SERIES) {
 }
 const orDash = (fmt) => (n) => n === null ? '—' : fmt(n);
 figure('top3', 'hits', 'top3', orDash(percent));
-figure('riser', 'hits', 'riser', orDash((name) => german ? name.replace(/^New /, 'Neu ') : name));
+figure('riser', 'hits', 'riser', orDash(video));
 figure('rise', 'hits', 'rise', orDash((n) => '+' + short(n)));
 figure('best_net', 'hits', 'network', orDash(String));
 figure('best_rate', 'hits', 'followers_rate', per10k);
@@ -480,7 +480,7 @@ dash.draw('videos', (el) => {
     box.addEventListener('toggle', () => { if (box.open) opened.add(r.name); else opened.delete(r.name); });
     box.append(
       make('summary', '',
-        make('span', '', make('b', '', german ? r.name.replace(/^New /, 'Neu ') : r.name), make('span', 'iz-s iz-block', r.about)),
+        make('span', '', make('b', '', video(r.name)), make('span', 'iz-s iz-block', r.about)),
         make('span', 'iz-vr', number(r, main), make('span', 'iz-s', ' ' + label), changeEl('videos', `${r.name}.${main}`)),
         bar, key),
       make('div', 'iz-vmore', ...APPS.map(([k, name]) => make('div', '', make('span', 'iz-s iz-block', name), number(r, k)))));
