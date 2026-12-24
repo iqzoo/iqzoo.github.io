@@ -81,9 +81,9 @@ for (const [part, [source, fn]] of Object.entries(PARTS)) {
   });
 }
 
-// Umsatz is everything customers paid: 45% is left after store fees and tax, and the stores take 30%.
-const KEEP = 0.45, STORE_FEE = 0.3;
-const moneyOf = (umsatz) => ({umsatz, netto: umsatz * KEEP, nofee: umsatz * KEEP / (1 - STORE_FEE)});
+// Umsatz is everything customers paid. Without a store fee 45 / 70 of it is left after tax, and the stores take 15%, so 54.6% is left.
+const NO_FEE = 0.45 / 0.7, STORE_FEE = 0.15;
+const moneyOf = (umsatz) => ({umsatz, netto: umsatz * NO_FEE * (1 - STORE_FEE), nofee: umsatz * NO_FEE});
 dash.calc('money', {
   inputs: ['sales'],
   fn: (sales = []) => [{...moneyOf(sales.reduce((s, r) => s + (r.paid || 0), 0)), missing: sales.filter((r) => r.paid === null).length}],

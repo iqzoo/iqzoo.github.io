@@ -38,7 +38,7 @@ const DE = {
   // Money
   Money: 'Geld',
   '€ made after tax (netto)': 'Verdient nach Steuern (netto)',
-  '45% of Umsatz, all time': '45 % vom Umsatz, insgesamt',
+  '54.6% of Umsatz, after 15% store fee and tax, all time': '54,6 % vom Umsatz, nach 15 % Store-Gebühr und Steuern, insgesamt',
   'Theoretical netto without store fee': 'Theoretisches Netto ohne Store-Gebühr',
   'sales have no euro amount yet and are not counted.': 'Verkäufe haben noch keinen Eurobetrag und sind nicht mitgezählt.',
   // Key figures
