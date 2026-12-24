@@ -31,10 +31,9 @@
   <header class="iz-top">
     <div>
       <h1 id="title">IQ Zoo statistics</h1>
-      <p class="iz-m" id="lead" hidden><b data-draw="topnet">—</b> brought the most views: <span data-draw="topviews">—</span> of <span data-draw="allviews">—</span>.</p>
-      <p class="iz-s">Fetched <span data-draw="fetched">—</span>. Metricool’s daily totals go up to <span data-draw="until">—</span>, so they can be behind what you see in the apps.</p>
+      <p class="iz-s">Fetched <span data-draw="fetched">—</span>.</p>
       <p class="iz-s" id="cmp-period">Green and red: change against the <span data-draw="days">—</span> days before. Counting began on 17 Dec, for the website on 20 Dec.</p>
-      <p class="iz-s" id="cmp-day" hidden>Green and red: what the last full day added. That is yesterday for website, game and money, and the newest day Metricool has for social media.</p>
+      <p class="iz-s" id="cmp-day" hidden>Green and red: what the last full day added. That is yesterday, and for social media the newest day Metricool has.</p>
     </div>
     <div class="iz-ctl">
       <label class="iz-s">Period<br><select class="dash-select" id="period" autocomplete="off" aria-label="Period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label>
@@ -42,7 +41,14 @@
     </div>
   </header>
 
-  <section class="iz-sec" id="money" aria-label="Money">
+  <nav class="iz-tabs" role="tablist" aria-label="Statistics">
+    <button type="button" role="tab" id="tab-money" aria-controls="money" aria-selected="true">Money</button>
+    <button type="button" role="tab" id="tab-social" aria-controls="social" aria-selected="false">Socials</button>
+    <button type="button" role="tab" id="tab-website" aria-controls="website" aria-selected="false">Website</button>
+    <button type="button" role="tab" id="tab-app" aria-controls="app" aria-selected="false">Game</button>
+  </nav>
+
+  <section class="iz-sec" id="money" role="tabpanel" aria-labelledby="tab-money">
    <div class="iz-card">
     <div class="iz-net1" id="k-netto"><span class="iz-m">€ made after tax and expenses (netto)</span><span class="iz-big iz-huge" data-draw="netto">—</span><span class="iz-d" data-draw="d:netto"></span><span class="iz-s">All time: what the stores pay out, minus expenses, social insurance (SVS) and income tax. Fixed yearly fees (about €270 in 2027) are not taken off.</span></div>
     <div class="iz-minor">
@@ -53,46 +59,26 @@
    <p class="iz-s" id="money-missing" hidden><span data-draw="missing">—</span> sales have no euro amount yet and are not counted.</p>
   </section>
 
-  <section class="iz-row" aria-label="Key figures">
+  <section class="iz-sec" id="social" role="tabpanel" aria-labelledby="tab-social" hidden>
+    <div class="iz-row">
     <div class="iz-card" id="k-followers"><span class="iz-m">Followers</span><span class="iz-big" data-draw="followers">—</span><span class="iz-d" data-draw="d:followers"></span><span class="iz-s">all four platforms</span></div>
     <div class="iz-card" id="k-views"><span class="iz-m">Social views</span><span class="iz-big" data-draw="views">—</span><span class="iz-d" data-draw="d:views"></span><span class="iz-s">all four platforms</span></div>
-    <div class="iz-card" id="k-visits"><span class="iz-m">Website visits</span><span class="iz-big" data-draw="visits">—</span><span class="iz-d" data-draw="d:visits"></span><span class="iz-s">each device once a day</span></div>
-    <div class="iz-card" id="k-taps"><span class="iz-m">App button taps</span><span class="iz-big" data-draw="taps">—</span><span class="iz-d" data-draw="d:taps"></span><span class="iz-s">download buttons on the website</span></div>
-  </section>
-
-  <section class="iz-sec" id="social">
-    <h2>Social media</h2>
+    </div>
+    <p class="iz-m" id="lead" hidden><b data-draw="topnet">—</b> brought the most views: <span data-draw="topviews">—</span> of <span data-draw="allviews">—</span>.</p>
+    <p class="iz-s">Metricool’s daily totals go up to <span data-draw="until">—</span>, so they can be behind what you see in the apps.</p>
     <div class="iz-two iz-net">
-      <article class="iz-card" id="instagram"><h3>Instagram</h3><div class="iz-facts" data-draw="facts-Instagram"></div><p class="iz-s">Views per day</p><div class="iz-chart" data-draw="chart-Instagram"></div></article>
-      <article class="iz-card" id="facebook"><h3>Facebook</h3><div class="iz-facts" data-draw="facts-Facebook"></div><p class="iz-s">Views per day</p><div class="iz-chart" data-draw="chart-Facebook"></div></article>
-      <article class="iz-card" id="tiktok"><h3>TikTok</h3><div class="iz-facts" data-draw="facts-TikTok"></div><p class="iz-s">Views per day</p><div class="iz-chart" data-draw="chart-TikTok"></div></article>
-      <article class="iz-card" id="youtube"><h3>YouTube</h3><div class="iz-facts" data-draw="facts-YouTube"></div><p class="iz-s">Views per day</p><div class="iz-chart" data-draw="chart-YouTube"></div></article>
+      <article class="iz-card" id="instagram"><h3>Instagram</h3><div class="iz-facts" data-draw="facts-Instagram"></div><p class="iz-s">Views per day</p><div class="iz-chart" data-draw="chart-Instagram"></div><p class="iz-s">Average <b data-draw="avg:Instagram">—</b> views a day. Guess for tomorrow <b data-draw="next:Instagram">—</b>.</p></article>
+      <article class="iz-card" id="facebook"><h3>Facebook</h3><div class="iz-facts" data-draw="facts-Facebook"></div><p class="iz-s">Views per day</p><div class="iz-chart" data-draw="chart-Facebook"></div><p class="iz-s">Average <b data-draw="avg:Facebook">—</b> views a day. Guess for tomorrow <b data-draw="next:Facebook">—</b>.</p></article>
+      <article class="iz-card" id="tiktok"><h3>TikTok</h3><div class="iz-facts" data-draw="facts-TikTok"></div><p class="iz-s">Views per day</p><div class="iz-chart" data-draw="chart-TikTok"></div><p class="iz-s">Average <b data-draw="avg:TikTok">—</b> views a day. Guess for tomorrow <b data-draw="next:TikTok">—</b>.</p></article>
+      <article class="iz-card" id="youtube"><h3>YouTube</h3><div class="iz-facts" data-draw="facts-YouTube"></div><p class="iz-s">Views per day</p><div class="iz-chart" data-draw="chart-YouTube"></div><p class="iz-s">Average <b data-draw="avg:YouTube">—</b> views a day. Guess for tomorrow <b data-draw="next:YouTube">—</b>.</p></article>
     </div>
+    <p class="iz-s">Blue: real numbers. Grey: the guess for tomorrow. Dashed line: average.</p>
     <p class="iz-s">Each chart has its own scale. A day without a bar has no views or has not been reported yet; YouTube reports a few days late.</p>
-  </section>
-
-  <section class="iz-sec" id="website">
-    <h2>Website</h2>
-    <div class="iz-two" id="web-body">
-      <article class="iz-card" id="web-visits"><h3>Visits per day</h3><div class="iz-chart" data-draw="chart-visits"></div></article>
-      <article class="iz-card" id="web-taps"><h3>App button taps per day</h3><div class="iz-chart" data-draw="chart-taps"></div></article>
-      <article class="iz-card" id="web-from"><h3>Where visitors come from</h3><table><thead><tr><th>From</th><th>Opened the site</th><th>Tapped download</th></tr></thead><tbody data-draw="from"></tbody></table><p class="iz-s">The % under the taps is their share of the visits. A device counts once a day for the visit and once for each button.</p></article>
+    <h2>Worth knowing</h2>
+    <div class="iz-two">
+      <article class="iz-card" id="tips-time"><h3>When to post</h3><table><thead><tr><th>Posted</th><th>Typical views</th><th>Videos</th></tr></thead><tbody data-draw="best_time"></tbody></table><p class="iz-s">Typical is the middle video of each group, so one hit doesn’t decide it. Israel time, videos older than 2 days.</p><p class="iz-s" id="time-thin" hidden>Too early to plan by this: each time needs at least 5 videos.</p></article>
+      <article class="iz-card" id="tips-hits"><h3>Hits and followers</h3><p>The 3 best videos brought <b data-draw="top3">—</b> of all video views.</p><p>Growing fastest now: <b data-draw="riser">—</b>, <b data-draw="rise">—</b> views in about a day.</p><p>Best at turning views into followers: <b data-draw="best_net">—</b>, <b data-draw="best_rate">—</b> new followers per 10,000 views.</p></article>
     </div>
-  </section>
-
-  <details class="iz-fold" id="app">
-    <summary id="app-title"><span><h2>Game</h2><span class="iz-s">Players, accounts, matches and feedback</span></span><span class="iz-pill"><span class="iz-open">Open</span><span class="iz-hide">Close</span></span></summary>
-    <div class="iz-in2">
-    <div class="iz-card" id="k-accounts"><span class="iz-m">App accounts</span><span class="iz-big" data-draw="accounts">—</span><span class="iz-d" data-draw="d:accounts"></span><span class="iz-s">signed up in the app</span></div>
-    <p class="iz-card iz-m" id="app-empty" hidden>Nobody has played yet. This part fills itself once the app is in the stores.</p>
-    <div class="iz-two" id="app-body">
-      <article class="iz-card" id="app-players"><h3>Players per day</h3><div class="iz-chart" data-draw="chart-players"></div></article>
-      <article class="iz-card" id="app-new"><h3>New accounts per day</h3><div class="iz-chart" data-draw="chart-app"></div></article>
-      <article class="iz-card" id="app-facts"><h3>Players</h3><p>New players in this period: <b data-draw="new_players">—</b> <span class="iz-d iz-i" data-draw="d:new_players"></span></p><p>Matches 1 vs 1: <b data-draw="matches">—</b> <span class="iz-d iz-i" data-draw="d:matches"></span></p><p>Games with friends: <b data-draw="friend_games">—</b> <span class="iz-d iz-i" data-draw="d:friend_games"></span></p><p>Feedback from app and website: <b data-draw="feedback">—</b> <span class="iz-d iz-i" data-draw="d:feedback"></span></p><p>Average stars: <b data-draw="stars">—</b></p><p>Average campaign level: <b data-draw="level">—</b></p><p>Accounts active in the last 7 days: <b data-draw="active">—</b> <span class="iz-d iz-i" data-draw="d:active"></span></p><p>Accounts deleted in this period: <b data-draw="deleted">—</b> <span class="iz-d iz-i" data-draw="d:deleted"></span></p></article>
-    </div>
-    </div>
-  </details>
-
   <details class="iz-fold" id="videos">
     <summary id="videos-title"><span><h2>Videos</h2><span class="iz-s">Views of every video</span></span><span class="iz-pill"><span class="iz-open">Open</span><span class="iz-hide">Close</span></span></summary>
     <div class="iz-in2"><div class="iz-card">
@@ -105,6 +91,34 @@
       <p class="iz-s" id="v-day" hidden>Green and red: views added since about this time yesterday, for all apps together.</p>
     </div></div>
   </details>
+  </section>
+
+  <section class="iz-sec" id="website" role="tabpanel" aria-labelledby="tab-website" hidden>
+    <div class="iz-row">
+    <div class="iz-card" id="k-visits"><span class="iz-m">Website visits</span><span class="iz-big" data-draw="visits">—</span><span class="iz-d" data-draw="d:visits"></span><span class="iz-s">each device once a day</span></div>
+    <div class="iz-card" id="k-taps"><span class="iz-m">App button taps</span><span class="iz-big" data-draw="taps">—</span><span class="iz-d" data-draw="d:taps"></span><span class="iz-s">download buttons on the website</span></div>
+    </div>
+    <div class="iz-two" id="web-body">
+      <article class="iz-card" id="web-visits"><h3>Visits per day</h3><div class="iz-chart" data-draw="chart-visits"></div><p class="iz-s">Average <b data-draw="avg:Visits">—</b> visits a day. Guess for tomorrow <b data-draw="next:Visits">—</b>.</p></article>
+      <article class="iz-card" id="web-taps"><h3>App button taps per day</h3><div class="iz-chart" data-draw="chart-taps"></div><p class="iz-s">Average <b data-draw="avg:Taps">—</b> taps a day. Guess for tomorrow <b data-draw="next:Taps">—</b>.</p></article>
+      <article class="iz-card" id="web-pull"><h3>What 10,000 views bring</h3><table><thead><tr><th>Views on</th><th>Website visits</th><th>Download taps</th></tr></thead><tbody data-draw="pull"></tbody></table><p class="iz-s">Which app sends people to the website, counted since 20 Dec. Visitors whose app isn’t known are left out.</p></article>
+      <article class="iz-card" id="web-from"><h3>Where visitors come from</h3><table><thead><tr><th>From</th><th>Opened the site</th><th>Tapped download</th></tr></thead><tbody data-draw="from"></tbody></table><p class="iz-s">The % under the taps is their share of the visits. A device counts once a day for the visit and once for each button.</p></article>
+    </div>
+    <p class="iz-s">Blue: real numbers. Grey: the guess for tomorrow. Dashed line: average.</p>
+  </section>
+
+  <section class="iz-sec" id="app" role="tabpanel" aria-labelledby="tab-app" hidden>
+    <div class="iz-row">
+    <div class="iz-card" id="k-accounts"><span class="iz-m">App accounts</span><span class="iz-big" data-draw="accounts">—</span><span class="iz-d" data-draw="d:accounts"></span><span class="iz-s">signed up in the app</span></div>
+    </div>
+    <p class="iz-card iz-m" id="app-empty" hidden>Nobody has played yet. This part fills itself once the app is in the stores.</p>
+    <div class="iz-two" id="app-body">
+      <article class="iz-card" id="app-players"><h3>Players per day</h3><div class="iz-chart" data-draw="chart-players"></div><p class="iz-s">Average <b data-draw="avg:Players">—</b> players a day. Guess for tomorrow <b data-draw="next:Players">—</b>.</p></article>
+      <article class="iz-card" id="app-new"><h3>New accounts per day</h3><div class="iz-chart" data-draw="chart-app"></div><p class="iz-s">Average <b data-draw="avg:Accounts">—</b> new accounts a day. Guess for tomorrow <b data-draw="next:Accounts">—</b>.</p></article>
+      <article class="iz-card" id="app-facts"><h3>Players</h3><p>New players in this period: <b data-draw="new_players">—</b> <span class="iz-d iz-i" data-draw="d:new_players"></span></p><p>Matches 1 vs 1: <b data-draw="matches">—</b> <span class="iz-d iz-i" data-draw="d:matches"></span></p><p>Games with friends: <b data-draw="friend_games">—</b> <span class="iz-d iz-i" data-draw="d:friend_games"></span></p><p>Feedback from app and website: <b data-draw="feedback">—</b> <span class="iz-d iz-i" data-draw="d:feedback"></span></p><p>Average stars: <b data-draw="stars">—</b></p><p>Average campaign level: <b data-draw="level">—</b></p><p>Accounts active in the last 7 days: <b data-draw="active">—</b> <span class="iz-d iz-i" data-draw="d:active"></span></p><p>Accounts deleted in this period: <b data-draw="deleted">—</b> <span class="iz-d iz-i" data-draw="d:deleted"></span></p></article>
+    </div>
+  </section>
+
   <p class="iz-s"><a href="./">Website</a> · <a href="imprint.html">Impressum</a> · <a href="privacy.html">Privacy</a></p>
 </div>
 </body>

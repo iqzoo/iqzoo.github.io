@@ -1,6 +1,5 @@
 import './safe.js';
-import { start } from './dash.js';
-import './stats-page.js';
+import { begin } from './stats-page.js';
 import { code, t, translate } from './lang.js';
 
 /**
@@ -31,7 +30,7 @@ function show({ numbers, seconds }) {
   end = Date.now() + seconds * 1000;
   $('door').hidden = true;
   $('numbers').hidden = false;
-  start(numbers);
+  begin(numbers);
   scrollTo(0, 0);
   tick();
   setInterval(tick, 1000);
