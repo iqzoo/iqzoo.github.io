@@ -77,6 +77,14 @@ const DE = {
   'Tapped download': 'Download geklickt',
   'The % under the taps is their share of the visits. A device counts once a day for the visit and once for each button.':
     'Die % unter den Klicks sind ihr Anteil an den Besuchen. Ein Gerät zählt einmal am Tag für den Besuch und einmal für jeden Knopf.',
+  'Visitors by country': 'Besucher nach Land',
+  Country: 'Land',
+  Visitors: 'Besucher',
+  'Nobody in this period yet.': 'In diesem Zeitraum noch niemand.',
+  'Counted since 23 Dec, on the new website only. A person counts once a day.': 'Gezählt seit 23. Dez., nur auf der neuen Website. Eine Person zählt einmal am Tag.',
+  Unknown: 'Unbekannt',
+  'other countries': 'andere Länder',
+  'other country': 'anderes Land',
   // Game
   Game: 'Spiel',
   Open: 'Öffnen',
@@ -183,3 +191,5 @@ export const nice = (day) => {
 export const clock = (text) => (german ? text.replace(/^(\d\d)\/(\d\d)/, '$1.$2.') : text);
 /** A video without a number yet is called "New 24/12 20:00". */
 export const video = (name) => (TEXTS ? name.replace(/^New /, german ? 'Neu ' : 'Nouvelle ') : name);
+/** The names of the countries, by their two letters. */
+export const countries = new Intl.DisplayNames([prefix || 'en'], { type: 'region' });

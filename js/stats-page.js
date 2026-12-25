@@ -1,5 +1,5 @@
 import { dash, start } from './dash.js';
-import { clock, euro, nice, percent, plain, short, t, video, whole } from './lang.js';
+import { clock, countries, euro, nice, percent, plain, short, t, video, whole } from './lang.js';
 /* global d3 */
 /** The owner's statistics page (app.js of "IQ Zoo statistics"), without the comparison with the last refresh. A change there belongs here too. */
 const NETS = ['Instagram', 'Facebook', 'TikTok', 'YouTube'];
@@ -54,6 +54,14 @@ const PARTS = {
     }
     for (const k of ['visits', 'taps', 'iphone', 'android'])
       out['from.Total.' + k] = Object.keys(out).filter((x) => x.startsWith('from.') && x.endsWith('.' + k)).reduce((s, x) => s + out[x], 0);
+    return out;
+  })],
+  countries: ['countries', (countries = []) => perPeriod((from, to) => {
+    const out = {};
+    for (const r of countries) if (r.day >= from && r.day < to) for (const k of ['visitors', 'taps']) {
+      const key = r.country + '.' + k;
+      out[key] = (out[key] || 0) + ((r.kind === 'visit') === (k === 'visitors') ? r.n : 0);
+    }
     return out;
   })],
   app: ['app', (app) => perPeriod((from, to) => {
@@ -142,6 +150,26 @@ dash.calc('web_from', {
       const taps = r.iphone + r.android;
       return {...r, taps, taps_share: r.visits ? taps / r.visits : null, iphone_share: taps ? r.iphone / taps : null, android_share: taps ? r.android / taps : null};
     });
+  },
+});
+const SHOWN = 10; // countries with a row of their own
+const countryName = (code) => {
+  if (/^[A-Z]{2}$/.test(code) && code !== 'XX') { try { return countries.of(code); } catch {} }
+  return t('Unknown');
+};
+dash.calc('by_country', {
+  inputs: ['countries'],
+  fn: (countries = []) => {
+    const by = {};
+    for (const r of countries) {
+      if (r.day < firstDay()) continue;
+      const x = by[r.country] || (by[r.country] = {code: r.country, country: countryName(r.country), visitors: 0, taps: 0});
+      x[r.kind === 'visit' ? 'visitors' : 'taps'] += r.n;
+    }
+    const all = Object.values(by).filter((r) => r.visitors || r.taps), known = all.filter((r) => r.code !== 'XX').sort((a, b) => b.visitors - a.visitors || b.taps - a.taps || (a.country < b.country ? -1 : 1));
+    const sum = (rows, k) => rows.reduce((s, r) => s + r[k], 0), total = sum(all, 'visitors'), rest = known.slice(SHOWN);
+    const rows = [...known.slice(0, SHOWN), ...(rest.length ? [{code: '', country: `${rest.length} ${t(rest.length > 1 ? 'other countries' : 'other country')}`, visitors: sum(rest, 'visitors'), taps: sum(rest, 'taps')}] : []), ...all.filter((r) => r.code === 'XX')];
+    return rows.map((r) => ({...r, visitors_share: total ? r.visitors / total : null}));
   },
 });
 dash.calc('app_total', {
@@ -435,6 +463,22 @@ const rowsOf = (name, key, cols) => dash.draw(name, (el) => {
 rowsOf('best_time', 'time', [['time', t], ['typical', orDash((n) => short(Math.round(n)))], ['videos', String]]);
 rowsOf('pull', 'network', [['network', String], ['visits_rate', per10k], ['taps_rate', per10k]]);
 
+dash.draw('by_country', (el) => {
+  const s = dash.data('by_country');
+  el.replaceChildren(...(s.status === 'ok' ? s.data : []).map((r) => {
+    const tr = document.createElement('tr'), first = document.createElement('td');
+    first.textContent = r.country;
+    tr.append(first, ...['visitors', 'taps'].map((k) => {
+      const td = document.createElement('td');
+      td.append(short(r[k]));
+      if (k === 'visitors' && r.visitors_share !== null) td.append(shareEl('by_country', 'country', r, 'visitors_share'));
+      if (r.code) td.append(changeEl('countries', `${r.code}.${k}`));
+      return td;
+    }));
+    return tr;
+  }));
+});
+
 dash.draw('from', (el) => {
   const s = dash.data('web_from');
   el.replaceChildren(...(s.status === 'ok' ? s.data : []).map((r) => {
@@ -499,6 +543,11 @@ dash.onData(() => {
   show('#v-day', daily);
   show('#lead', dash.data('totals').data[0].views > 0);
   show('#money-missing', dash.data('money').data[0].missing > 0);
+  // Links from before 25 December 2026 have no countries.
+  const lands = dash.data('countries').data, somewhere = dash.data('by_country').data.length > 0;
+  show('#web-countries', lands);
+  show('#land-table', somewhere);
+  show('#land-empty', !somewhere);
   show('#time-thin', dash.data('best_time').data.some((r) => r.videos < 5));
   show('#videos-empty', !dash.data('videos').data.length);
   const app = dash.data('app_total').data[0];
