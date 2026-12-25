@@ -81,7 +81,7 @@ const DE = {
   Country: 'Land',
   Visitors: 'Besucher',
   'Nobody in this period yet.': 'In diesem Zeitraum noch niemand.',
-  'Counted since 23 Dec, on the new website only. A person counts once a day.': 'Gezählt seit 23. Dez., nur auf der neuen Website. Eine Person zählt einmal am Tag.',
+  'Counted since 23 Dec, on the new website only. A person counts once a day. The iPhone and Android shares are from the download taps.': 'Gezählt seit 23. Dez., nur auf der neuen Website. Eine Person zählt einmal am Tag. Die Anteile von iPhone und Android beziehen sich auf die Download-Klicks.',
   Unknown: 'Unbekannt',
   'other countries': 'andere Länder',
   'other country': 'anderes Land',
