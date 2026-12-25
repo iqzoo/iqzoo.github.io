@@ -123,7 +123,7 @@ export const FR = {
   Country: 'Pays',
   Visitors: 'Visiteurs',
   'Nobody in this period yet.': 'Encore personne sur cette période.',
-  'Counted since 23 Dec, on the new website only. A person counts once a day.': 'Compté depuis le 23 déc., sur le nouveau site seulement. Une personne compte une fois par jour.',
+  'Counted since 23 Dec, on the new website only. A person counts once a day. The iPhone and Android shares are from the download taps.': 'Compté depuis le 23 déc., sur le nouveau site seulement. Une personne compte une fois par jour. Les parts iPhone et Android portent sur les clics de téléchargement.',
   Unknown: 'Inconnu',
   'other countries': 'autres pays',
   'other country': 'autre pays',

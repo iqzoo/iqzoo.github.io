@@ -163,13 +163,14 @@ dash.calc('by_country', {
     const by = {};
     for (const r of countries) {
       if (r.day < firstDay()) continue;
-      const x = by[r.country] || (by[r.country] = {code: r.country, country: countryName(r.country), visitors: 0, taps: 0});
-      x[r.kind === 'visit' ? 'visitors' : 'taps'] += r.n;
+      const x = by[r.country] || (by[r.country] = {code: r.country, country: countryName(r.country), visitors: 0, taps: 0, iphone: 0, android: 0});
+      if (r.kind === 'visit') x.visitors += r.n;
+      else { x.taps += r.n; x[r.kind === 'app_ios' ? 'iphone' : 'android'] += r.n; }
     }
     const all = Object.values(by).filter((r) => r.visitors || r.taps), known = all.filter((r) => r.code !== 'XX').sort((a, b) => b.visitors - a.visitors || b.taps - a.taps || (a.country < b.country ? -1 : 1));
     const sum = (rows, k) => rows.reduce((s, r) => s + r[k], 0), total = sum(all, 'visitors'), rest = known.slice(SHOWN);
-    const rows = [...known.slice(0, SHOWN), ...(rest.length ? [{code: '', country: `${rest.length} ${t(rest.length > 1 ? 'other countries' : 'other country')}`, visitors: sum(rest, 'visitors'), taps: sum(rest, 'taps')}] : []), ...all.filter((r) => r.code === 'XX')];
-    return rows.map((r) => ({...r, visitors_share: total ? r.visitors / total : null}));
+    const rows = [...known.slice(0, SHOWN), ...(rest.length ? [{code: '', country: `${rest.length} ${t(rest.length > 1 ? 'other countries' : 'other country')}`, visitors: sum(rest, 'visitors'), taps: sum(rest, 'taps'), iphone: sum(rest, 'iphone'), android: sum(rest, 'android')}] : []), ...all.filter((r) => r.code === 'XX')];
+    return rows.map((r) => ({...r, visitors_share: total ? r.visitors / total : null, iphone_share: r.taps ? r.iphone / r.taps : null, android_share: r.taps ? r.android / r.taps : null}));
   },
 });
 dash.calc('app_total', {
@@ -400,12 +401,17 @@ function bars(name, src, col, unit, series, keep = () => true) {
     const days = d3.utcDay.range(from, d3.utcDay.offset(today, 2)).map((d) => d.toISOString().slice(0, 10));
     const value = new Map(rows.map((r) => [r.day, r[col]]));
     const w = el.clientWidth || 300, h = 130, top = 18, bottom = 20;
-    const x = d3.scaleBand(days, [0, w]).padding(0.2);
     const max = d3.max(rows, (r) => r[col]);
-    const y = d3.scaleLinear([0, Math.max(max, sum.tomorrow) || 1], [h - bottom, top]);
+    const y = d3.scaleLinear([0, Math.max(max, sum.tomorrow) || 1], [h - bottom, top]).nice(3);
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('width', w).attr('height', h).attr('role', 'img')
       .attr('aria-label', `${t(unit)} ${t('per day, highest')} ${short(max)}`);
-    svg.append('line').attr('x2', w).attr('y1', h - bottom).attr('y2', h - bottom).style('stroke', 'var(--cds-chart-axis)');
+    // The scale: about three round numbers on the left, whole ones only, with a faint line each.
+    const ticks = y.ticks(3).filter(Number.isInteger);
+    const scale = svg.append('g').selectAll('text').data(ticks).join('text').attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text(short);
+    const left = Math.ceil(d3.max(scale.nodes(), (el) => el.getComputedTextLength() || 7 * el.textContent.length)) + 8;
+    scale.attr('x', left - 8);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', left).attr('x2', w).attr('y1', y).attr('y2', y).style('stroke', (d) => d ? 'var(--color-border-line)' : 'var(--cds-chart-axis)');
+    const x = d3.scaleBand(days, [left, w]).padding(0.2);
     const bw = Math.min(x.bandwidth(), 28), bx = (d) => x(d) + (x.bandwidth() - bw) / 2;
     const shown = days.filter((d) => value.get(d) > 0);
     const shape = (of) => (d) => {
@@ -414,18 +420,18 @@ function bars(name, src, col, unit, series, keep = () => true) {
     };
     if (sum.tomorrow > 0) svg.append('path').attr('class', 'iz-guess').attr('d', shape(() => sum.tomorrow)(next));
     const bar = svg.append('g').selectAll('path').data(shown).join('path').style('fill', dash.colors[0]).attr('d', shape((d) => value.get(d)));
-    if (sum.average > 0) svg.append('line').attr('class', 'iz-avg').attr('x2', w).attr('y1', y(sum.average)).attr('y2', y(sum.average));
+    if (sum.average > 0) svg.append('line').attr('class', 'iz-avg').attr('x1', left).attr('x2', w).attr('y1', y(sum.average)).attr('y2', y(sum.average));
     const peak = shown.find((d) => value.get(d) === max);
     if (peak) {
-      const label = svg.append('text').attr('y', y(max) - 5).text(short(max));
+      const label = svg.append('text').attr('class', 'iz-peak').attr('y', y(max) - 5).text(short(max));
       const tw = label.node().getComputedTextLength() || 7 * short(max).length;
-      label.attr('x', Math.max(0, Math.min(w - tw, bx(peak) + bw / 2 - tw / 2)));
+      label.attr('x', Math.max(left, Math.min(w - tw, bx(peak) + bw / 2 - tw / 2)));
     }
-    svg.append('text').attr('x', 0).attr('y', h - 5).text(nice(days[0]));
+    svg.append('text').attr('x', left).attr('y', h - 5).text(nice(days[0]));
     svg.append('text').attr('x', w).attr('y', h - 5).attr('text-anchor', 'end').text(nice(days.at(-1)));
     const tip = d3.select(el).append('div').attr('class', 'iz-tip').style('visibility', 'hidden');
     svg.on('pointermove pointerdown', (ev) => {
-      const px = d3.pointer(ev)[0], d = days[Math.max(0, Math.min(days.length - 1, Math.floor(px / (w / days.length))))];
+      const px = d3.pointer(ev)[0], d = days[Math.max(0, Math.min(days.length - 1, Math.floor((px - left) / ((w - left) / days.length))))];
       const v = value.get(d);
       const text = d === next && sum.tomorrow !== null ? `${t('guess')} ${whole(sum.tomorrow)} ${t(unit)}` : v === undefined ? t('no number') : `${whole(v)} ${t(unit)}`;
       tip.text(`${nice(d)}: ${text}`).style('visibility', 'visible');
@@ -467,7 +473,12 @@ dash.draw('by_country', (el) => {
   const s = dash.data('by_country');
   el.replaceChildren(...(s.status === 'ok' ? s.data : []).map((r) => {
     const tr = document.createElement('tr'), first = document.createElement('td');
-    first.textContent = r.country;
+    first.append(r.country);
+    if (r.taps) {
+      const split = document.createElement('small');
+      split.append('iPhone ', shareEl('by_country', 'country', r, 'iphone_share', 'iz-in'), ' · Android ', shareEl('by_country', 'country', r, 'android_share', 'iz-in'));
+      first.append(split);
+    }
     tr.append(first, ...['visitors', 'taps'].map((k) => {
       const td = document.createElement('td');
       td.append(short(r[k]));

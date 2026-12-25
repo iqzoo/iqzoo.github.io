@@ -68,6 +68,7 @@ select, button { font: inherit; }
 .iz-facts{display:flex;flex-wrap:wrap;gap:var(--cds-gap-lg)}
 .iz-facts b{display:block;font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-heading);font-variant-numeric:tabular-nums}
 .iz-chart{position:relative;min-height:130px}
+.iz-peak{paint-order:stroke;stroke:var(--color-panel);stroke-width:5px}
 .iz-chart svg{display:block;width:100%}
 .iz-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
 .iz-tip{position:absolute;top:0;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:4px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap}
