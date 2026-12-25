@@ -119,4 +119,12 @@ export const FR = {
   Socials: 'Réseaux',
   Videos: 'Vidéos',
   Umsatz: 'Chiffre d’affaires',
+  'Visitors by country': 'Visiteurs par pays',
+  Country: 'Pays',
+  Visitors: 'Visiteurs',
+  'Nobody in this period yet.': 'Encore personne sur cette période.',
+  'Counted since 23 Dec, on the new website only. A person counts once a day.': 'Compté depuis le 23 déc., sur le nouveau site seulement. Une personne compte une fois par jour.',
+  Unknown: 'Inconnu',
+  'other countries': 'autres pays',
+  'other country': 'autre pays',
 };
