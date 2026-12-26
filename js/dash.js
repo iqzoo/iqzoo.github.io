@@ -25,10 +25,19 @@ export const dash = {
   },
 };
 
+/** A mistake in one part must not leave the parts after it empty. */
+function attempt(fn, el) {
+  try {
+    fn(el);
+  } catch (e) {
+    console.error(e);
+  }
+}
+
 function drawAll() {
   done = new Map();
-  for (const el of document.querySelectorAll('[data-draw]')) draws.get(el.dataset.draw)(el);
-  for (const fn of after) fn();
+  for (const el of document.querySelectorAll('[data-draw]')) attempt(draws.get(el.dataset.draw), el);
+  for (const fn of after) attempt(fn);
 }
 
 export function start(rows) {

@@ -6,9 +6,9 @@ const NETS = ['Instagram', 'Facebook', 'TikTok', 'YouTube'];
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 // First day of the chosen period, counting today as its last day.
 /** The numbers stay as they were when the link was made, also when it is opened days later. Older links don't say when that was. */
-const now = () => new Date(dash.data('made').data || Date.now());
-const dayAgo = (n) => { const d = now(); d.setDate(d.getDate() - n); return iso(d); };
-const firstDay = () => { const d = now(); d.setDate(d.getDate() - (Number(dash.params().days) || 30) + 1); return iso(d); };
+const madeAt = () => new Date(dash.data('made').data || Date.now());
+const dayAgo = (n) => { const d = madeAt(); d.setDate(d.getDate() - n); return iso(d); };
+const firstDay = () => { const d = madeAt(); d.setDate(d.getDate() - (Number(dash.params().days) || 30) + 1); return iso(d); };
 
 // ---- Changes. Each part gives, for every period, its numbers now and those of the period before, by key.
 // Under "day" it gives what the last full day added.
@@ -75,7 +75,7 @@ const PARTS = {
     const now = {};
     for (const v of videos) for (const k of ['facebook', 'instagram', 'tiktok', 'total']) if (v[k] !== null) now[`${v.name}.${k}`] = v[k];
     // Only the total of a day ago is known. A video younger than that got all its views since.
-    const day = Object.fromEntries(videos.map((v) => [v.name + '.total', v.day_ago != null ? v.total - v.day_ago : now() - Date.parse(v.posted_at) < 36 * 3600000 ? v.total : null]));
+    const day = Object.fromEntries(videos.map((v) => [v.name + '.total', v.day_ago != null ? v.total - v.day_ago : madeAt() - Date.parse(v.posted_at) < 36 * 3600000 ? v.total : null]));
     return Object.fromEntries([...PERIODS.map((n) => [n, {now, before: null}]), ['day', day]]);
   }],
 };
@@ -244,7 +244,7 @@ const SERIES = ['Instagram', 'Facebook', 'TikTok', 'YouTube', 'Visits', 'Taps', 
 dash.calc('per_day', {
   inputs: ['social', 'website', 'app'],
   fn: (social, website, app) => {
-    const out = [], today = dayAgo(0), utc = now().toISOString().slice(0, 10);
+    const out = [], today = dayAgo(0), utc = madeAt().toISOString().slice(0, 10);
     for (const net of NETS) {
       const rows = social.filter((r) => r.network === net && r.views !== null && r.day < today).sort((a, b) => a.day < b.day ? -1 : 1);
       rows.forEach((r) => out.push({series: net, day: r.day, value: r.views}));
@@ -283,7 +283,7 @@ dash.calc('best_time', {
   inputs: ['videos_all'],
   fn: (videos) => {
     const clock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jerusalem', hour: '2-digit', hourCycle: 'h23'}), hour = (v) => Number(clock.format(new Date(v.posted_at)));
-    const old = videos.filter((v) => now() - new Date(v.posted_at) > 2 * 86400000 && v.total !== null);
+    const old = videos.filter((v) => madeAt() - new Date(v.posted_at) > 2 * 86400000 && v.total !== null);
     return [['Before 12:00', 0, 12], ['12:00 to 17:00', 12, 17], ['After 17:00', 17, 24]].map(([time, from, to]) => {
       const x = old.filter((v) => hour(v) >= from && hour(v) < to).map((v) => v.total).sort((a, b) => a - b), m = x.length / 2;
       return {time, typical: x.length ? (x[Math.floor(m)] + x[Math.ceil(m) - 1]) / 2 : null, videos: x.length};
@@ -416,7 +416,7 @@ function bars(name, src, col, unit, series, keep = () => true) {
     const rows = s.data.filter((r) => keep(r) && r.day >= start && r[col] !== null);
     if (!rows.length) { el.textContent = t('No data in this period yet.'); return; }
     // Begin at the first day with data, but always show at least a week up to today.
-    const today = new Date(iso(now()) + 'T00:00:00Z');
+    const today = new Date(iso(madeAt()) + 'T00:00:00Z');
     // The last place is tomorrow, for the guess.
     const next = dayAgo(-1), sum = dash.data('guess_sum').data.find((r) => r.series === series);
     const from = d3.min([new Date(d3.min(rows, (r) => r.day) + 'T00:00:00Z'), d3.utcDay.offset(today, -6)]);
