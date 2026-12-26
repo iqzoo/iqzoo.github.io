@@ -170,7 +170,7 @@ dash.calc('by_country', {
     const all = Object.values(by).filter((r) => r.visitors || r.taps), known = all.filter((r) => r.code !== 'XX').sort((a, b) => b.visitors - a.visitors || b.taps - a.taps || (a.country < b.country ? -1 : 1));
     const sum = (rows, k) => rows.reduce((s, r) => s + r[k], 0), total = sum(all, 'visitors'), rest = known.slice(SHOWN);
     const rows = [...known.slice(0, SHOWN), ...(rest.length ? [{code: '', country: `${rest.length} ${t(rest.length > 1 ? 'other countries' : 'other country')}`, visitors: sum(rest, 'visitors'), taps: sum(rest, 'taps'), iphone: sum(rest, 'iphone'), android: sum(rest, 'android')}] : []), ...all.filter((r) => r.code === 'XX')];
-    return rows.map((r) => ({...r, visitors_share: total ? r.visitors / total : null, iphone_share: r.taps ? r.iphone / r.taps : null, android_share: r.taps ? r.android / r.taps : null}));
+    return rows.map((r) => ({...r, visitors_share: total ? r.visitors / total : null, taps_share: r.visitors ? r.taps / r.visitors : null, iphone_share: r.taps ? r.iphone / r.taps : null, android_share: r.taps ? r.android / r.taps : null}));
   },
 });
 dash.calc('app_total', {
@@ -512,6 +512,8 @@ dash.draw('pull_days', (el) => {
   }));
 });
 
+// Download taps as a share of the visits.
+const rateCell = (r) => { const td = document.createElement('td'); td.textContent = r.taps_share === null ? '—' : percent(r.taps_share); return td; };
 dash.draw('by_country', (el) => {
   const s = dash.data('by_country');
   el.replaceChildren(...(s.status === 'ok' ? s.data : []).map((r) => {
@@ -528,7 +530,7 @@ dash.draw('by_country', (el) => {
       if (k === 'visitors' && r.visitors_share !== null) td.append(shareEl('by_country', 'country', r, 'visitors_share'));
       if (r.code) td.append(changeEl('countries', `${r.code}.${k}`));
       return td;
-    }));
+    }), rateCell(r));
     return tr;
   }));
 });
@@ -547,10 +549,9 @@ dash.draw('from', (el) => {
     tr.append(first, ...['visits', 'taps'].map((k) => {
       const td = document.createElement('td');
       td.append(short(r[k]));
-      if (r[k + '_share'] != null) td.append(shareEl('web_from', 'from', r, k + '_share'));
       td.append(changeEl('web', `from.${r.from}.${k}`));
       return td;
-    }));
+    }), rateCell(r));
     return tr;
   }));
 });
