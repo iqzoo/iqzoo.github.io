@@ -73,10 +73,10 @@ const DE = {
   From: 'Von',
   Other: 'Andere',
   Total: 'Gesamt',
-  'Opened the site': 'Website geöffnet',
+  'Opened site': 'Website geöffnet',
   'Tapped download': 'Download geklickt',
-  'The % under the taps is their share of the visits. A device counts once a day for the visit and once for each button.':
-    'Die % unter den Klicks sind ihr Anteil an den Besuchen. Ein Gerät zählt einmal am Tag für den Besuch und einmal für jeden Knopf.',
+  'Conversion: download taps for every 100 visits. It can pass 100%, because someone who taps both the iPhone and the Android button counts twice.':
+    'Conversion: Download-Klicks pro 100 Besuche. Sie kann über 100 % liegen, weil jemand doppelt zählt, der auf iPhone und auf Android klickt.',
   'Visitors by country': 'Besucher nach Land',
   Country: 'Land',
   Visitors: 'Besucher',
