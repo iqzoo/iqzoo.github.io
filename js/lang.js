@@ -75,8 +75,8 @@ const DE = {
   Total: 'Gesamt',
   'Opened site': 'Website geöffnet',
   'Tapped download': 'Download geklickt',
-  'Conversion: download taps for every 100 visits. It can pass 100%, because someone who taps both the iPhone and the Android button counts twice.':
-    'Conversion: Download-Klicks pro 100 Besuche. Sie kann über 100 % liegen, weil jemand doppelt zählt, der auf iPhone und auf Android klickt.',
+  'Conversion: download taps for every 100 visits. Since 24 Dec only a person’s first download tap of the day counts. Before that, tapping both the iPhone and the Android button counted twice.':
+    'Conversion: Download-Klicks pro 100 Besuche. Seit 24. Dez. zählt nur der erste Download-Klick einer Person am Tag. Davor zählte doppelt, wer auf iPhone und auf Android klickte.',
   'Visitors by country': 'Besucher nach Land',
   Country: 'Land',
   Visitors: 'Besucher',

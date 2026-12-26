@@ -56,7 +56,7 @@ export const FR = {
   Total: 'Total',
   'Opened site': 'Ont ouvert le site',
   'Tapped download': 'Ont cliqué sur télécharger',
-  'Conversion: download taps for every 100 visits. It can pass 100%, because someone who taps both the iPhone and the Android button counts twice.': 'Conversion\u00a0: clics de téléchargement pour 100 visites. Elle peut dépasser 100\u00a0%, car quelqu’un qui clique sur iPhone et sur Android compte deux fois.',
+  'Conversion: download taps for every 100 visits. Since 24 Dec only a person’s first download tap of the day counts. Before that, tapping both the iPhone and the Android button counted twice.': 'Conversion\u00a0: clics de téléchargement pour 100 visites. Depuis le 24 déc., seul le premier clic de téléchargement d’une personne compte chaque jour. Avant, cliquer sur iPhone et sur Android comptait deux fois.',
   Game: 'Jeu',
   Open: 'Ouvrir',
   Close: 'Fermer',
