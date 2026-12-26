@@ -77,6 +77,9 @@ dialog button { font: inherit; font-size: 18px; color: var(--quiet); background:
 @keyframes appear { from { opacity: 0 } }
 
 #note { position: fixed; left: 0; right: 0; top: 46%; text-align: center; font-size: 18px; color: var(--warm); text-shadow: var(--shade); }
+/* Only on the owner's own devices, which are not counted. */
+#mine { position: fixed; z-index: 5; inset: 0 0 auto; padding: calc(env(safe-area-inset-top) + 5px) 12px 5px; font: 600 14px/18px -apple-system, Roboto, 'Segoe UI', Arial, sans-serif; text-align: center; color: #fff; background: #c4161c; pointer-events: none; }
+.mine .home main, .mine .page main { margin-top: 28px; }
 [hidden] { display: none; }
 
 /* Questions, feedback, imprint and privacy. */

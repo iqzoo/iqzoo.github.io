@@ -15,6 +15,21 @@ const isMe = () => {
   try { return localStorage.getItem(ME) === '1'; } catch { return false; }
 };
 
+/** A red bar on the owner's own devices only. Nobody else ever sees it. */
+function showBar() {
+  const on = isMe();
+  document.documentElement.classList.toggle('mine', on);
+  document.getElementById('mine')?.remove();
+  if (!on) return;
+  const bar = document.createElement('p');
+  bar.id = 'mine';
+  bar.lang = 'en';
+  bar.dir = 'ltr';
+  bar.textContent = 'This device is not counted';
+  document.body.prepend(bar);
+}
+showBar();
+
 /** Which app did the visitor come from? Read from the name of the in-app browser, which also works through Linktree. */
 function source() {
   const ua = navigator.userAgent || '';
@@ -74,6 +89,8 @@ export function ownerSwitch(name, say) {
     taps = 0;
     const on = !isMe();
     try { on ? localStorage.setItem(ME, '1') : localStorage.removeItem(ME); } catch {}
+    showBar();
+    dispatchEvent(new Event('resize'));
     say(on ? 'This device is no longer counted.' : 'This device is counted again.');
   });
 }
