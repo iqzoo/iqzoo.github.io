@@ -20,7 +20,7 @@ speak($('language'), () => {
   count('language');
   measure.now();
 });
-measure.now = showScene($('room'), $('sparks'), $('stage'), $('name'), $('stores'));
+measure.now = showScene($('room'), $('air'), $('stage'), $('name'), $('stores'));
 count('visit');
 
 /** The golden line that opens around everything that is touched in the game. */
