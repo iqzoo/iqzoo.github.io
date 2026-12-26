@@ -307,7 +307,7 @@ dash.calc('pull', {
     const first = website.filter((r) => Object.values(code).includes(r.from)).reduce((a, r) => r.day < a ? r.day : a, '9999');
     return NETS.map((network) => {
       const known = social.filter((r) => r.network === network && r.views !== null && r.day >= first && r.day < today), days = new Set(known.map((r) => r.day)), views = known.reduce((s, r) => s + r.views, 0);
-      const rate = (events) => views < 1000 ? null : website.filter((r) => r.from === code[network] && days.has(r.day) && events.includes(r.event)).reduce((s, r) => s + r.count, 0) / views * 1000;
+      const rate = (events) => views < 1000 ? null : website.filter((r) => r.from === code[network] && days.has(r.day) && events.includes(r.event)).reduce((s, r) => s + r.count, 0) / views * 100000;
       return {network, views, visits_rate: rate(['visit']), taps_rate: rate(['app_ios', 'app_android'])};
     });
   },
@@ -324,7 +324,7 @@ dash.calc('pull_days', {
         if (r.day < first || r.day < firstDay()) continue;
         const taps = website.filter((x) => x.from === code[network] && x.day === r.day && ['app_ios', 'app_android'].includes(x.event)).reduce((s, x) => s + x.count, 0);
         const row = by[r.day] || (by[r.day] = Object.fromEntries([['day', r.day], ...NETS.flatMap((n) => [[n, null], [n + '_taps', null], [n + '_early', false]])]));
-        row[network] = r.views >= 1000 ? taps / r.views * 1000 : null;
+        row[network] = r.views >= 1000 ? taps / r.views * 100000 : null;
         row[network + '_taps'] = taps;
         row[network + '_early'] = r.day === last && r.day >= dayAgo(2);
       }
@@ -474,7 +474,7 @@ for (const k of SERIES) {
   put('next', 'tomorrow', short);
 }
 const orDash = (fmt) => (n) => n === null ? '—' : fmt(n);
-const per1k = (n) => n === null ? '—' : n === 0 ? '0' : n < 0.01 ? `<${plain('0.01')}` : plain(n.toFixed(n < 10 ? 2 : 1));
+const per100k = (n) => n > 0 && n < 0.1 ? `<${plain('0.1')}` : per10k(n);
 figure('top3', 'hits', 'top3', orDash(percent));
 figure('riser', 'hits', 'riser', orDash(video));
 figure('rise', 'hits', 'rise', orDash((n) => '+' + short(n)));
@@ -490,7 +490,7 @@ const rowsOf = (name, key, cols) => dash.draw(name, (el) => {
   }));
 });
 rowsOf('best_time', 'time', [['time', t], ['typical', orDash((n) => short(Math.round(n)))], ['videos', String]]);
-rowsOf('pull', 'network', [['network', String], ['visits_rate', per1k], ['taps_rate', per1k]]);
+rowsOf('pull', 'network', [['network', String], ['visits_rate', per100k], ['taps_rate', per100k]]);
 dash.draw('pull_days', (el) => {
   const s = dash.data('pull_days');
   el.replaceChildren(...(s.status === 'ok' ? s.data : []).map((r) => {
@@ -498,7 +498,7 @@ dash.draw('pull_days', (el) => {
     first.textContent = nice(r.day);
     tr.append(first, ...NETS.map((n) => {
       const td = document.createElement('td');
-      td.append(per1k(r[n]));
+      td.append(per100k(r[n]));
       if (r[n] !== null) {
         for (const text of [whole(r[n + '_taps']) + ' ' + t(r[n + '_taps'] === 1 ? 'tap' : 'taps'), r[n + '_early'] && t('early')].filter(Boolean)) {
           const small = document.createElement('small');
