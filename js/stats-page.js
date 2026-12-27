@@ -8,14 +8,23 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 /** The numbers stay as they were when the link was made, also when it is opened days later. Older links don't say when that was. */
 const madeAt = () => new Date(dash.data('made').data || Date.now());
 const dayAgo = (n) => { const d = madeAt(); d.setDate(d.getDate() - n); return iso(d); };
+// A day of the website and the game begins at 23:00 in Israel: 28 December starts on the 27th at 23:00. The server says which day it was.
+const siteAgo = (n) => {
+  const day = dash.data('site_day').data;
+  if (!day) return dayAgo(n);
+  const d = new Date(day + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
+};
+const siteFirst = () => siteAgo((Number(dash.params().days) || 30) - 1);
 const firstDay = () => { const d = madeAt(); d.setDate(d.getDate() - (Number(dash.params().days) || 30) + 1); return iso(d); };
 
 // ---- Changes. Each part gives, for every period, its numbers now and those of the period before, by key.
 // Under "day" it gives what the last full day added.
 const PERIODS = [7, 30, 90];
-const perPeriod = (fn, day = (sum) => sum(dayAgo(1), dayAgo(0))) => Object.fromEntries([...PERIODS.map((n) => {
-  const start = dayAgo(n - 1);
-  return [n, {now: fn(start, '9999'), before: fn(dayAgo(2 * n - 1), start)}];
+const perPeriod = (fn, day = (sum) => sum(ago(1), ago(0)), ago = dayAgo) => Object.fromEntries([...PERIODS.map((n) => {
+  const start = ago(n - 1);
+  return [n, {now: fn(start, '9999'), before: fn(ago(2 * n - 1), start)}];
 }), ['day', day(fn)]]);
 const FROM = {ig: 'Instagram', fb: 'Facebook', tt: 'TikTok', yt: 'YouTube', linktree: 'Linktree', other: 'Other'};
 const PARTS = {
@@ -55,7 +64,7 @@ const PARTS = {
     for (const k of ['visits', 'taps', 'iphone', 'android'])
       out['from.Total.' + k] = Object.keys(out).filter((x) => x.startsWith('from.') && x.endsWith('.' + k)).reduce((s, x) => s + out[x], 0);
     return out;
-  })],
+  }, undefined, siteAgo)],
   countries: ['countries', (countries = []) => perPeriod((from, to) => {
     const out = {};
     for (const r of countries) if (r.day >= from && r.day < to) for (const k of ['visitors', 'taps']) {
@@ -63,12 +72,12 @@ const PARTS = {
       out[key] = (out[key] || 0) + ((r.kind === 'visit') === (k === 'visitors') ? r.n : 0);
     }
     return out;
-  })],
+  }, undefined, siteAgo)],
   app: ['app', (app) => perPeriod((from, to) => {
     const now = app.at(-1) || {}, sum = (rows, k) => rows.reduce((s, r) => s + r[k], 0);
     const later = app.filter((r) => r.day >= to), cur = app.filter((r) => r.day >= from && r.day < to);
     return {accounts: (now.accounts || 0) - sum(later, 'new_accounts') + sum(later, 'deleted_accounts'), deleted: sum(cur, 'deleted_accounts'), new_players: sum(cur, 'new_players'), matches: sum(cur, 'matches'), friend_games: sum(cur, 'friend_games'), feedback: sum(cur, 'feedback'), active: to === '9999' ? now.active_7d || 0 : null};
-  }, (sum) => ({...sum(dayAgo(1), dayAgo(0)), accounts: sum('', dayAgo(0)).accounts - sum('', dayAgo(1)).accounts}))],
+  }, (sum) => ({...sum(siteAgo(1), siteAgo(0)), accounts: sum('', siteAgo(0)).accounts - sum('', siteAgo(1)).accounts}), siteAgo)],
   // Worked out before the link is made, so no sales or costs come with it.
   money: ['earned', (earned = {before: {}}) => Object.fromEntries([...PERIODS.map((n) => [n, {now: earned.now || {}, before: earned.before[n] || {}}]), ['day', earned.day || {}]])],
   videos: ['videos_all', (videos) => {
@@ -119,7 +128,7 @@ dash.calc('totals', {
 });
 dash.calc('web_days', {
   inputs: ['website'], fn: (website) => {
-    const start = firstDay(), days = {};
+    const start = siteFirst(), days = {};
     for (const r of website) {
       if (r.day < start) continue;
       const d = days[r.day] || (days[r.day] = {day: r.day, visits: 0, taps: 0});
@@ -135,7 +144,7 @@ dash.calc('web_total', {
 dash.calc('web_from', {
   inputs: ['website'], fn: (website) => {
     const names = {ig: 'Instagram', fb: 'Facebook', tt: 'TikTok', yt: 'YouTube', linktree: 'Linktree', other: 'Other'};
-    const start = firstDay(), by = {};
+    const start = siteFirst(), by = {};
     for (const r of website) {
       if (r.day < start) continue;
       const from = names[r.from] || r.from;
@@ -162,7 +171,7 @@ dash.calc('by_country', {
   fn: (countries = []) => {
     const by = {};
     for (const r of countries) {
-      if (r.day < firstDay()) continue;
+      if (r.day < siteFirst()) continue;
       const x = by[r.country] || (by[r.country] = {code: r.country, country: countryName(r.country), visitors: 0, taps: 0, iphone: 0, android: 0});
       if (r.kind === 'visit') x.visitors += r.n;
       else { x.taps += r.n; x[r.kind === 'app_ios' ? 'iphone' : 'android'] += r.n; }
@@ -175,7 +184,7 @@ dash.calc('by_country', {
 });
 dash.calc('app_total', {
   inputs: ['app'], fn: (app) => {
-    const start = firstDay(), cur = app.filter((r) => r.day >= start), now = app.at(-1) || {}, add = (k) => cur.reduce((s, r) => s + r[k], 0);
+    const start = siteFirst(), cur = app.filter((r) => r.day >= start), now = app.at(-1) || {}, add = (k) => cur.reduce((s, r) => s + r[k], 0);
     return [{read_at: now.read_at ?? null, accounts: now.accounts ?? 0, avg_level: now.avg_level ?? null, active_7d: now.active_7d ?? 0,
       new_accounts: add('new_accounts'), deleted: add('deleted_accounts'), players: add('players'), new_players: add('new_players'),
       matches: add('matches'), friend_games: add('friend_games'), feedback: add('feedback'), stars: now.stars ?? null}];
@@ -241,20 +250,22 @@ dash.calc('videos', {
 
 // ---- Average and guess for tomorrow.
 const SERIES = ['Instagram', 'Facebook', 'TikTok', 'YouTube', 'Visits', 'Taps', 'Players', 'Accounts'];
+// Which kind of day a series has.
+const agoOf = (series) => (NETS.includes(series) ? dayAgo : siteAgo), firstOf = (series) => (NETS.includes(series) ? firstDay() : siteFirst());
 dash.calc('per_day', {
   inputs: ['social', 'website', 'app'],
   fn: (social, website, app) => {
-    const out = [], today = dayAgo(0), utc = madeAt().toISOString().slice(0, 10);
+    const out = [], today = dayAgo(0), site = siteAgo(0);
     for (const net of NETS) {
       const rows = social.filter((r) => r.network === net && r.views !== null && r.day < today).sort((a, b) => a.day < b.day ? -1 : 1);
       rows.forEach((r) => out.push({series: net, day: r.day, value: r.views}));
     }
-    const first = website.reduce((a, r) => r.day < a ? r.day : a, utc);
-    for (let d = new Date(first + 'T00:00:00Z'); d.toISOString().slice(0, 10) < utc; d = new Date(+d + 86400000)) {
+    const first = website.reduce((a, r) => r.day < a ? r.day : a, site);
+    for (let d = new Date(first + 'T00:00:00Z'); d.toISOString().slice(0, 10) < site; d = new Date(+d + 86400000)) {
       const day = d.toISOString().slice(0, 10), rows = website.filter((r) => r.day === day), sum = (events) => rows.filter((r) => events.includes(r.event)).reduce((s, r) => s + r.count, 0);
       out.push({series: 'Visits', day, value: sum(['visit'])}, {series: 'Taps', day, value: sum(['app_ios', 'app_android'])});
     }
-    for (const r of app) if (r.day < today) out.push({series: 'Players', day: r.day, value: r.players}, {series: 'Accounts', day: r.day, value: r.new_accounts});
+    for (const r of app) if (r.day < site) out.push({series: 'Players', day: r.day, value: r.players}, {series: 'Accounts', day: r.day, value: r.new_accounts});
     return out;
   },
 });
@@ -272,7 +283,7 @@ dash.calc('guess_sum', {
   inputs: ['per_day'], fn: (days) => {
     const next = guessesNow(days);
     return SERIES.map((series) => {
-      const cur = days.filter((r) => r.series === series && r.day >= firstDay());
+      const cur = days.filter((r) => r.series === series && r.day >= firstOf(series));
       return {series, average: cur.length ? cur.reduce((s, r) => s + r.value, 0) / cur.length : null, tomorrow: next[series]};
     });
   },
@@ -412,13 +423,13 @@ function bars(name, src, col, unit, series, keep = () => true) {
     el.replaceChildren();
     const s = dash.data(src);
     if (s.status !== 'ok') { el.textContent = s.status === 'error' ? t('These numbers didn’t load.') : '—'; return; }
-    const start = firstDay();
+    const ago = agoOf(series), start = firstOf(series);
     const rows = s.data.filter((r) => keep(r) && r.day >= start && r[col] !== null);
     if (!rows.length) { el.textContent = t('No data in this period yet.'); return; }
     // Begin at the first day with data, but always show at least a week up to today.
-    const today = new Date(iso(madeAt()) + 'T00:00:00Z');
+    const today = new Date(ago(0) + 'T00:00:00Z');
     // The last place is tomorrow, for the guess.
-    const next = dayAgo(-1), sum = dash.data('guess_sum').data.find((r) => r.series === series);
+    const next = ago(-1), sum = dash.data('guess_sum').data.find((r) => r.series === series);
     const from = d3.min([new Date(d3.min(rows, (r) => r.day) + 'T00:00:00Z'), d3.utcDay.offset(today, -6)]);
     const days = d3.utcDay.range(from, d3.utcDay.offset(today, 2)).map((d) => d.toISOString().slice(0, 10));
     const value = new Map(rows.map((r) => [r.day, r[col]]));
