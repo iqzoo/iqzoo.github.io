@@ -34,8 +34,8 @@ const DE = {
   'Show change': 'Veränderung',
   'Period before': 'Zeitraum davor',
   'Last full day': 'Letzter ganzer Tag',
-  'Green and red: what the last full day added. That is yesterday, and for social media the newest day Metricool has.':
-    'Grün und Rot: was am letzten ganzen Tag dazukam. Das ist gestern, und für soziale Medien der neueste Tag von Metricool.',
+  'Green and red: what the last full day added. That is yesterday, and for social media the newest day Metricool has. For website and game a day ends at 23:00 Israel time.':
+    'Grün und Rot: was am letzten ganzen Tag dazukam. Das ist gestern, und für soziale Medien der neueste Tag von Metricool. Bei Website und Spiel endet ein Tag um 23:00 Uhr israelischer Zeit.',
   // Money
   Money: 'Geld',
   '€ made after tax and expenses (netto)': 'Verdient nach Steuern und Ausgaben (netto)',

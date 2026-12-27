@@ -21,7 +21,7 @@ export const FR = {
   'Show change': 'Évolution',
   'Period before': 'Période précédente',
   'Last full day': 'Dernier jour complet',
-  'Green and red: what the last full day added. That is yesterday, and for social media the newest day Metricool has.': 'En vert et rouge\u00a0: ce que le dernier jour complet a apporté. C’est hier et, pour les réseaux sociaux, le jour le plus récent de Metricool.',
+  'Green and red: what the last full day added. That is yesterday, and for social media the newest day Metricool has. For website and game a day ends at 23:00 Israel time.': 'En vert et rouge\u00a0: ce que le dernier jour complet a apporté. C’est hier et, pour les réseaux sociaux, le jour le plus récent de Metricool. Pour le site et le jeu, un jour se termine à 23:00, heure d’Israël.',
   Money: 'Argent',
   '€ made after tax and expenses (netto)': '€ gagnés après impôts et dépenses (net)',
   'All time: what the stores pay out, minus expenses, social insurance (SVS) and income tax. Fixed yearly fees (about €270 in 2027) are not taken off.': 'Au total\u00a0: ce que versent les stores, moins les dépenses, la sécurité sociale (SVS) et l’impôt sur le revenu. Les frais annuels fixes (environ 270\u00a0€ en 2027) ne sont pas déduits.',
