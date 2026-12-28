@@ -36,6 +36,7 @@ export default {
     'Nie udało się. Spróbuj ponownie.',
   ],
   privacy: [
+    'Pełna polityka prywatności gry i strony (po angielsku)',
     'Administrator danych',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Wiedeń, Austria (zobacz: {0}). Kontakt: {1}',
     'Ta strona',

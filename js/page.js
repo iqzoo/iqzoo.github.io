@@ -20,7 +20,7 @@ async function translate() {
   elements.forEach((el, i) => {
     el.replaceChildren(...words[i].split(/\{(\d)\}/).map((part, n) => (n % 2 ? links[i][part] : part)));
   });
-  const name = document.querySelector('h1').textContent;
+  const name = [...document.querySelectorAll('h1')].find((h) => h.offsetParent).textContent;
   document.title = `${name} · IQ Zoo`;
   document.documentElement.classList.remove('early');
 }

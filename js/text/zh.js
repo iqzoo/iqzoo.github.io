@@ -36,6 +36,7 @@ export default {
     '没有成功，请再试一次。',
   ],
   privacy: [
+    '游戏和网站的完整隐私政策（英文）',
     '负责人',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 维也纳，奥地利（见{0}）。联系方式：{1}',
     '本网站',

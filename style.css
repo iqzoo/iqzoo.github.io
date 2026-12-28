@@ -130,6 +130,12 @@ dialog button { font: inherit; font-size: 18px; color: var(--quiet); background:
 .page h2 { font-size: 20px; font-weight: 400; letter-spacing: .05em; color: var(--gold); margin: 34px 0 6px; }
 .page p { color: #c3d2ec; }
 .page p a { border-bottom: 1px solid rgba(255, 212, 138, .5); }
+/* Legal texts: German for German, English for everybody else, on the privacy page below the translation of the website part. */
+.german, [lang=en] .others, [lang=de] .others, [lang=de] .english { display: none; }
+[lang=de] .german { display: block; }
+.page .german h1 { font-size: clamp(23px, 7.6vw, 38px); }
+.others + .english { border-top: 1px solid rgba(255, 212, 138, .3); margin-top: 48px; }
+[lang=en] .others + .english { border: 0; margin: 0; }
 [lang=ar] .page .back, [lang=he] .page .back, [lang=hi] .page .back, [lang=th] .page .back { letter-spacing: .2em; }
 
 details { border-bottom: 1px solid rgba(255, 212, 138, .16); }

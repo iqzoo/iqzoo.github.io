@@ -36,6 +36,7 @@ export default {
     'Nem sikerült. Próbáld újra.',
   ],
   privacy: [
+    'A játék és a weboldal teljes adatvédelmi tájékoztatója (angolul)',
     'Adatkezelő',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Bécs, Ausztria (lásd: {0}). Kapcsolat: {1}',
     'Ez a weboldal',

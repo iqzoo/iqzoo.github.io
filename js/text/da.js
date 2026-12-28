@@ -36,6 +36,7 @@ export default {
     'Det virkede ikke. Prøv igen.',
   ],
   privacy: [
+    'Den fulde privatlivspolitik for spillet og hjemmesiden (på engelsk)',
     'Dataansvarlig',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Wien, Østrig (se {0}). Kontakt: {1}',
     'Dette websted',

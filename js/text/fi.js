@@ -36,6 +36,7 @@ export default {
     'Se ei onnistunut. Yritä uudelleen.',
   ],
   privacy: [
+    'Pelin ja verkkosivuston koko tietosuojaseloste (englanniksi)',
     'Rekisterinpitäjä',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Wien, Itävalta (katso {0}). Yhteys: {1}',
     'Tämä sivusto',

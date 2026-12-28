@@ -36,6 +36,7 @@ export default {
     '送信できませんでした。もう一度お試しください。',
   ],
   privacy: [
+    'ゲームとウェブサイトのプライバシーポリシー全文（英語）',
     '管理者',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 ウィーン、オーストリア（{0}を参照）。連絡先：{1}',
     'このサイトについて',

@@ -36,6 +36,7 @@ export default {
     'Không được rồi. Vui lòng thử lại.',
   ],
   privacy: [
+    'Chính sách quyền riêng tư đầy đủ của trò chơi và trang web (tiếng Anh)',
     'Người chịu trách nhiệm',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Vienna, Áo (xem {0}). Liên hệ: {1}',
     'Trang web này',

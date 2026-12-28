@@ -36,6 +36,7 @@ export default {
     'Nepovedlo se to. Zkus to znovu.',
   ],
   privacy: [
+    'Úplné zásady ochrany soukromí pro hru a web (anglicky)',
     'Kdo je odpovědný',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Vídeň, Rakousko (viz {0}). Kontakt: {1}',
     'Tento web',

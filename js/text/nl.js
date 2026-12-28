@@ -36,6 +36,7 @@ export default {
     'Dat lukte niet. Probeer het opnieuw.',
   ],
   privacy: [
+    'Volledig privacybeleid voor het spel en de website (Engels)',
     'Verantwoordelijk',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Wenen, Oostenrijk (zie {0}). Contact: {1}',
     'Deze website',

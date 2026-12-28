@@ -36,6 +36,7 @@ export default {
     'Olmadı. Lütfen tekrar dene.',
   ],
   privacy: [
+    'Oyun ve web sitesi için gizlilik politikasının tamamı (İngilizce)',
     'Sorumlu',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Viyana, Avusturya (bkz. {0}). İletişim: {1}',
     'Bu web sitesi',

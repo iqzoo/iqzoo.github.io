@@ -36,6 +36,7 @@ export default {
     '보내지 못했어요. 다시 시도해 주세요.',
   ],
   privacy: [
+    '게임 및 웹사이트 개인정보 처리방침 전문(영어)',
     '책임자',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 빈, 오스트리아 ({0} 참고). 연락처: {1}',
     '이 웹사이트',

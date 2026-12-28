@@ -36,6 +36,7 @@ export default {
     'Gagal. Silakan coba lagi.',
   ],
   privacy: [
+    'Kebijakan privasi lengkap untuk game dan situs web (dalam bahasa Inggris)',
     'Penanggung jawab',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Wina, Austria (lihat {0}). Kontak: {1}',
     'Situs ini',

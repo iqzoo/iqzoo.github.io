@@ -36,6 +36,7 @@ export default {
     'Nu a mers. Încearcă din nou.',
   ],
   privacy: [
+    'Politica de confidențialitate completă pentru joc și site (în engleză)',
     'Cine răspunde',
     'Samuel Menachem Morgensztern, Sandwirtgasse 19/5, 1060 Viena, Austria (vezi {0}). Contact: {1}',
     'Acest site',
