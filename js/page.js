@@ -14,7 +14,7 @@ async function translate() {
   const lang = document.documentElement.lang;
   let words = english;
   if (lang !== 'en' && elements.length) {
-    try { words = (await import(`./text/${lang}.js`)).default[document.body.dataset.page]; } catch {}
+    try { words = (await import(`./text/${lang}.js`)).default[document.body.dataset.page] ?? english; } catch {}
   }
   if (lang !== document.documentElement.lang) return;
   elements.forEach((el, i) => {
