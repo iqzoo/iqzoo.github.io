@@ -608,6 +608,9 @@ dash.onData(() => {
   show('#cmp-day', daily);
   show('#v-day', daily);
   show('#lead', dash.data('totals').data[0].views > 0);
+  const net = Math.round((dash.data('money').data[0].netto || 0) * 100), big = document.querySelector('#k-netto .iz-huge');
+  big.classList.toggle('iz-up', net > 0);
+  big.classList.toggle('iz-down', net < 0);
   show('#money-missing', dash.data('money').data[0].missing > 0);
   // Links from before 25 December 2026 have no countries.
   const lands = dash.data('countries').data, somewhere = dash.data('by_country').data.length > 0;
