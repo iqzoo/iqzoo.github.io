@@ -7,6 +7,7 @@ The website of IQ Zoo, on GitHub Pages. `CNAME` holds its address; iqzoo.github.
 - Texts of the pages: English is in the `.html` files (every element with `data-s`), the other languages are in `js/text/`, in the same order. A change in one
   needs the same change in all of them.
 - `imprint.html` is in German for everybody (the owner's wish), only the links below it are translated.
+- `delete.html` tells players how to have their account deleted. The stores link to it, so its address must stay. It must match what the game really deletes and keeps. The subject of the email stays English in every language.
 - `feedback.html` sends stars and a message to the counting service, which stores them and tells the owner.
 - The scene (`js/scene.js`) uses the numbers of the app's home screen; `img/cup.webp` was drawn by the app's own code.
 - `stats.html` shows the owner's numbers to somebody with a temporary link (`#code`). The server (function `share`, code in the app's repository) checks the link and
