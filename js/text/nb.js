@@ -90,4 +90,14 @@ export default {
     'For å reparere databasen etter en feil. Til kopien erstattes eller slettes.',
     'Tilbakemeldinger lagres uten navnet ditt i spillet. Oppgi dag og tekst hvis du vil ha dem slettet også. Apple og Google beholder sine egne kjøpsdata.',
   ],
+  withdraw: [
+    'Ordrenummer (GPA…)',
+    'Navnet ditt',
+    'E-post for bekreftelsen',
+    'Bekreft angring',
+    'Angringen din kom fram til oss {date}.',
+    'Bekreftelsen er i e-posten din.',
+    'Avslutt også abonnementet i Google Play, så det ikke fornyes.',
+    'Det gikk ikke. Prøv igjen. {0}',
+  ],
 };

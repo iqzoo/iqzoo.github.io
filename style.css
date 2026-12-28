@@ -157,8 +157,9 @@ form { display: flex; flex-direction: column; }
 .stars .on svg { fill: #ffc93f; stroke: #ffe39a; }
 .stars .on { background: radial-gradient(circle, rgba(255, 185, 50, .38), transparent 68%); }
 .stars input:focus-visible + svg { outline: 1px solid var(--gold); outline-offset: 4px; border-radius: 8px; }
-textarea { font: inherit; font-size: 17px; line-height: 1.5; color: var(--cool); background: rgba(2, 6, 26, .5); border: 1px solid rgba(160, 188, 240, .3); border-radius: 12px; padding: 12px 14px; margin-top: 8px; width: 100%; resize: vertical; }
-textarea:focus { outline: none; border-color: var(--gold); }
+textarea, form input:not([type=radio], .trap) { font: inherit; font-size: 17px; line-height: 1.5; color: var(--cool); background: rgba(2, 6, 26, .5); border: 1px solid rgba(160, 188, 240, .3); border-radius: 12px; padding: 12px 14px; margin-top: 8px; width: 100%; resize: vertical; }
+textarea:focus, form input:not([type=radio], .trap):focus { outline: none; border-color: var(--gold); }
+form input + label { margin-top: 20px; }
 .trap { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 form button, .oval { align-self: center; font: inherit; font-size: 21px; letter-spacing: .05em; color: var(--warm); background: none; border: 1px solid rgba(255, 212, 138, .75); border-radius: 50%; padding: 16px 48px; margin: 28px 0 24px; cursor: pointer; }
 form button:active, .oval:active { box-shadow: 0 0 24px rgba(255, 190, 60, .35); }

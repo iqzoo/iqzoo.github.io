@@ -90,4 +90,14 @@ export default {
     'Per riparare il database dopo un guasto. Finché la copia non viene sostituita o eliminata.',
     'Le opinioni inviate sono salvate senza il tuo nome nel gioco. Indicaci il giorno e il testo se vuoi eliminare anche quelle. Apple e Google conservano i propri registri degli acquisti.',
   ],
+  withdraw: [
+    'Numero d\'ordine (GPA…)',
+    'Il tuo nome',
+    'E-mail per la conferma',
+    'Conferma recesso',
+    'Il tuo recesso ci è arrivato il {date}.',
+    'La conferma è nella tua e-mail.',
+    'Annulla anche l\'abbonamento in Google Play, così non si rinnova.',
+    'Non ha funzionato. Riprova. {0}',
+  ],
 };

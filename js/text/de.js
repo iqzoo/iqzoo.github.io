@@ -67,4 +67,14 @@ export default {
     'Um die Datenbank nach einem Fehler zu reparieren. Bis die Kopie ersetzt oder gelöscht wird.',
     'Feedback ist ohne deinen Spielnamen gespeichert. Nenne uns Tag und Text, wenn es auch gelöscht werden soll. Apple und Google behalten eigene Kaufbelege.',
   ],
+  withdraw: [
+    'Bestellnummer (GPA…)',
+    'Dein Name',
+    'E-Mail für deine Bestätigung',
+    'Widerruf bestätigen',
+    'Dein Widerruf ist am {date} bei uns angekommen.',
+    'Die Bestätigung ist in deiner E-Mail.',
+    'Kündige ein Abo auch in Google Play, damit es sich nicht verlängert.',
+    'Das hat nicht geklappt. Bitte versuch es noch einmal. {0}',
+  ],
 };

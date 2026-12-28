@@ -90,4 +90,14 @@ export default {
     'Pour réparer la base de données après une panne. Jusqu\'à ce que la copie soit remplacée ou supprimée.',
     'Les avis envoyés sont enregistrés sans votre nom de joueur. Indiquez-nous le jour et le texte si vous voulez aussi les faire supprimer. Apple et Google gardent leurs propres justificatifs d\'achat.',
   ],
+  withdraw: [
+    'Numéro de commande (GPA…)',
+    'Ton nom',
+    'E-mail pour ta confirmation',
+    'Confirmer la rétractation',
+    'Ta rétractation nous est parvenue le {date}.',
+    'La confirmation est dans tes e-mails.',
+    'Résilie aussi l\'abonnement dans Google Play pour qu\'il ne se renouvelle pas.',
+    'Cela n\'a pas marché. Veuillez réessayer. {0}',
+  ],
 };

@@ -90,4 +90,14 @@ export default {
     'Bir arızadan sonra veritabanını onarmak için. Kopya değiştirilene veya silinene kadar.',
     'Gönderdiğin görüşler oyundaki adın olmadan saklanır. Onların da silinmesini istersen günü ve metni bildir. Apple ve Google kendi satın alma kayıtlarını saklar.',
   ],
+  withdraw: [
+    'Sipariş numarası (GPA…)',
+    'Adın',
+    'Onay için e-posta',
+    'Caymayı onayla',
+    'Cayma bildirimin bize {date} tarihinde ulaştı.',
+    'Onay e-postanda.',
+    'Yenilenmemesi için aboneliği Google Play\'de de iptal et.',
+    'Olmadı. Lütfen tekrar dene. {0}',
+  ],
 };

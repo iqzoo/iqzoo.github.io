@@ -90,4 +90,14 @@ export default {
     'Kvůli opravě databáze po chybě. Dokud se kopie nenahradí nebo nesmaže.',
     'Názory ukládáme bez tvého jména ve hře. Pokud chceš smazat i je, uveď den a text. Apple a Google si nechávají vlastní záznamy o nákupech.',
   ],
+  withdraw: [
+    'Číslo objednávky (GPA…)',
+    'Tvoje jméno',
+    'E-mail pro potvrzení',
+    'Potvrdit odstoupení',
+    'Tvoje odstoupení k nám dorazilo {date}.',
+    'Potvrzení je v tvém e-mailu.',
+    'Zruš předplatné i v Google Play, aby se neobnovilo.',
+    'Nepovedlo se to. Zkus to znovu. {0}',
+  ],
 };

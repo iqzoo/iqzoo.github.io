@@ -90,4 +90,14 @@ export default {
     'För att reparera databasen efter ett fel. Tills kopian ersätts eller raderas.',
     'Feedback sparas utan ditt namn i spelet. Ange dag och text om du vill få den raderad också. Apple och Google behåller sina egna köpuppgifter.',
   ],
+  withdraw: [
+    'Ordernummer (GPA…)',
+    'Ditt namn',
+    'E-post för din bekräftelse',
+    'Bekräfta ånger',
+    'Din ånger kom fram till oss {date}.',
+    'Bekräftelsen finns i din e-post.',
+    'Säg även upp prenumerationen i Google Play så att den inte förnyas.',
+    'Det gick inte. Försök igen. {0}',
+  ],
 };

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://oinntzmbuwhmqnyorhhy.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Withdraw from contract · IQ Zoo</title>
+<link rel="canonical" href="https://playiqzoo.com/withdraw">
+<meta name="theme-color" content="#040b24">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="js/early.js"></script>
+<script type="module" src="js/withdraw.js"></script>
+</head>
+<body class="page" data-page="withdraw">
+<main>
+<a class="back" href="./">IQ ZOO</a>
+<h1 data-t="withdraw">Withdraw from contract</h1>
+<form id="form">
+<label for="contract-number" data-s>Order number (GPA…)</label>
+<input id="contract-number" name="contract" maxlength="300" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="auto" pattern=".*\S.*" required>
+<label for="name" data-s>Your name</label>
+<input id="name" name="name" maxlength="120" autocomplete="name" dir="auto" pattern=".*\S.*" required>
+<label for="email" data-s>Email for your confirmation</label>
+<input id="email" name="email" type="email" maxlength="254" autocomplete="email" dir="ltr" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+<button type="submit" data-s>Confirm withdrawal</button>
+</form>
+<p id="words" data-s hidden>Your withdrawal reached us on {date}.</p>
+<div role="status">
+<div id="done" hidden>
+<p id="when" class="ask"></p>
+<p><bdi id="contract"></bdi></p>
+<p id="mail" data-s hidden>The confirmation is in your email.</p>
+<p data-s>Also cancel a subscription in Google Play, so it doesn't renew.</p>
+</div>
+<p id="failed" data-s hidden>That didn't work. Please try again. <a href="mailto:contact@playiqzoo.com">contact@playiqzoo.com</a></p>
+</div>
+</main>
+<footer>
+  <nav class="social">
+    <a href="https://www.instagram.com/iqzoo.app/" data-ev="ig_link" aria-label="Instagram"><svg><use href="img/social.svg#ig"/></svg></a>
+    <a href="https://www.tiktok.com/@iqzoo1" data-ev="tt_link" aria-label="TikTok"><svg><use href="img/social.svg#tt"/></svg></a>
+    <a href="https://www.youtube.com/channel/UCyHl0quLF5jay1qt6FkR9hg" data-ev="yt_link" aria-label="YouTube"><svg><use href="img/social.svg#yt"/></svg></a>
+    <a href="https://www.facebook.com/1442559848949743" data-ev="fb_link" aria-label="Facebook"><svg><use href="img/social.svg#fb"/></svg></a>
+  </nav>
+  <nav class="legal">
+    <a href="help.html" data-t="help">Questions</a>
+    <a href="feedback.html" data-t="feedback">Feedback</a>
+    <a href="imprint.html" data-t="imprint">Imprint</a>
+    <a href="privacy.html" data-t="privacy">Privacy</a>
+    <a href="terms.html" data-t="terms">Terms of Use</a>
+    <a href="withdraw.html" data-t="withdraw">Withdraw from contract</a>
+    <select id="language" data-label="language" aria-label="Language"></select>
+  </nav>
+</footer>
+</body>
+</html>

@@ -90,4 +90,14 @@ export default {
     'Aby naprawić bazę danych po awarii. Do czasu zastąpienia lub usunięcia kopii.',
     'Opinie są przechowywane bez twojej nazwy w grze. Podaj dzień i treść, jeśli chcesz usunąć także je. Apple i Google przechowują własne dane o zakupach.',
   ],
+  withdraw: [
+    'Numer zamówienia (GPA…)',
+    'Twoje imię i nazwisko',
+    'E-mail do potwierdzenia',
+    'Potwierdź odstąpienie',
+    'Twoje odstąpienie dotarło do nas {date}.',
+    'Potwierdzenie jest w Twojej poczcie.',
+    'Anuluj też subskrypcję w Google Play, aby się nie odnowiła.',
+    'Nie udało się. Spróbuj ponownie. {0}',
+  ],
 };

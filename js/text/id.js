@@ -90,4 +90,14 @@ export default {
     'Untuk memperbaiki database setelah gangguan. Sampai salinan itu diganti atau dihapus.',
     'Masukan disimpan tanpa namamu di game. Sebutkan hari dan teksnya jika ingin menghapusnya juga. Apple dan Google menyimpan catatan pembelian mereka sendiri.',
   ],
+  withdraw: [
+    'Nomor pesanan (GPA…)',
+    'Namamu',
+    'Email untuk konfirmasi',
+    'Konfirmasi pembatalan',
+    'Pembatalanmu kami terima pada {date}.',
+    'Konfirmasinya ada di emailmu.',
+    'Batalkan juga langganan di Google Play agar tidak diperpanjang.',
+    'Gagal. Silakan coba lagi. {0}',
+  ],
 };

@@ -90,4 +90,14 @@ export default {
     'Para reparar o banco de dados depois de uma falha. Até a cópia ser substituída ou excluída.',
     'As opiniões enviadas são guardadas sem o seu nome no jogo. Informe o dia e o texto se quiser excluí-las também. A Apple e o Google mantêm seus próprios registros de compra.',
   ],
+  withdraw: [
+    'Número do pedido (GPA…)',
+    'Seu nome',
+    'E-mail para a confirmação',
+    'Confirmar desistência',
+    'Sua desistência chegou até nós em {date}.',
+    'A confirmação está no seu e-mail.',
+    'Cancele também a assinatura no Google Play para que não seja renovada.',
+    'Não funcionou. Tente de novo. {0}',
+  ],
 };

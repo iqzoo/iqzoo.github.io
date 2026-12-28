@@ -90,4 +90,14 @@ export default {
     'Tietokannan korjaamiseen vian jälkeen. Kunnes kopio korvataan tai poistetaan.',
     'Palaute tallennetaan ilman nimeäsi pelissä. Kerro päivä ja teksti, jos haluat poistaa senkin. Apple ja Google säilyttävät omat ostotietonsa.',
   ],
+  withdraw: [
+    'Tilausnumero (GPA…)',
+    'Nimesi',
+    'Sähköposti vahvistusta varten',
+    'Vahvista peruutus',
+    'Peruutuksesi saapui meille {date}.',
+    'Vahvistus on sähköpostissasi.',
+    'Peru tilaus myös Google Playssa, jotta se ei uusiudu.',
+    'Se ei onnistunut. Yritä uudelleen. {0}',
+  ],
 };

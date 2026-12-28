@@ -90,4 +90,14 @@ export default {
     'Ca să reparăm baza de date după o defecţiune. Până când copia este înlocuită sau ştearsă.',
     'Părerile trimise sunt păstrate fără numele tău din joc. Spune-ne ziua şi textul dacă vrei să le ştergem şi pe ele. Apple şi Google îşi păstrează propriile date despre cumpărături.',
   ],
+  withdraw: [
+    'Numărul comenzii (GPA…)',
+    'Numele tău',
+    'E-mail pentru confirmare',
+    'Confirmă retragerea',
+    'Retragerea ta a ajuns la noi pe {date}.',
+    'Confirmarea este în e-mailul tău.',
+    'Anulează abonamentul și în Google Play, ca să nu se reînnoiască.',
+    'Nu a mers. Încearcă din nou. {0}',
+  ],
 };

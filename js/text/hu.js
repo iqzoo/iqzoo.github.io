@@ -90,4 +90,14 @@ export default {
     'Az adatbázis helyreállítására hiba után. Amíg a másolatot le nem cseréljük vagy nem töröljük.',
     'A véleményeket a játékbeli neved nélkül tároljuk. Ha ezt is törölnéd, írd meg a napot és a szöveget. Az Apple és a Google megőrzi a saját vásárlási adatait.',
   ],
+  withdraw: [
+    'Rendelésszám (GPA…)',
+    'A neved',
+    'E-mail a visszaigazoláshoz',
+    'Elállás megerősítése',
+    'Az elállásod megérkezett hozzánk: {date}.',
+    'A visszaigazolás az e-mailedben van.',
+    'Az előfizetést a Google Playben is mondd le, hogy ne újuljon meg.',
+    'Nem sikerült. Próbáld újra. {0}',
+  ],
 };

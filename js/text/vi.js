@@ -90,4 +90,14 @@ export default {
     'Để sửa cơ sở dữ liệu sau sự cố. Cho đến khi bản sao được thay thế hoặc bị xóa.',
     'Góp ý được lưu mà không kèm tên của bạn trong trò chơi. Hãy cho biết ngày và nội dung nếu bạn muốn xóa cả góp ý. Apple và Google giữ hồ sơ mua hàng riêng của họ.',
   ],
+  withdraw: [
+    'Mã đơn hàng (GPA…)',
+    'Tên của bạn',
+    'Email để nhận xác nhận',
+    'Xác nhận rút lại',
+    'Chúng tôi đã nhận được yêu cầu của bạn vào {date}.',
+    'Thư xác nhận đã có trong email của bạn.',
+    'Hãy hủy cả gói đăng ký trong Google Play để không bị gia hạn.',
+    'Không được rồi. Vui lòng thử lại. {0}',
+  ],
 };

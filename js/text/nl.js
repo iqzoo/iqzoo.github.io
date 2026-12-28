@@ -90,4 +90,14 @@ export default {
     'Om de database na een storing te herstellen. Tot de kopie wordt vervangen of verwijderd.',
     'Feedback wordt zonder je naam in het spel bewaard. Geef de dag en de tekst door als je die ook wilt laten verwijderen. Apple en Google bewaren hun eigen aankoopgegevens.',
   ],
+  withdraw: [
+    'Bestelnummer (GPA…)',
+    'Je naam',
+    'E-mail voor je bevestiging',
+    'Herroeping bevestigen',
+    'Je herroeping is op {date} bij ons aangekomen.',
+    'De bevestiging staat in je e-mail.',
+    'Zeg een abonnement ook op in Google Play, zodat het niet wordt verlengd.',
+    'Dat lukte niet. Probeer het opnieuw. {0}',
+  ],
 };
