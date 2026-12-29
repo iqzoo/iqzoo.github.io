@@ -43,7 +43,7 @@
   <nav class="iz-tabs" role="tablist" aria-label="Statistics">
     <button type="button" role="tab" id="tab-money" aria-controls="money" aria-selected="true">Money</button>
     <button type="button" role="tab" id="tab-social" aria-controls="social" aria-selected="false">Socials</button>
-    <button type="button" role="tab" id="tab-website" aria-controls="website" aria-selected="false">Website</button>
+    <button type="button" role="tab" class="iz-off" id="tab-website" aria-controls="website" aria-selected="false">Website</button>
     <button type="button" role="tab" id="tab-app" aria-controls="app" aria-selected="false">Game</button>
   </nav>
 
@@ -93,7 +93,7 @@
   </details>
   </section>
 
-  <section class="iz-sec" id="website" role="tabpanel" aria-labelledby="tab-website" hidden>
+  <section class="iz-sec iz-off" id="website" role="tabpanel" aria-labelledby="tab-website" hidden>
     <div class="iz-row">
     <div class="iz-card" id="k-visits"><span class="iz-m">Website visits</span><span class="iz-big" data-draw="visits">—</span><span class="iz-d" data-draw="d:visits"></span><span class="iz-s">each device once a day</span></div>
     <div class="iz-card" id="k-taps"><span class="iz-m">App button taps</span><span class="iz-big" data-draw="taps">—</span><span class="iz-d" data-draw="d:taps"></span><span class="iz-s">download buttons on the website</span></div>
@@ -106,7 +106,7 @@
       <article class="iz-card" id="web-from"><h3>Where visitors come from</h3><table><thead><tr><th>From</th><th>Opened site</th><th>Tapped download</th><th>Conversion</th></tr></thead><tbody data-draw="from"></tbody></table><p class="iz-s">Conversion: download taps for every 100 visits. Since 24 Dec only a person’s first download tap of the day counts. Before that, tapping both the iPhone and the Android button counted twice.</p></article>
       <article class="iz-card" id="web-countries"><h3>Visitors by country</h3><table id="land-table" hidden><thead><tr><th>Country</th><th>Visitors</th><th>Tapped download</th><th>Conversion</th></tr></thead><tbody data-draw="by_country"></tbody></table><p class="iz-m" id="land-empty" hidden>Nobody in this period yet.</p><p class="iz-s">Counted since 23 Dec, on the new website only. A person counts once a day. The iPhone and Android shares are from the download taps.</p></article>
     </div>
-    <p class="iz-s">Blue: real numbers. Grey: the guess for tomorrow. Dashed line: average.</p>
+    <p class="iz-s" id="web-note">Blue: real numbers. Grey: the guess for tomorrow. Dashed line: average.</p>
   </section>
 
   <section class="iz-sec" id="app" role="tabpanel" aria-labelledby="tab-app" hidden>
