@@ -126,6 +126,16 @@ dash.calc('totals', {
       until: platforms.map((r) => r.views_until).filter(Boolean).sort().at(-1) || null}];
   },
 });
+// The views of all four platforms added up, day by day. The last total is the number under Social views.
+dash.calc('total_views', {
+  inputs: ['social'],
+  fn: (social) => {
+    const byDay = new Map();
+    for (const r of social) if (r.day >= firstDay() && r.views !== null) byDay.set(r.day, (byDay.get(r.day) || 0) + r.views);
+    let total = 0;
+    return [...byDay].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([day, views]) => ({day, views, total: total += views}));
+  },
+});
 dash.calc('web_days', {
   inputs: ['website'], fn: (website) => {
     const start = siteFirst(), days = {};
@@ -417,6 +427,42 @@ bars('chart-visits', 'web_days', 'visits', 'visits', 'Visits');
 bars('chart-taps', 'web_days', 'taps', 'taps', 'Taps');
 bars('chart-app', 'app', 'new_accounts', 'new accounts', 'Accounts');
 bars('chart-players', 'app', 'players', 'players', 'Players');
+
+dash.draw('chart-total', (el) => {
+  el.replaceChildren();
+  const s = dash.data('total_views');
+  if (s.status !== 'ok') { el.textContent = s.status === 'error' ? t('These numbers didn’t load.') : '—'; return; }
+  const rows = s.data;
+  if (!rows.length) { el.textContent = t('No data in this period yet.'); return; }
+  const at = (r) => new Date(r.day + 'T00:00:00Z'), end = rows.at(-1), w = el.clientWidth || 300, h = 200, top = 24, bottom = 22;
+  const y = d3.scaleLinear([0, end.total || 1], [h - bottom, top]).nice(4);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('width', w).attr('height', h).attr('role', 'img')
+    .attr('aria-label', `${t('Total views')}: ${short(end.total)} (${nice(end.day)})`);
+  const ticks = y.ticks(4).filter(Number.isInteger);
+  const scale = svg.append('g').selectAll('text').data(ticks).join('text').attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text(short);
+  const left = Math.ceil(d3.max(scale.nodes(), (label) => label.getComputedTextLength() || 7 * label.textContent.length)) + 8;
+  scale.attr('x', left - 8);
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', left).attr('x2', w).attr('y1', y).attr('y2', y).style('stroke', (d) => d ? 'var(--color-border-line)' : 'var(--cds-chart-axis)');
+  const x = rows.length > 1 ? d3.scaleUtc([at(rows[0]), at(end)], [left + 6, w - 6]) : () => (left + w) / 2;
+  const px = (r) => x(at(r)), py = (r) => y(r.total);
+  svg.append('path').attr('d', d3.area(px, h - bottom, py)(rows)).style('fill', dash.colors[0]).style('opacity', 0.12);
+  svg.append('path').attr('d', d3.line(px, py)(rows)).style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2.5).style('stroke-linejoin', 'round').style('stroke-linecap', 'round');
+  const rule = svg.append('line').attr('y1', top).attr('y2', h - bottom).style('stroke', 'var(--color-fg-muted)').style('visibility', 'hidden');
+  const dot = svg.append('circle').attr('r', 4.5).style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 2);
+  const put = (r) => dot.attr('cx', px(r)).attr('cy', py(r));
+  put(end);
+  svg.append('text').attr('class', 'iz-peak').attr('x', rows.length > 1 ? w : px(end)).attr('text-anchor', rows.length > 1 ? 'end' : 'middle').attr('y', Math.max(12, py(end) - 9)).text(short(end.total));
+  if (rows.length > 1) svg.append('text').attr('x', left).attr('y', h - 5).text(nice(rows[0].day));
+  svg.append('text').attr('x', rows.length > 1 ? w : px(end)).attr('y', h - 5).attr('text-anchor', rows.length > 1 ? 'end' : 'middle').text(nice(end.day));
+  const tip = d3.select(el).append('div').attr('class', 'iz-tip').style('visibility', 'hidden');
+  svg.on('pointermove pointerdown', (ev) => {
+    const r = rows[d3.leastIndex(rows, (r) => Math.abs(px(r) - d3.pointer(ev)[0]))];
+    put(r); rule.attr('x1', px(r)).attr('x2', px(r)).style('visibility', 'visible');
+    tip.text(`${nice(r.day)}: ${whole(r.total)} ${t('views')}, +${whole(r.views)} ${t('that day')}`).style('visibility', 'visible');
+    const tw = tip.node().offsetWidth;
+    tip.style('left', Math.max(0, Math.min(w - tw, px(r) - tw / 2)) + 'px');
+  }).on('pointerleave', () => { put(end); rule.style('visibility', 'hidden'); tip.style('visibility', 'hidden'); });
+});
 
 function bars(name, src, col, unit, series, keep = () => true) {
   dash.draw(name, (el) => {
