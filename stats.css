@@ -114,5 +114,9 @@ select, button { font: inherit; }
 .iz-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
 .iz-tabs button{min-height:44px;min-width:0;border:0;border-radius:calc(var(--cds-radius) - 2px);background:transparent;color:var(--color-fg-muted);font:500 16px var(--font-anthropic-sans);cursor:pointer}
 .iz-tabs button[aria-selected=true]{background:var(--color-fg);color:var(--color-bg)}
+/* The website part while the owner has it switched off: grey, struck through, a cross over each chart. */
+.iz-off .iz-row,.iz-off #web-body,.iz-off #web-note{filter:grayscale(1);opacity:.45}
+.iz-off .iz-big,.iz-off .iz-d,.iz-off b[data-draw],.iz-off td,button.iz-off{text-decoration:line-through}
+.iz-off .iz-chart::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--color-fg) calc(50% - 1px),var(--color-fg) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),var(--color-fg) calc(50% - 1px),var(--color-fg) calc(50% + 1px),transparent calc(50% + 1px))}
 .iz-tabs button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
 .iz-in2{display:grid;gap:var(--cds-gap-md);margin-top:var(--cds-gap-md)}
