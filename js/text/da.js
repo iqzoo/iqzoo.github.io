@@ -44,7 +44,7 @@ export default {
     'Hosting',
     'Siderne ligger på GitHub Pages (GitHub, Inc., USA). GitHub behandler din IP-adresse for at vise dem og gemmer den af sikkerhedshensyn. Læs mere i GitHubs privatlivserklæring: {0}',
     'Tælling af besøg',
-    'Vi tæller besøg og tryk på downloadknapperne og de sociale links sammen med den app, du kom fra, og dit land, som findes ud fra enhedens tidszone. For at ingen tæller to gange på en dag, laves din IP-adresse og browsertype om til en kode med en tilfældig nøgle. Nøglen skiftes hver dag. Selve IP-adressen gemmer vi ikke. Med den samme dagskode noterer vi også, hvilke sider der åbnes og hvor længe, og om kontaktoplysninger eller sprogmenuen bruges. Når siden "Om udgiveren" åbnes, gemmer vi tidspunktet, landet, tiden på websitet og alt andet, der blev åbnet eller trykket på den dag, for at forstå, hvem der søger disse oplysninger, og sender det til os selv via Telegram, uden IP-adressen.',
+    'Vi tæller besøg og hvad der åbnes og trykkes på, sammen med hvor du kom fra, og dit land, som findes ud fra enhedens tidszone. For at ingen tæller to gange, laves der af IP-adressen og browsertypen en kode, som skifter hver dag. Vi gemmer ikke IP-adressen. Når siden "Om udgiveren" åbnes, gemmer vi en post om dette besøg uden IP-adressen: tidspunktet, landet og hvordan websitet blev brugt den dag, og vi får en kort besked via Telegram. Vi vil forstå, hvem der søger disse oplysninger. Dagskoden fjernes senere fra posten. Derefter kan vi ikke knytte den til dig.',
     'Feedback',
     'Hvis du sender feedback, gemmer vi dine stjerner, din besked, dit land, dit sprog og den app, du kom fra, så længe vi har brug for det til at forbedre spillet. Den samme slags dagskode stopper spam.',
     'Tjenester, vi bruger',
