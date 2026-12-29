@@ -87,7 +87,7 @@ export default {
     'E-mails over je verzoek',
     'Om te bewijzen dat we het hebben gedaan. Zolang er claims kunnen zijn.',
     'Reservekopieën',
-    'Om de database na een storing te herstellen. Tot de kopie wordt vervangen of verwijderd.',
+    'Om de database na een storing te herstellen. Gegevens van spelers worden er na ongeveer 35 dagen uit verwijderd. Ze kunnen nog ongeveer 30 dagen in de prullenbak van onze opslag blijven.',
     'Feedback wordt zonder je naam in het spel bewaard. Geef de dag en de tekst door als je die ook wilt laten verwijderen. Apple en Google bewaren hun eigen aankoopgegevens.',
   ],
   withdraw: [

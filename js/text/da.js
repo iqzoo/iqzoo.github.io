@@ -87,7 +87,7 @@ export default {
     'E-mails om din anmodning',
     'For at bevise, at vi har gjort det. Så længe der kan være krav.',
     'Sikkerhedskopier',
-    'For at reparere databasen efter en fejl. Indtil kopien erstattes eller slettes.',
+    'For at reparere databasen efter en fejl. Spillernes data fjernes fra dem efter cirka 35 dage. De kan ligge i papirkurven i vores lager i cirka 30 dage mere.',
     'Feedback gemmes uden dit navn i spillet. Oplys dag og tekst, hvis du også vil have den slettet. Apple og Google beholder deres egne købsdata.',
   ],
   withdraw: [

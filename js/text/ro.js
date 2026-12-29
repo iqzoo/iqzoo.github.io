@@ -87,7 +87,7 @@ export default {
     'E-mailurile despre cererea ta',
     'Ca să dovedim că am făcut-o. Cât timp pot exista pretenţii.',
     'Copii de siguranţă',
-    'Ca să reparăm baza de date după o defecţiune. Până când copia este înlocuită sau ştearsă.',
+    'Ca să reparăm baza de date după o defecţiune. Datele jucătorilor sunt eliminate din ele după aproximativ 35 de zile. Pot rămâne în coşul de gunoi al spaţiului nostru de stocare încă aproximativ 30 de zile.',
     'Părerile trimise sunt păstrate fără numele tău din joc. Spune-ne ziua şi textul dacă vrei să le ştergem şi pe ele. Apple şi Google îşi păstrează propriile date despre cumpărături.',
   ],
   withdraw: [

@@ -87,7 +87,7 @@ export default {
     'E-mails sur votre demande',
     'Pour prouver que nous l\'avons fait. Tant qu\'il peut y avoir des réclamations.',
     'Copies de sécurité',
-    'Pour réparer la base de données après une panne. Jusqu\'à ce que la copie soit remplacée ou supprimée.',
+    'Pour réparer la base de données après une panne. Les données des joueurs en sont retirées après environ 35 jours. Elles peuvent rester dans la corbeille de notre espace de stockage environ 30 jours de plus.',
     'Les avis envoyés sont enregistrés sans votre nom de joueur. Indiquez-nous le jour et le texte si vous voulez aussi les faire supprimer. Apple et Google gardent leurs propres justificatifs d\'achat.',
   ],
   withdraw: [

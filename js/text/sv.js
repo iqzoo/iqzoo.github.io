@@ -87,7 +87,7 @@ export default {
     'E-post om din begäran',
     'För att bevisa att vi har gjort det. Så länge det kan finnas anspråk.',
     'Säkerhetskopior',
-    'För att reparera databasen efter ett fel. Tills kopian ersätts eller raderas.',
+    'För att reparera databasen efter ett fel. Spelarnas uppgifter tas bort från dem efter cirka 35 dagar. De kan ligga kvar i papperskorgen i vår lagring i cirka 30 dagar till.',
     'Feedback sparas utan ditt namn i spelet. Ange dag och text om du vill få den raderad också. Apple och Google behåller sina egna köpuppgifter.',
   ],
   withdraw: [

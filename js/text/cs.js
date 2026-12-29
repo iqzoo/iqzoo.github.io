@@ -87,7 +87,7 @@ export default {
     'E-maily k tvé žádosti',
     'Abychom doložili, že jsme ji splnili. Dokud mohou existovat nároky.',
     'Záložní kopie',
-    'Kvůli opravě databáze po chybě. Dokud se kopie nenahradí nebo nesmaže.',
+    'Kvůli opravě databáze po chybě. Data hráčů z nich odstraníme asi po 35 dnech. V koši našeho úložiště mohou zůstat ještě asi 30 dní.',
     'Názory ukládáme bez tvého jména ve hře. Pokud chceš smazat i je, uveď den a text. Apple a Google si nechávají vlastní záznamy o nákupech.',
   ],
   withdraw: [

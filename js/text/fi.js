@@ -87,7 +87,7 @@ export default {
     'Pyyntöäsi koskevat sähköpostit',
     'Todisteeksi siitä, että teimme sen. Niin kauan kuin vaatimuksia voi tulla.',
     'Varmuuskopiot',
-    'Tietokannan korjaamiseen vian jälkeen. Kunnes kopio korvataan tai poistetaan.',
+    'Tietokannan korjaamiseen vian jälkeen. Pelaajien tiedot poistetaan niistä noin 35 päivän kuluttua. Ne voivat olla tallennustilamme roskakorissa vielä noin 30 päivää.',
     'Palaute tallennetaan ilman nimeäsi pelissä. Kerro päivä ja teksti, jos haluat poistaa senkin. Apple ja Google säilyttävät omat ostotietonsa.',
   ],
   withdraw: [

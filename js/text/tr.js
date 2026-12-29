@@ -87,7 +87,7 @@ export default {
     'İsteğinle ilgili e-postalar',
     'Yaptığımızı kanıtlamak için. Talep olabileceği sürece.',
     'Güvenlik kopyaları',
-    'Bir arızadan sonra veritabanını onarmak için. Kopya değiştirilene veya silinene kadar.',
+    'Bir arızadan sonra veritabanını onarmak için. Oyuncuların verileri yaklaşık 35 gün sonra kopyalardan silinir. Depolama alanımızın çöp kutusunda yaklaşık 30 gün daha kalabilir.',
     'Gönderdiğin görüşler oyundaki adın olmadan saklanır. Onların da silinmesini istersen günü ve metni bildir. Apple ve Google kendi satın alma kayıtlarını saklar.',
   ],
   withdraw: [

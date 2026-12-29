@@ -87,7 +87,7 @@ export default {
     'Email tentang permintaanmu',
     'Untuk membuktikan bahwa kami sudah melakukannya. Selama masih mungkin ada tuntutan.',
     'Salinan cadangan',
-    'Untuk memperbaiki database setelah gangguan. Sampai salinan itu diganti atau dihapus.',
+    'Untuk memperbaiki database setelah gangguan. Data pemain dihapus dari salinan itu setelah sekitar 35 hari. Data itu bisa tetap ada di tempat sampah penyimpanan kami sekitar 30 hari lagi.',
     'Masukan disimpan tanpa namamu di game. Sebutkan hari dan teksnya jika ingin menghapusnya juga. Apple dan Google menyimpan catatan pembelian mereka sendiri.',
   ],
   withdraw: [

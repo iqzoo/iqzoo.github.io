@@ -87,7 +87,7 @@ export default {
     'Email về yêu cầu của bạn',
     'Để chứng minh chúng tôi đã thực hiện. Chừng nào còn có thể có khiếu nại.',
     'Bản sao lưu',
-    'Để sửa cơ sở dữ liệu sau sự cố. Cho đến khi bản sao được thay thế hoặc bị xóa.',
+    'Để sửa cơ sở dữ liệu sau sự cố. Dữ liệu người chơi được xóa khỏi các bản sao sau khoảng 35 ngày. Dữ liệu có thể còn trong thùng rác của nơi lưu trữ thêm khoảng 30 ngày.',
     'Góp ý được lưu mà không kèm tên của bạn trong trò chơi. Hãy cho biết ngày và nội dung nếu bạn muốn xóa cả góp ý. Apple và Google giữ hồ sơ mua hàng riêng của họ.',
   ],
   withdraw: [

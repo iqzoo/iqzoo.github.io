@@ -87,7 +87,7 @@ export default {
     'Correos sobre tu solicitud',
     'Para demostrar que lo hicimos. Mientras pueda haber reclamaciones.',
     'Copias de seguridad',
-    'Para reparar la base de datos tras un fallo. Hasta que la copia se sustituya o se elimine.',
+    'Para reparar la base de datos tras un fallo. Los datos de los jugadores se eliminan de ellas tras unos 35 días. Pueden quedar en la papelera de nuestro almacenamiento unos 30 días más.',
     'Las opiniones que enviaste se guardan sin tu nombre del juego. Dinos el día y el texto si quieres que también se eliminen. Apple y Google guardan sus propios registros de compra.',
   ],
   withdraw: [

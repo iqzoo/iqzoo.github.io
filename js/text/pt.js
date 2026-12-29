@@ -87,7 +87,7 @@ export default {
     'E-mails sobre o seu pedido',
     'Para provar que fizemos a exclusão. Enquanto puder haver reclamações.',
     'Cópias de segurança',
-    'Para reparar o banco de dados depois de uma falha. Até a cópia ser substituída ou excluída.',
+    'Para reparar o banco de dados depois de uma falha. Os dados dos jogadores são removidos delas após cerca de 35 dias. Podem ficar na lixeira do nosso armazenamento por mais cerca de 30 dias.',
     'As opiniões enviadas são guardadas sem o seu nome no jogo. Informe o dia e o texto se quiser excluí-las também. A Apple e o Google mantêm seus próprios registros de compra.',
   ],
   withdraw: [

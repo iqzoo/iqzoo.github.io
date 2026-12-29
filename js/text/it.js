@@ -87,7 +87,7 @@ export default {
     'E-mail sulla tua richiesta',
     'Per dimostrare che l\'abbiamo fatto. Finché possono esserci reclami.',
     'Copie di sicurezza',
-    'Per riparare il database dopo un guasto. Finché la copia non viene sostituita o eliminata.',
+    'Per riparare il database dopo un guasto. I dati dei giocatori vengono rimossi dalle copie dopo circa 35 giorni. Possono restare nel cestino del nostro spazio di archiviazione per circa altri 30 giorni.',
     'Le opinioni inviate sono salvate senza il tuo nome nel gioco. Indicaci il giorno e il testo se vuoi eliminare anche quelle. Apple e Google conservano i propri registri degli acquisti.',
   ],
   withdraw: [

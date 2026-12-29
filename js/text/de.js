@@ -64,7 +64,7 @@ export default {
     'E-Mails zu deiner Anfrage',
     'Um zu beweisen, dass wir es getan haben. Solange es Ansprüche geben kann.',
     'Sicherungskopien',
-    'Um die Datenbank nach einem Fehler zu reparieren. Bis die Kopie ersetzt oder gelöscht wird.',
+    'Um die Datenbank nach einem Fehler zu reparieren. Daten von Spielern werden nach etwa 35 Tagen daraus entfernt. Im Papierkorb unseres Speichers können sie noch etwa 30 Tage länger liegen.',
     'Feedback ist ohne deinen Spielnamen gespeichert. Nenne uns Tag und Text, wenn es auch gelöscht werden soll. Apple und Google behalten eigene Kaufbelege.',
   ],
   withdraw: [

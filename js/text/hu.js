@@ -87,7 +87,7 @@ export default {
     'A kérésedről szóló e-mailek',
     'Hogy igazoljuk, hogy megtettük. Ameddig igények merülhetnek fel.',
     'Biztonsági másolatok',
-    'Az adatbázis helyreállítására hiba után. Amíg a másolatot le nem cseréljük vagy nem töröljük.',
+    'Az adatbázis helyreállítására hiba után. A játékosok adatait körülbelül 35 nap után eltávolítjuk belőlük. A tárhelyünk kukájában még körülbelül 30 napig maradhatnak.',
     'A véleményeket a játékbeli neved nélkül tároljuk. Ha ezt is törölnéd, írd meg a napot és a szöveget. Az Apple és a Google megőrzi a saját vásárlási adatait.',
   ],
   withdraw: [

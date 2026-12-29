@@ -87,7 +87,7 @@ export default {
     'E-maile dotyczące twojej prośby',
     'Aby udowodnić, że to zrobiliśmy. Tak długo, jak możliwe są roszczenia.',
     'Kopie bezpieczeństwa',
-    'Aby naprawić bazę danych po awarii. Do czasu zastąpienia lub usunięcia kopii.',
+    'Aby naprawić bazę danych po awarii. Dane graczy są z nich usuwane po około 35 dniach. Mogą pozostać w koszu naszej pamięci jeszcze przez około 30 dni.',
     'Opinie są przechowywane bez twojej nazwy w grze. Podaj dzień i treść, jeśli chcesz usunąć także je. Apple i Google przechowują własne dane o zakupach.',
   ],
   withdraw: [
