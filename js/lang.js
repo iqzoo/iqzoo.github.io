@@ -53,6 +53,9 @@ const DE = {
   'App accounts': 'App-Konten',
   'signed up in the app': 'in der App angemeldet',
   // Social media
+  'Total views': 'Aufrufe insgesamt',
+  'All four platforms added up, from the start of the chosen period. Touch the line to see a day.': 'Alle vier Plattformen zusammengezählt, ab dem Beginn des gewählten Zeitraums. Tippe auf die Linie, um einen Tag zu sehen.',
+  'that day': 'an dem Tag',
   'Views per day': 'Aufrufe pro Tag',
   followers: 'Follower',
   views: 'Aufrufe',
