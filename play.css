@@ -1,0 +1,9 @@
+.open { justify-content: center; gap: 20px; padding-bottom: 20px; }
+.open h1 a { color: inherit; }
+.open img { width: min(86vw, 440px); height: auto; border-radius: 10px; }
+.open #title { font-size: clamp(24px, 6.4vw, 34px); padding: 0 20px; }
+.open #code { font-size: 22px; letter-spacing: .16em; color: var(--gold); }
+.open #code:empty { display: none; }
+.open #play { width: 256px; padding: 17px; border-radius: 10px; font-size: 24px; color: #fff; background: linear-gradient(#2c57c4, #1d3f9c); }
+.open #soon { font-size: 26px; color: var(--warm); }
+.open [hidden] { display: none; }
