@@ -7,7 +7,11 @@ import { speak } from './words.js';
  * The official badges ("Download on the App Store", "Get it on Google Play") are only allowed once the app is in the store.
  * Until then the buttons have the usual look without Apple's or Google's artwork. Replace them with the official files at launch.
  */
-const STORES = { app_ios: '', app_android: '' };
+const STORES = {
+  app_ios: '',
+  // Google counts these downloads as coming from the website (Play Console, acquisition). The address holds nothing about the visitor.
+  app_android: 'https://play.google.com/store/apps/details?id=com.playiqzoo.app&referrer=utm_source%3Dplayiqzoo.com%26utm_medium%3Dwebsite',
+};
 
 const $ = (id) => document.getElementById(id);
 const ua = navigator.userAgent;
