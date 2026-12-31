@@ -23,8 +23,8 @@ export default {
     'Non. Utilisez le même compte Apple ou Google, ouvrez la page d\'abonnement du jeu et touchez « Restaurer l\'achat ».',
     'Comment supprimer mon profil ?',
     'Dans les réglages du jeu. Votre nom et votre progression sont supprimés. Cela ne résilie pas l\'abonnement.',
-    'Où trouver le jeu ?',
-    'Sur Android, dans Google Play. La version iPhone arrivera plus tard : suivez-nous pour l\'apprendre en premier.',
+    'Quand sort le jeu ?',
+    'Bientôt. Suivez-nous pour le savoir en premier.',
   ],
   feedback: [
     'Que pensez-vous d\'IQ Zoo ?',

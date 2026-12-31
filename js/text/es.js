@@ -23,8 +23,8 @@ export default {
     'No. Usa la misma cuenta de Apple o Google, abre la página de suscripción del juego y toca «Restaurar compra».',
     '¿Cómo borro mi perfil?',
     'En los ajustes del juego. Se borran tu nombre y tu progreso. Esto no cancela la suscripción.',
-    '¿Dónde consigo el juego?',
-    'En Android, en Google Play. La versión para iPhone llegará más adelante: síguenos y serás el primero en saberlo.',
+    '¿Cuándo sale el juego?',
+    'Muy pronto. Síguenos y serás de los primeros en saberlo.',
   ],
   feedback: [
     '¿Qué te parece IQ Zoo?',

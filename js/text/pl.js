@@ -23,8 +23,8 @@ export default {
     'Nie. Użyj tego samego konta Apple lub Google, otwórz w grze stronę subskrypcji i dotknij „Przywróć zakup”.',
     'Jak usunąć profil?',
     'W ustawieniach gry. Twoja nazwa i postępy zostaną usunięte. To nie anuluje subskrypcji.',
-    'Gdzie znajdę grę?',
-    'Na Androida w Google Play. Wersja na iPhone’a pojawi się później: obserwuj nas, a dowiesz się pierwszy.',
+    'Kiedy gra się ukaże?',
+    'Już wkrótce. Obserwuj nas, a dowiesz się pierwszy.',
   ],
   feedback: [
     'Jak ci się podoba IQ Zoo?',

@@ -23,8 +23,8 @@ export default {
     'Tidak. Pakai akun Apple atau Google yang sama, buka halaman langganan di game, lalu ketuk "Pulihkan pembelian".',
     'Bagaimana menghapus profil saya?',
     'Di pengaturan game. Nama dan kemajuanmu dihapus. Ini tidak membatalkan langganan.',
-    'Di mana saya bisa mendapatkan gamenya?',
-    'Di Android melalui Google Play. Versi iPhone menyusul: ikuti kami dan jadilah yang pertama tahu.',
+    'Kapan game ini rilis?',
+    'Segera. Ikuti kami supaya kamu tahu lebih dulu.',
   ],
   feedback: [
     'Bagaimana menurutmu IQ Zoo?',

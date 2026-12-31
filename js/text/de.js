@@ -23,8 +23,8 @@ export default {
     'Nein. Nutze dasselbe Apple- oder Google-Konto, öffne im Spiel die Abo-Seite und tippe auf „Kauf wiederherstellen“.',
     'Wie lösche ich mein Profil?',
     'In den Einstellungen des Spiels. Dein Name und dein Fortschritt werden gelöscht. Ein Abo endet dadurch nicht.',
-    'Wo bekomme ich das Spiel?',
-    'Für Android bei Google Play. Die iPhone-Version kommt später: Folge uns, dann erfährst du es zuerst.',
+    'Wann erscheint das Spiel?',
+    'Bald. Folge uns, dann erfährst du es zuerst.',
   ],
   feedback: [
     'Wie gefällt dir IQ Zoo?',

@@ -23,8 +23,8 @@ export default {
     'Không. Dùng cùng tài khoản Apple hoặc Google, mở trang đăng ký trong trò chơi và chạm "Khôi phục giao dịch mua".',
     'Xóa hồ sơ thế nào?',
     'Trong phần cài đặt của trò chơi. Tên và tiến trình của bạn sẽ bị xóa. Việc này không hủy gói đăng ký.',
-    'Tải trò chơi ở đâu?',
-    'Trên Android tại Google Play. Phiên bản iPhone sẽ ra mắt sau: theo dõi chúng tôi để biết sớm nhất.',
+    'Khi nào trò chơi ra mắt?',
+    'Sắp rồi. Theo dõi chúng tôi để biết đầu tiên.',
   ],
   feedback: [
     'Bạn thấy IQ Zoo thế nào?',

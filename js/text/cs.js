@@ -23,8 +23,8 @@ export default {
     'Ne. Použij stejný účet Apple nebo Google, otevři ve hře stránku předplatného a klepni na „Obnovit nákup“.',
     'Jak smažu svůj profil?',
     'V nastavení hry. Tvoje jméno a postup se smažou. Předplatné se tím nezruší.',
-    'Kde hru najdu?',
-    'Pro Android v Google Play. Verze pro iPhone přijde později: sledujte nás a dozvíte se to první.',
+    'Kdy hra vyjde?',
+    'Brzy. Sleduj nás a dozvíš se to první.',
   ],
   feedback: [
     'Jak se ti líbí IQ Zoo?',

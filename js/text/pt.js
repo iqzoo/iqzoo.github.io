@@ -23,8 +23,8 @@ export default {
     'Não. Use a mesma conta Apple ou Google, abra a página de assinatura no jogo e toque em "Restaurar compra".',
     'Como apago meu perfil?',
     'Nas configurações do jogo. Seu nome e seu progresso são apagados. Isso não cancela a assinatura.',
-    'Onde encontro o jogo?',
-    'No Android, no Google Play. A versão para iPhone chega depois: siga a gente e fique sabendo primeiro.',
+    'Quando o jogo sai?',
+    'Em breve. Siga a gente para saber primeiro.',
   ],
   feedback: [
     'O que você acha do IQ Zoo?',

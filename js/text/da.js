@@ -23,8 +23,8 @@ export default {
     'Nej. Brug den samme Apple- eller Google-konto, åbn abonnementssiden i spillet, og tryk på "Gendan køb".',
     'Hvordan sletter jeg min profil?',
     'I spillets indstillinger. Dit navn og din fremgang slettes. Det opsiger ikke et abonnement.',
-    'Hvor får jeg spillet?',
-    'På Android i Google Play. iPhone-versionen kommer senere: følg os, så får du det at vide først.',
+    'Hvornår udkommer spillet?',
+    'Snart. Følg os, så får du det at vide først.',
   ],
   feedback: [
     'Hvad synes du om IQ Zoo?',
