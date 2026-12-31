@@ -692,10 +692,10 @@ for (const tab of tabs) {
     go(to);
   });
 }
-/** Shows the numbers of a link. One without money has no money tab, and the website part is crossed out unless the link says that it is on. */
+/** Shows the numbers of a link. One without money has no money tab, and the website part is crossed out when the link says that it is off. */
 export function begin(numbers) {
   document.getElementById('tab-money').hidden = !numbers.earned;
-  for (const id of ['website', 'tab-website']) document.getElementById(id).classList.toggle('iz-off', numbers.website_on !== true);
+  for (const id of ['website', 'tab-website']) document.getElementById(id).classList.toggle('iz-off', numbers.website_on === false);
   open(tabs.find((el) => !el.hidden));
   start(numbers);
 }
