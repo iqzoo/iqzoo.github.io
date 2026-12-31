@@ -23,8 +23,8 @@ export default {
     'Hayır. Aynı Apple veya Google hesabını kullan, oyunda abonelik sayfasını aç ve "Satın alımı geri yükle"ye dokun.',
     'Profilimi nasıl silerim?',
     'Oyunun ayarlarından. Adın ve ilerlemen silinir. Bu, aboneliği iptal etmez.',
-    'Oyun ne zaman çıkıyor?',
-    'Çok yakında. Bizi takip et, ilk sen öğren.',
+    'Oyunu nereden indirebilirim?',
+    'Android için Google Play’den. iPhone sürümü daha sonra gelecek: bizi takip et, ilk sen öğren.',
   ],
   feedback: [
     'IQ Zoo\'yu nasıl buldun?',

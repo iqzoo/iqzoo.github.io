@@ -23,8 +23,8 @@ export default {
     'Ei. Käytä samaa Apple- tai Google-tiliä, avaa pelin tilaussivu ja napauta ”Palauta osto”.',
     'Miten poistan profiilini?',
     'Pelin asetuksissa. Nimesi ja edistymisesi poistetaan. Tilaus ei peruunnu tällä tavalla.',
-    'Milloin peli julkaistaan?',
-    'Pian. Seuraa meitä, niin kuulet sen ensimmäisenä.',
+    'Mistä saan pelin?',
+    'Androidille Google Playsta. iPhone-versio tulee myöhemmin: seuraa meitä, niin kuulet siitä ensimmäisenä.',
   ],
   feedback: [
     'Mitä pidät IQ Zoosta?',

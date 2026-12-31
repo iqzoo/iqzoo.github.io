@@ -23,8 +23,8 @@ export default {
     'Nej. Använd samma Apple- eller Google-konto, öppna prenumerationssidan i spelet och tryck på ”Återställ köp”.',
     'Hur raderar jag min profil?',
     'I spelets inställningar. Ditt namn och dina framsteg raderas. Det avslutar inte en prenumeration.',
-    'När kommer spelet?',
-    'Snart. Följ oss så får du veta det först.',
+    'Var hittar jag spelet?',
+    'På Android i Google Play. iPhone-versionen kommer senare: följ oss så får du veta det först.',
   ],
   feedback: [
     'Vad tycker du om IQ Zoo?',
