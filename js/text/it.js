@@ -23,8 +23,8 @@ export default {
     'No. Usa lo stesso account Apple o Google, apri la pagina dell\'abbonamento nel gioco e tocca «Ripristina acquisto».',
     'Come elimino il mio profilo?',
     'Nelle impostazioni del gioco. Il tuo nome e i tuoi progressi vengono eliminati. L\'abbonamento non viene disdetto.',
-    'Quando esce il gioco?',
-    'Presto. Seguici e lo saprai per primo.',
+    'Dove trovo il gioco?',
+    'Su Android in Google Play. La versione per iPhone arriverà più avanti: seguici e sarai il primo a saperlo.',
   ],
   feedback: [
     'Ti piace IQ Zoo?',

@@ -23,8 +23,8 @@ export default {
     'Nee. Gebruik hetzelfde Apple- of Google-account, open de abonnementspagina in het spel en tik op \'Aankoop herstellen\'.',
     'Hoe verwijder ik mijn profiel?',
     'In de instellingen van het spel. Je naam en voortgang worden verwijderd. Een abonnement stopt daardoor niet.',
-    'Wanneer komt het spel uit?',
-    'Binnenkort. Volg ons, dan weet je het als eerste.',
+    'Waar kan ik het spel krijgen?',
+    'Op Android in Google Play. De iPhone-versie komt later: volg ons en je hoort het als eerste.',
   ],
   feedback: [
     'Wat vind je van IQ Zoo?',

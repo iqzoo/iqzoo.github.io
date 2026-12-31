@@ -23,8 +23,8 @@ export default {
     'Nu. Folosește același cont Apple sau Google, deschide pagina de abonament din joc și atinge „Restabilește achiziția”.',
     'Cum îmi șterg profilul?',
     'În setările jocului. Numele și progresul tău sunt șterse. Abonamentul nu se anulează astfel.',
-    'Când apare jocul?',
-    'În curând. Urmărește-ne și vei afla primul.',
+    'Unde găsesc jocul?',
+    'Pe Android, în Google Play. Versiunea pentru iPhone vine mai târziu: urmărește-ne și vei afla primul.',
   ],
   feedback: [
     'Cum ți se pare IQ Zoo?',

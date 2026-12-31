@@ -23,8 +23,8 @@ export default {
     'Nem. Használd ugyanazt az Apple- vagy Google-fiókot, nyisd meg a játékban az előfizetés oldalát, és koppints a „Vásárlás visszaállítása” gombra.',
     'Hogyan törlöm a profilomat?',
     'A játék beállításaiban. A neved és az előrehaladásod törlődik. Az előfizetést ez nem mondja le.',
-    'Mikor jelenik meg a játék?',
-    'Hamarosan. Kövess minket, és elsőként tudod meg.',
+    'Hol érhető el a játék?',
+    'Androidra a Google Playen. Az iPhone-os változat később jön: kövess minket, és elsőként tudod meg.',
   ],
   feedback: [
     'Hogy tetszik az IQ Zoo?',
