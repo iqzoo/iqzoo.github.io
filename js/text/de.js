@@ -8,7 +8,7 @@ export default {
     'Wie funktioniert die Kampagne?',
     'Jedes Level ist etwas schwerer als das davor, von Holz bis Gottmodus, mit bis zu vier Kugeln.',
     'Wie funktioniert 1 gegen 1?',
-    'Beide sehen dieselben Bewegungen und haben zehn Sekunden zum Wählen. Tempo zählt nicht. Liegst nur du richtig, bekommst du einen Punkt. Liegen beide richtig, wird die nächste Runde schwerer, liegen beide falsch, wird sie leichter. Zwei Punkte gewinnen das Match. Nach fünf Runden gewinnt, wer mehr Punkte hat; bei gleich vielen ist es unentschieden, und dein IQ bleibt.',
+    'Beide sehen dieselben Bewegungen und haben zehn Sekunden zum Wählen. Tempo zählt nicht. Liegst nur du richtig, bekommst du einen Punkt. Liegen beide richtig, wird die nächste Runde schwerer, liegen beide falsch, wird sie leichter. Zwei Punkte gewinnen das Match. Nach drei Runden beginnt Sudden Death: Der nächste Punkt gewinnt. Fällt bis Runde acht keiner, gewinnt, wer mehr Punkte hat, und erst dann zählen die schnelleren Antworten.',
     'Wie spiele ich mit Freunden?',
     'Tippe auf dem Startbildschirm auf die zwei Personen. Füge Freunde mit ihrem Code oder Namen hinzu, oder tippe auf „Zusammen spielen“ und schicke den Code. Zwei bis vier Leute können spielen, und du bestimmst, wie schwer es wird. Ohne Abo kannst du bei einem Spiel mitmachen. Diese Spiele ändern deinen IQ nicht.',
     'Was bedeutet IQ im Spiel?',

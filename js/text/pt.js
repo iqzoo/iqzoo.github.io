@@ -8,7 +8,7 @@ export default {
     'Como funciona a campanha?',
     'Cada nível é um pouco mais difícil que o anterior, da madeira ao modo deus, com até quatro bolas.',
     'Como funciona o 1 contra 1?',
-    'Os dois veem os mesmos movimentos e têm dez segundos para escolher. A velocidade não conta. Se só você acertar, ganha um ponto. Se os dois acertarem, a próxima rodada é mais difícil; se os dois errarem, é mais fácil. Dois pontos vencem a partida. Depois de cinco rodadas vence quem tem mais pontos; com pontos iguais é empate, e o seu IQ não muda.',
+    'Os dois veem os mesmos movimentos e têm dez segundos para escolher. A velocidade não conta. Se só você acertar, ganha um ponto. Se os dois acertarem, a próxima rodada é mais difícil; se os dois errarem, é mais fácil. Dois pontos vencem a partida. Depois de três rodadas começa a morte súbita: o próximo ponto vence. Se ninguém pontuar até a oitava rodada, vence quem tem mais pontos, e só então contam as respostas mais rápidas.',
     'Como jogo com um amigo?',
     'Toque nas duas pessoas na tela inicial. Adicione amigos pelo código ou nome, ou toque em “Jogar juntos” e envie o código. Podem jogar de duas a quatro pessoas, e você escolhe a dificuldade. Sem assinatura você pode entrar em uma partida. Essas partidas não mudam o seu IQ.',
     'O que significa IQ no jogo?',

@@ -8,7 +8,7 @@ export default {
     'Hvordan fungerer kampagnen?',
     'Hver bane er lidt sværere end den forrige, fra træ til gudetilstand, med op til fire kugler.',
     'Hvordan fungerer 1 mod 1?',
-    'Begge spillere ser de samme bevægelser og har ti sekunder til at vælge. Fart tæller ikke. Har kun du ret, får du et point. Har begge ret, bliver næste runde sværere; tager begge fejl, bliver den lettere. To point vinder kampen. Efter fem runder vinder den med flest point; ved lige mange er det uafgjort, og din IQ ændres ikke.',
+    'Begge spillere ser de samme bevægelser og har ti sekunder til at vælge. Fart tæller ikke. Har kun du ret, får du et point. Har begge ret, bliver næste runde sværere; tager begge fejl, bliver den lettere. To point vinder kampen. Efter tre runder er det pludselig død: Det næste point vinder. Får ingen et inden runde otte, vinder den med flest point, og først derefter tæller de hurtigste svar.',
     'Hvordan spiller jeg med en ven?',
     'Tryk på de to personer på startskærmen. Tilføj venner med deres kode eller navn, eller tryk på »Spil sammen« og send koden. I kan være to til fire, og du vælger, hvor svært det er. Uden abonnement kan du være med i ét spil. Disse spil ændrer ikke dit IQ.',
     'Hvad betyder IQ i spillet?',

@@ -8,7 +8,7 @@ export default {
     'Cum funcționează campania?',
     'Fiecare nivel e puțin mai greu decât cel dinainte, de la lemn la mod zeu, cu până la patru bile.',
     'Cum funcționează 1 la 1?',
-    'Amândoi văd aceleași mișcări și au zece secunde ca să aleagă. Viteza nu contează. Dacă numai tu ai dreptate, primești un punct. Dacă amândoi aveți dreptate, runda următoare e mai grea; dacă amândoi greșiți, e mai ușoară. Două puncte câștigă meciul. După cinci runde câștigă cine are mai multe puncte; la egalitate e remiză, iar IQ-ul tău rămâne același.',
+    'Amândoi văd aceleaşi mişcări şi au zece secunde ca să aleagă. Viteza nu contează. Dacă numai tu ai dreptate, primeşti un punct. Dacă amândoi aveţi dreptate, runda următoare e mai grea; dacă amândoi greşiţi, e mai uşoară. Două puncte câştigă meciul. După trei runde începe moartea subită: următorul punct câştigă. Dacă nimeni nu îl obţine până în runda opt, câştigă cine are mai multe puncte şi abia apoi contează răspunsurile mai rapide.',
     'Cum joc cu un prieten?',
     'Atinge cele două persoane de pe ecranul principal. Adaugă prieteni cu codul sau numele lor sau atinge „Jucați împreună” și trimite codul. Pot juca doi până la patru oameni, iar tu alegi dificultatea. Fără abonament te poți alătura unui singur joc. Aceste jocuri nu îți schimbă IQ-ul.',
     'Ce înseamnă IQ în joc?',

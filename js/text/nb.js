@@ -8,7 +8,7 @@ export default {
     'Hvordan fungerer kampanjen?',
     'Hvert nivå er litt vanskeligere enn det forrige, fra tre til gudemodus, med opptil fire kuler.',
     'Hvordan fungerer 1 mot 1?',
-    'Begge spillerne ser de samme bevegelsene og har ti sekunder til å velge. Fart teller ikke. Har bare du rett, får du et poeng. Har begge rett, blir neste runde vanskeligere; tar begge feil, blir den lettere. To poeng vinner kampen. Etter fem runder vinner den med flest poeng; er det likt, blir det uavgjort, og IQ-en din endres ikke.',
+    'Begge spillerne ser de samme bevegelsene og har ti sekunder til å velge. Fart teller ikke. Har bare du rett, får du et poeng. Har begge rett, blir neste runde vanskeligere; tar begge feil, blir den lettere. To poeng vinner kampen. Etter tre runder er det sudden death: Neste poeng vinner. Får ingen et innen runde åtte, vinner den med flest poeng, og først da teller de raskeste svarene.',
     'Hvordan spiller jeg med en venn?',
     'Trykk på de to personene på startskjermen. Legg til venner med koden eller navnet deres, eller trykk på «Spill sammen» og send koden. To til fire kan spille, og du velger hvor vanskelig det er. Uten abonnement kan du bli med i ett spill. Disse spillene endrer ikke IQ-en din.',
     'Hva betyr IQ i spillet?',

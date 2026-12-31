@@ -8,7 +8,7 @@ export default {
     'Chiến dịch hoạt động thế nào?',
     'Mỗi cấp khó hơn cấp trước một chút, từ gỗ đến thần thoại, với tối đa bốn quả bóng.',
     'Chế độ 1 đấu 1 hoạt động thế nào?',
-    'Hai người chơi thấy cùng các chuyển động và có mười giây để chọn. Tốc độ không tính. Nếu chỉ bạn đúng, bạn được một điểm. Nếu cả hai đúng, hiệp sau khó hơn; nếu cả hai sai, hiệp sau dễ hơn. Hai điểm là thắng trận. Sau năm hiệp, ai nhiều điểm hơn thì thắng; bằng điểm là hòa và IQ của bạn không đổi.',
+    'Hai người chơi thấy cùng các chuyển động và có mười giây để chọn. Tốc độ không tính. Nếu chỉ bạn đúng, bạn được một điểm. Nếu cả hai đúng, hiệp sau khó hơn; nếu cả hai sai, hiệp sau dễ hơn. Hai điểm là thắng trận. Sau ba hiệp là cái chết bất ngờ: điểm tiếp theo sẽ thắng. Nếu đến hiệp tám vẫn không ai ghi điểm, ai nhiều điểm hơn thì thắng, và chỉ khi đó mới tính ai trả lời nhanh hơn.',
     'Chơi với bạn bè thế nào?',
     'Chạm vào hình hai người ở màn hình chính. Thêm bạn bằng mã hoặc tên của họ, hoặc chạm “Chơi cùng nhau” rồi gửi mã. Chơi được từ hai đến bốn người, và bạn chọn độ khó. Không có gói đăng ký, bạn vẫn vào được một ván. Những ván này không đổi IQ của bạn.',
     'IQ trong trò chơi nghĩa là gì?',

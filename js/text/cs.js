@@ -8,7 +8,7 @@ export default {
     'Jak funguje kampaň?',
     'Každá úroveň je o něco těžší než předchozí, od dřeva po božský režim, až se čtyřmi kuličkami.',
     'Jak funguje 1 na 1?',
-    'Oba hráči vidí stejné pohyby a mají deset sekund na výběr. Rychlost se nepočítá. Když se trefíš jen ty, získáš bod. Když se trefí oba, další kolo je těžší, když se oba spletou, je lehčí. Dva body vyhrávají zápas. Po pěti kolech vyhrává ten, kdo má víc bodů; při stejném počtu je to remíza a tvé IQ se nemění.',
+    'Oba hráči vidí stejné pohyby a mají deset sekund na výběr. Rychlost se nepočítá. Když se trefíš jen ty, získáš bod. Když se trefí oba, další kolo je těžší, když se oba spletou, je lehčí. Dva body vyhrávají zápas. Po třech kolech nastává náhlá smrt: vyhrává další bod. Když ho do osmého kola nikdo nezíská, vyhrává ten, kdo má víc bodů, a teprve pak rozhodují rychlejší odpovědi.',
     'Jak hrát s kamarádem?',
     'Klepni na dvě osoby na úvodní obrazovce. Přidej přátele podle kódu nebo jména, nebo klepni na „Hrát spolu“ a pošli kód. Hrát mohou dva až čtyři lidé a obtížnost vybíráš ty. Bez předplatného se můžeš připojit k jedné hře. Tyto hry tvoje IQ nemění.',
     'Co ve hře znamená IQ?',

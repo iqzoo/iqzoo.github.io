@@ -8,7 +8,7 @@ export default {
     'Come funziona la campagna?',
     'Ogni livello è un po\' più difficile del precedente, dal legno alla modalità dio, con fino a quattro palline.',
     'Come funziona l\'1 contro 1?',
-    'I due giocatori vedono gli stessi movimenti e hanno dieci secondi per scegliere. La velocità non conta. Se indovini solo tu, prendi un punto. Se indovinano entrambi, il round dopo è più difficile; se sbagliano entrambi, è più facile. Due punti vincono la partita. Dopo cinque round vince chi ha più punti; a parità è un pareggio e il tuo IQ resta uguale.',
+    'I due giocatori vedono gli stessi movimenti e hanno dieci secondi per scegliere. La velocità non conta. Se indovini solo tu, prendi un punto. Se indovinano entrambi, il round dopo è più difficile; se sbagliano entrambi, è più facile. Due punti vincono la partita. Dopo tre round c\'è la morte improvvisa: il prossimo punto vince. Se nessuno lo fa entro l\'ottavo round, vince chi ha più punti, e solo allora contano le risposte più veloci.',
     'Come gioco con un amico?',
     'Tocca le due persone nella schermata iniziale. Aggiungi amici con il loro codice o nome, oppure tocca «Gioca insieme» e manda il codice. Si gioca da due a quattro, e scegli tu la difficoltà. Senza abbonamento puoi unirti a una partita. Queste partite non cambiano il tuo IQ.',
     'Che cosa significa IQ nel gioco?',

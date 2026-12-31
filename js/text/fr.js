@@ -8,7 +8,7 @@ export default {
     'Comment fonctionne la campagne ?',
     'Chaque niveau est un peu plus difficile que le précédent, du bois au mode dieu, avec jusqu\'à quatre boules.',
     'Comment fonctionne le 1 contre 1 ?',
-    'Les deux joueurs voient les mêmes mouvements et ont dix secondes pour choisir. La vitesse ne compte pas. Si vous êtes seul à avoir juste, vous gagnez un point. Si les deux ont juste, la manche suivante est plus dure ; si les deux ont faux, elle est plus facile. Deux points gagnent le match. Après cinq manches, celui qui a le plus de points gagne ; à égalité, c\'est un match nul et votre IQ ne change pas.',
+    'Les deux joueurs voient les mêmes mouvements et ont dix secondes pour choisir. La vitesse ne compte pas. Si tu es seul à avoir juste, tu gagnes un point. Si les deux ont juste, la manche suivante est plus dure ; si les deux ont faux, elle est plus facile. Deux points gagnent le match. Après trois manches, c\'est la mort subite : le prochain point gagne. Si personne n\'en marque d\'ici la huitième manche, celui qui a le plus de points gagne, et seulement ensuite les réponses les plus rapides.',
     'Comment jouer avec un ami ?',
     'Touchez les deux personnes sur l\'écran d\'accueil. Ajoutez des amis avec leur code ou leur nom, ou touchez « Jouer ensemble » et envoyez le code. On peut jouer de deux à quatre, et vous choisissez la difficulté. Sans abonnement, vous pouvez rejoindre une partie. Ces parties ne changent pas votre IQ.',
     'Que veut dire IQ dans le jeu ?',

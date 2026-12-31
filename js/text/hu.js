@@ -8,7 +8,7 @@ export default {
     'Hogyan működik a kampány?',
     'Minden szint kicsit nehezebb az előzőnél, a fától az isten módig, legfeljebb négy golyóval.',
     'Hogyan működik az 1 az 1 ellen?',
-    'Mindkét játékos ugyanazokat a mozgásokat látja, és tíz másodpercük van választani. A gyorsaság nem számít. Ha csak te találod el, kapsz egy pontot. Ha mindketten eltaláljátok, a következő kör nehezebb, ha mindketten tévedtek, könnyebb. Két ponttal nyered meg a meccset. Öt kör után az nyer, akinek több pontja van; ha egyenlő, az döntetlen, és az IQ-d nem változik.',
+    'Mindkét játékos ugyanazokat a mozgásokat látja, és tíz másodpercük van választani. A gyorsaság nem számít. Ha csak te találod el, kapsz egy pontot. Ha mindketten eltaláljátok, a következő kör nehezebb, ha mindketten tévedtek, könnyebb. Két ponttal nyered meg a meccset. Három kör után hirtelen halál jön: a következő pont nyer. Ha a nyolcadik körig senki sem szerez pontot, az nyer, akinek több van, és csak ezután számítanak a gyorsabb válaszok.',
     'Hogyan játszhatok egy baráttal?',
     'Koppints a két emberre a kezdőképernyőn. Adj hozzá barátokat a kódjukkal vagy a nevükkel, vagy koppints erre: „Játék együtt”, és küldd el a kódot. Ketten, hárman vagy négyen játszhattok, a nehézséget te választod. Előfizetés nélkül egy játékhoz csatlakozhatsz. Ezek a játékok nem változtatják az IQ-dat.',
     'Mit jelent az IQ a játékban?',
